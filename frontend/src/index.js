@@ -13,7 +13,7 @@ import Profile from "views/examples/Profile.js";
 import Register from "views/examples/Register.js";
 import ModifyCandidature from "views/ModifyCandidature.js"; // Capitalized name
 import CreateCandidature from "views/CreateCandidature.js";
-
+import GetCandidature from "views/GetCandidature.js";
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(
@@ -24,6 +24,7 @@ root.render(
       <Route path="/login-page" exact element={<Login />} />
       <Route path="/profile-page" exact element={<Profile />} />
       <Route path="/register-page" exact element={<Register />} />
+      <Route path="/list-candidat" exact element={<GetCandidature />} />
       <Route path="/create-candidature" exact element={<CreateCandidature />} /> {/* Adjusted path */}
       <Route path="/modify-candidature" exact element={<ModifyCandidature />} /> {/* Adjusted path */}
       <Route path="*" element={<Navigate to="/" replace />} />

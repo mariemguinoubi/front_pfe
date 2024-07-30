@@ -72,7 +72,9 @@ const ModifyCandidature = () => {
 
     // Set the status to 'Non traité'
     formData.append('etat', 'Non traité');
-    console.log('Success:', data);
+
+    console.log('Submitted Data:', data);
+
     // Commented out for backend integration
     /*
     try {
@@ -84,6 +86,21 @@ const ModifyCandidature = () => {
       console.log('Success:', response.data);
     } catch (error) {
       console.error('Error:', error);
+    }
+    */
+  };
+
+  const handleDelete = async () => {
+    const candidatureId = "ID_OF_THE_CANDIDATURE_TO_DELETE"; // Replace with the actual ID
+
+    // Commented out for backend integration
+    /*
+    try {
+      const response = await axios.delete(`/api/delete-candidature/${candidatureId}`);
+      console.log('Delete success:', response.data);
+      // Optionally, you can redirect or show a success message here
+    } catch (error) {
+      console.error('Delete error:', error);
     }
     */
   };
@@ -169,6 +186,9 @@ const ModifyCandidature = () => {
                         <div className="text-center">
                           <Button className="mt-4" color="primary" type="submit">
                             Save changes
+                          </Button>
+                          <Button className="mt-4 ml-3" color="danger" onClick={handleDelete}>
+                            Delete
                           </Button>
                         </div>
                       </Form>
