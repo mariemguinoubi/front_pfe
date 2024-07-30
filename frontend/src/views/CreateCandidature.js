@@ -1,0 +1,168 @@
+import React, { useRef, useEffect } from "react";
+import { useForm, Controller } from "react-hook-form";
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as Yup from 'yup';
+import axios from 'axios';
+import {
+  Button,
+  Card,
+  FormGroup,
+  Form,
+  Input,
+  InputGroup,
+  Container,
+  Row,
+  Col,
+} from "reactstrap";
+import DemoNavbar from "components/Navbars/DemoNavbar.js";
+import SimpleFooter from "components/Footers/SimpleFooter.js";
+
+
+const validationSchema = Yup.object().shape({
+  disponibilite: Yup.string().required('Disponibilité is required'),
+  cv: Yup.mixed()
+    .required('CV is required'),
+  lettreDeMotivation: Yup.mixed()
+    .required('Lettre de motivation is required')
+});
+
+const CreateCandidature = () => {
+  const { handleSubmit, control, formState: { errors } } = useForm({
+    resolver: yupResolver(validationSchema),
+  });
+
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.scrollTop = 0;
+    document.scrollingElement.scrollTop = 0;
+    if (mainRef.current) {
+      mainRef.current.scrollTop = 0;
+    }
+  }, []);
+
+  const onSubmit = async data => {
+    const formData = new FormData();
+    formData.append('disponibilite', data.disponibilite);
+    formData.append('cv', data.cv[0]); // Append the file object
+    formData.append('lettreDeMotivation', data.lettreDeMotivation[0]); // Append the file object
+
+    // Get the current date
+    const currentDate = new Date().toISOString();
+    formData.append('dateSoumission', currentDate);
+
+    // Set the status to 'Non traité'
+    formData.append('etat', 'Non traité');
+    console.log('Success:', data);
+    try {
+      const response = await axios.post('/api/submit-candidature', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+      console.log('Success:', response.data);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+  return (
+    <>
+      <DemoNavbar />
+      <main className="profile-page" ref={mainRef}>
+        <section className="section-profile-cover section-shaped my-0">
+          <div className="shape shape-style-1 shape-default alpha-4"></div>
+        </section>
+        <section className="section">
+          <Container>
+            <Card className="card-profile shadow custom-margin">
+              <div className="px-4">
+                <Row className="justify-content-center">
+                  <Col className="order-lg-1" lg="4"></Col>
+                </Row>
+                <div className="text-center mt-5">
+                  <h3>Apply for an application</h3>
+                </div>
+                <div className="mt-5 py-5 border-top text-center">
+                  <Row className="justify-content-center">
+                    <Col lg="9">
+                      <Form role="form" onSubmit={handleSubmit(onSubmit)}>
+                        <FormGroup>
+                          <div className="row">
+                            <div className="col-md-6">
+                            Availability
+                            </div>
+                            <div className="col-md-6">
+                              <InputGroup className="input-group-alternative mb-3">
+                                <Controller
+                                  name="disponibilite"
+                                  control={control}
+                                  render={({ field }) => (
+                                    <Input {...field} placeholder="" type="text" />
+                                  )}
+                                />
+                              </InputGroup>
+                              {errors.disponibilite && <p className="text-danger">{errors.disponibilite.message}</p>}
+                            </div>
+                          </div>
+                        </FormGroup>
+                        <FormGroup>
+                          <div className="row">
+                            <div className="col-md-6">
+                              CV
+                            </div>
+                            <div className="col-md-6">
+                              <InputGroup className="input-group-alternative mb-3">
+                                <Controller
+                                  name="cv"
+                                  control={control}
+                                  render={({ field }) => (
+                                    <Input {...field} placeholder="" type="file"   accept="application/pdf,application/msword,
+                                    application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+                                  )}
+                                />
+                              </InputGroup>
+                              {errors.cv && <p className="text-danger">{errors.cv.message}</p>}
+                            </div>
+                          </div>
+                        </FormGroup>
+                        <FormGroup>
+                          <div className="row">
+                            <div className="col-md-6">
+                            Motivation Letter
+                            </div>
+                            <div className="col-md-6">
+                              <InputGroup className="input-group-alternative mb-3">
+                                <Controller
+                                  name="lettreDeMotivation"
+                                  control={control}
+                                  render={({ field }) => (
+                                    <Input {...field} placeholder="" type="file"   accept="application/pdf,application/msword,
+                                    application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+                                  )}
+                                />
+                              </InputGroup>
+                              {errors.lettreDeMotivation && <p className="text-danger">{errors.lettreDeMotivation.message}</p>}
+                            </div>
+                          </div>
+                        </FormGroup>
+                        <div className="text-center">
+                          <Button className="mt-4" color="primary" type="submit">
+                            Apply now!
+                          </Button>
+                        </div>
+                      </Form>
+                    </Col>
+                  </Row>
+                </div>
+              </div>
+            </Card>
+          </Container>
+        </section>
+      </main>
+      <SimpleFooter />
+    </>
+  );
+};
+
+export default CreateCandidature;
