@@ -1,0 +1,29 @@
+const mongoose = require('mongoose');
+const Schema = mongoose.Schema;
+
+const CandidatureSchema = new Schema({
+    cv: {
+        type: Buffer,
+        required: true
+    },
+    lettreMotivation: {
+        type: Buffer,
+        required: true
+    },
+    disponibilite: {
+        type: String,
+        required: true
+    },
+    etat: {
+        type: String,
+        default: 'Not Processed'
+    },
+    dateSoumission: {
+        type: Date,
+        default: Date.now
+    }
+});
+
+const Candidature = mongoose.model('Candidature', CandidatureSchema);
+
+module.exports = Candidature;

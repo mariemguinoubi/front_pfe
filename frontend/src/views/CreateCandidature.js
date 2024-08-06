@@ -53,7 +53,7 @@ const CreateCandidature = () => {
 
     // Set the status to 'Non traité'
     formData.append('etat', 'Non traité');
-    console.log('Success:', data);
+    console.log('Success:', formData);
     try {
       const response = await axios.post('/api/submit-candidature', formData, {
         headers: {
