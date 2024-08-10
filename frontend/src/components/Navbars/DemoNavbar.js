@@ -1,25 +1,6 @@
-/*!
-
-=========================================================
-* Argon Design System React - v1.1.2
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/argon-design-system-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-* Licensed under MIT (https://github.com/creativetimofficial/argon-design-system-react/blob/master/LICENSE.md)
-
-* Coded by Creative Tim
-
-=========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-*/
 import React from "react";
 import { Link } from "react-router-dom";
-// JavaScript plugin that hides or shows a component based on your scroll
 import Headroom from "headroom.js";
-// reactstrap components
 import {
   Button,
   UncontrolledCollapse,
@@ -38,11 +19,11 @@ import {
   Col,
   UncontrolledTooltip,
 } from "reactstrap";
+// Supprimer l'importation de l'image si elle n'est plus utilisée
 
 class DemoNavbar extends React.Component {
   componentDidMount() {
     let headroom = new Headroom(document.getElementById("navbar-main"));
-    // initialise
     headroom.init();
   }
   state = {
@@ -180,19 +161,44 @@ class DemoNavbar extends React.Component {
                       <DropdownItem to="/landing-page" tag={Link}>
                         Landing
                       </DropdownItem>
-                      <DropdownItem to="/profile-page" tag={Link}>
+                      <DropdownItem to="/Profile-page" tag={Link}>
                         Profile
                       </DropdownItem>
                       <DropdownItem to="/login-page" tag={Link}>
                         Login
                       </DropdownItem>
-                      <DropdownItem to="/register-page" tag={Link}>
-                        Register
+                      <DropdownItem to="/Formuser-page" tag={Link}>
+                        Formuser
+                      </DropdownItem>
+                      <DropdownItem to="/UserProfile-page" tag={Link}>
+                        UserProfile
                       </DropdownItem>
                     </DropdownMenu>
                   </UncontrolledDropdown>
                 </Nav>
                 <Nav className="align-items-lg-center ml-lg-auto" navbar>
+                  {/* Supprimer la section de l'image de profil */}
+                  {/* <NavItem>
+                    <NavLink
+                      className="nav-link-icon"
+                      to="/Profile-page"
+                      tag={Link}
+                      id="tooltipProfile"
+                    >
+                      <img
+                        alt="Profile"
+                        src={profilePic}
+                        className="rounded-circle"
+                        style={{ width: '30px', height: '30px' }}
+                      />
+                      <span className="nav-link-inner--text d-lg-none ml-2">
+                        Profile
+                      </span>
+                    </NavLink>
+                    <UncontrolledTooltip delay={0} target="tooltipProfile">
+                      Go to Profile
+                    </UncontrolledTooltip>
+                  </NavItem> */}
                   <NavItem>
                     <NavLink
                       className="nav-link-icon"
@@ -241,36 +247,15 @@ class DemoNavbar extends React.Component {
                       Follow us on Twitter
                     </UncontrolledTooltip>
                   </NavItem>
-                  <NavItem>
-                    <NavLink
-                      className="nav-link-icon"
-                      href="https://github.com/creativetimofficial/argon-design-system-react"
-                      id="tooltip112445449"
-                      target="_blank"
-                    >
-                      <i className="fa fa-github" />
-                      <span className="nav-link-inner--text d-lg-none ml-2">
-                        Github
-                      </span>
-                    </NavLink>
-                    <UncontrolledTooltip delay={0} target="tooltip112445449">
-                      Star us on Github
-                    </UncontrolledTooltip>
-                  </NavItem>
                   <NavItem className="d-none d-lg-block ml-lg-4">
-                    <Button
-                      className="btn-neutral btn-icon"
-                      color="default"
-                      href="https://www.creative-tim.com/product/argon-design-system-react?ref=adsr-navbar"
-                      target="_blank"
-                    >
-                      <span className="btn-inner--icon">
-                        <i className="fa fa-cloud-download mr-2" />
-                      </span>
-                      <span className="nav-link-inner--text ml-1">
-                        Download
-                      </span>
-                    </Button>
+                    <Link to="/UserProfile-page">
+                      <Button className="btn-neutral btn-icon" color="default">
+                        <span className="btn-inner--icon">
+                          <i className="ni ni-user" />
+                        </span>
+                        <span className="btn-inner--text">Profile</span>
+                      </Button>
+                    </Link>
                   </NavItem>
                 </Nav>
               </UncontrolledCollapse>

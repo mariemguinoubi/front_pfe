@@ -1,4 +1,4 @@
-const Offre = require('../Models/Offre');
+const Offre = require('../models/Offre');
 
 const getAll = (req, res, next) => {
   Offre.find()

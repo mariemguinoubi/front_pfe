@@ -1,17 +1,17 @@
-const Candidature = require('../Models/Candidature');
+const Candidature = require('../models/Candidature');
 
 const saveCandidature = (req, res, next) => {
   const { disponibilite, etat } = req.body;
 
   // Check if files are present
-  if (!req.files || !req.files.cv || !req.files.lettreMotivation) {
-    return res.status(400).json({ error: 'Files cv and lettreMotivation are required' });
+  if (!req.files || !req.files.cv || !req.files.lettreDeMotivation) {
+    return res.status(400).json({ error: 'Files cv and lettreDeMotivation are required' });
   }
 
   const cv = req.files.cv[0].buffer; // Use .buffer to access binary data
-  const lettreMotivation = req.files.lettreMotivation[0].buffer;
+  const lettreDeMotivation = req.files.lettreDeMotivation[0].buffer;
 
-  const candidature = new Candidature({ cv, lettreMotivation, disponibilite, etat });
+  const candidature = new Candidature({ cv, lettreDeMotivation, disponibilite, etat });
 
   candidature.save()
     .then(savedCandidature => res.status(200).json(savedCandidature))
@@ -29,8 +29,8 @@ const updateCandidature = (req, res, next) => {
     if (req.files.cv && req.files.cv[0]) {
       updateData.cv = req.files.cv[0].buffer; // Use .buffer to access binary data
     }
-    if (req.files.lettreMotivation && req.files.lettreMotivation[0]) {
-      updateData.lettreMotivation = req.files.lettreMotivation[0].buffer;
+    if (req.files.lettreDeMotivation && req.files.lettreDeMotivation[0]) {
+      updateData.lettreDeMotivation = req.files.lettreDeMotivation[0].buffer;
     }
   }
 

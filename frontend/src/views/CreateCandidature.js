@@ -17,13 +17,11 @@ import {
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import SimpleFooter from "components/Footers/SimpleFooter.js";
 
-
+// Define the validation schema
 const validationSchema = Yup.object().shape({
   disponibilite: Yup.string().required('Disponibilité is required'),
-  cv: Yup.mixed()
-    .required('CV is required'),
-  lettreDeMotivation: Yup.mixed()
-    .required('Lettre de motivation is required')
+  cv: Yup.mixed().required('CV is required'),
+  lettreDeMotivation: Yup.mixed().required('Lettre de motivation is required')
 });
 
 const CreateCandidature = () => {
@@ -41,28 +39,22 @@ const CreateCandidature = () => {
     }
   }, []);
 
-  const onSubmit = async data => {
-    const formData = new FormData();
-    formData.append('disponibilite', data.disponibilite);
-    formData.append('cv', data.cv[0]); // Append the file object
-    formData.append('lettreDeMotivation', data.lettreDeMotivation[0]); // Append the file object
-
-    // Get the current date
-    const currentDate = new Date().toISOString();
-    formData.append('dateSoumission', currentDate);
-
-    // Set the status to 'Non traité'
-    formData.append('etat', 'Non traité');
-    console.log('Success:', formData);
+  const onSubmit = async (data) => {
     try {
-      const response = await axios.post('/api/submit-candidature', formData, {
+      const formData = new FormData();
+      formData.append('disponibilite', data.disponibilite);
+      formData.append('cv', data.cv[0]);
+      formData.append('lettreDeMotivation', data.lettreDeMotivation[0]);
+
+      const response = await axios.post('http://localhost:5000/candidatures', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
+
       console.log('Success:', response.data);
     } catch (error) {
-      console.error('Error:', error);
+      console.error('Error:', error.response ? error.response.data : error.message);
     }
   };
 
@@ -81,7 +73,7 @@ const CreateCandidature = () => {
                   <Col className="order-lg-1" lg="4"></Col>
                 </Row>
                 <div className="text-center mt-5">
-                  <h3>Apply for an application</h3>
+                  <h3>Apply for an Application</h3>
                 </div>
                 <div className="mt-5 py-5 border-top text-center">
                   <Row className="justify-content-center">
@@ -90,7 +82,7 @@ const CreateCandidature = () => {
                         <FormGroup>
                           <div className="row">
                             <div className="col-md-6">
-                            Availability
+                              Availability
                             </div>
                             <div className="col-md-6">
                               <InputGroup className="input-group-alternative mb-3">
@@ -98,7 +90,7 @@ const CreateCandidature = () => {
                                   name="disponibilite"
                                   control={control}
                                   render={({ field }) => (
-                                    <Input {...field} placeholder="" type="text" />
+                                    <Input {...field} placeholder="Enter availability" type="text" />
                                   )}
                                 />
                               </InputGroup>
@@ -117,8 +109,11 @@ const CreateCandidature = () => {
                                   name="cv"
                                   control={control}
                                   render={({ field }) => (
-                                    <Input {...field} placeholder="" type="file"   accept="application/pdf,application/msword,
-                                    application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+                                    <Input
+                                      type="file"
+                                      accept=".pdf,.doc,.docx"
+                                      onChange={(e) => field.onChange(e.target.files)}
+                                    />
                                   )}
                                 />
                               </InputGroup>
@@ -129,7 +124,7 @@ const CreateCandidature = () => {
                         <FormGroup>
                           <div className="row">
                             <div className="col-md-6">
-                            Motivation Letter
+                              Motivation Letter
                             </div>
                             <div className="col-md-6">
                               <InputGroup className="input-group-alternative mb-3">
@@ -137,8 +132,11 @@ const CreateCandidature = () => {
                                   name="lettreDeMotivation"
                                   control={control}
                                   render={({ field }) => (
-                                    <Input {...field} placeholder="" type="file"   accept="application/pdf,application/msword,
-                                    application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+                                    <Input
+                                      type="file"
+                                      accept=".pdf,.doc,.docx"
+                                      onChange={(e) => field.onChange(e.target.files)}
+                                    />
                                   )}
                                 />
                               </InputGroup>

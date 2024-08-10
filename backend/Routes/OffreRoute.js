@@ -1,5 +1,5 @@
 const express = require('express');
-const offreController = require('../Controllers/OffreContr');
+const offreController = require('../controllers/OffreContr');
 const router = express.Router();
 
 router.get('/', offreController.getAll);

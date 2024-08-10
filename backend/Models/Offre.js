@@ -2,13 +2,13 @@ const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const OffreSchema = new Schema({
-    titre: {
+    title: {
         type: String,
     },
     description: {
         type: String,
     },
-    dateexp: {
+    date : {
         type: Date,
     },
     date_creation: {

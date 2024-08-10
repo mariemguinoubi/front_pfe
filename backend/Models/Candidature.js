@@ -6,7 +6,7 @@ const CandidatureSchema = new Schema({
         type: Buffer,
         required: true
     },
-    lettreMotivation: {
+    lettreDeMotivation: {
         type: Buffer,
         required: true
     },

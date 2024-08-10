@@ -22,61 +22,8 @@ class GetCandidature extends React.Component {
   state = {
     currentPage: 1,
     itemsPerPage: 3,
-    people: [
-      {
-        id: 1,
-        name: "Ryan Tompson",
-        role: "Web Developer",
-        imgSrc: team1,
-        competence: "React Node.js JavaScript",
-        date: "2024-07-30",
-        availability: "Immediate",
-        cvFile: "cv-ryan.pdf",
-        motivationLetterFile: "motivation-letter-ryan.pdf",
-        status: "Not Processed",
-        email: "user1@example.com"
-      },
-      {
-        id: 2,
-        name: "Romina Hadid",
-        role: "Marketing Strategist",
-        imgSrc: team2,
-        competence: "SEO Content Creation Branding",
-        date: "2024-07-28",
-        availability: "Available in August",
-        cvFile: "cv-romina.pdf",
-        motivationLetterFile: "motivation-letter-romina.pdf",
-        status: "Accepted",
-        email: "user2@example.com"
-      },
-      {
-        id: 3,
-        name: "Alex Johnson",
-        role: "Data Scientist",
-        imgSrc: team3,
-        competence: "Python Machine Learning Data Analysis",
-        date: "2024-07-20",
-        availability: "Available in September",
-        cvFile: "cv-alex.pdf",
-        motivationLetterFile: "motivation-letter-alex.pdf",
-        status: "Rejected",
-        email: "user3@example.com"
-      },
-      {
-        id: 4,
-        name: "John Doe",
-        role: "Full Stack Developer",
-        imgSrc: team4,
-        competence: "HTML CSS JavaScript",
-        date: "2024-07-25",
-        availability: "Available in July",
-        cvFile: "cv-john.pdf",
-        motivationLetterFile: "motivation-letter-john.pdf",
-        status: "Pending",
-        email: "user4@example.com"
-      }
-      // Add more people as needed
-    ]
+    people: [],
+    totalItems: 0 // To keep track of the total number of items
   };
 
   componentDidMount() {
@@ -84,27 +31,28 @@ class GetCandidature extends React.Component {
     document.scrollingElement.scrollTop = 0;
     this.refs.main.scrollTop = 0;
 
-    // Uncomment the following lines when ready to use API data
-    /*
-    fetch('YOUR_API_ENDPOINT')
+    this.fetchData();
+  }
+
+  fetchData = () => {
+    fetch('http://localhost:5000/candidatures')
       .then(response => response.json())
       .then(data => {
-        this.setState({ people: data });
+        this.setState({ people: data, totalItems: data.length });
       })
       .catch(error => console.error('Error fetching data:', error));
-    */
-  }
+  };
 
   handlePageChange = (pageNumber) => {
     this.setState({ currentPage: pageNumber });
   };
 
   render() {
-    const { people, currentPage, itemsPerPage } = this.state;
+    const { people, currentPage, itemsPerPage, totalItems } = this.state;
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
     const currentItems = people.slice(indexOfFirstItem, indexOfLastItem);
-    const totalPages = Math.ceil(people.length / itemsPerPage);
+    const totalPages = Math.ceil(totalItems / itemsPerPage);
 
     return (
       <>
@@ -149,19 +97,22 @@ class GetCandidature extends React.Component {
                     <Col key={person.id} className="mb-4">
                       <Card className="h-100">
                         <div className="card-body text-center">
+                          {/* Image - use a placeholder or dynamic source */}
                           <img
                             alt={person.name}
                             className="rounded-circle img-center img-fluid shadow shadow-lg--hover"
-                            src={person.imgSrc}
+                            src={team1} // Replace with dynamic image source if available
                             style={{ width: "150px", height: "150px" }}
                           />
                           <h5 className="card-title mt-3 mb-3">{person.name}</h5>
+                          {/* Displaying attributes relevant to the candidature */}
                           <p className="card-text"><strong>Description:</strong> {person.role}</p>
-                          <p className="card-text"><strong>Submission Date:</strong> {person.date}</p>
-                          <p className="card-text"><strong>Availability:</strong> {person.availability}</p>
+                          <p className="card-text"><strong>Submission Date:</strong> {person.dateSoumission}</p>
+                          <p className="card-text"><strong>Availability:</strong> {person.disponibilite}</p>
                           <p className="card-text"><strong>Skills:</strong></p>
                           <div>
-                            {person.competence.split(' ').map((comp, i) => (
+                            {/* Handle undefined competence gracefully */}
+                            {person.competence ? person.competence.split(' ').map((comp, i) => (
                               <span
                                 key={i}
                                 className="badge mr-1"
@@ -169,25 +120,28 @@ class GetCandidature extends React.Component {
                               >
                                 {comp}
                               </span>
-                            ))}
+                            )) : 'No skills listed'}
                           </div>
                           <p className="card-text mt-3">
-                            <a href={`path/to/cvs/${person.cvFile}`} className="btn btn-warning" download>Download CV</a>
+                            <a href={`path/to/cvs/${person.cv}`} className="btn btn-warning" download>Download CV</a>
                           </p>
                           <p className="card-text mt-3">
-                            <a href={`path/to/letters/${person.motivationLetterFile}`} className="btn btn-info" download>Download Motivation Letter</a>
+                            <a href={`path/to/letters/${person.lettreDeMotivation}`} className="btn btn-info" download>Download Motivation Letter</a>
                           </p>
                           <hr />
                           <p className="card-text"><strong>Email:</strong> {person.email}</p>
                           <p className="card-text">
                             <strong>Status:</strong> 
                             <span
-                              className={`badge ${person.status === 'Accepted' ? 'bg-success' : person.status === 'Not Processed' ? 'bg-warning' : 'bg-danger'}`}
-                              style={{ backgroundColor: person.status === 'Accepted' ? '#28a745' : person.status === 'Not Processed' ? '#ffc107' : '#dc3545' }}
+                              className={`badge ${person.etat === 'Accepted' ? 'bg-success' : person.etat === 'Not Processed' ? 'bg-warning' : 'bg-danger'}`}
+                              style={{ backgroundColor: person.etat === 'Accepted' ? '#28a745' : person.etat === 'Not Processed' ? '#ffc107' : '#dc3545' }}
                             >
-                              {person.status}
+                              {person.etat}
                             </span>
                           </p>
+                          {/* Uncomment the following lines if these attributes are relevant for your application */}
+                          {/* <p className="card-text"><strong>CV File:</strong> {person.cvFile}</p> */}
+                          {/* <p className="card-text"><strong>Motivation Letter File:</strong> {person.motivationLetterFile}</p> */}
                         </div>
                       </Card>
                     </Col>
