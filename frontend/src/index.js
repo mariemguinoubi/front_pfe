@@ -21,7 +21,9 @@ import Formuser from "Formuser";
 import EditUser from "views/EditUser";
 import UserProfile from "UserProfile";
 import Offres from "views/examples/Offres.js";
-
+import AddTaskForm from './views/AddTaskForm';
+import ModifyTaskForm from './views/ModifyTaskForm';
+import TodoList from './views/TodoList';
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -44,7 +46,10 @@ root.render(
       <Route path="/Formuser-page" exact element={<Formuser/>} />
       <Route path="/edituser/:userId" element={<EditUser />} />
       <Route path="/UserProfile-page" exact element={<UserProfile/>} />
-      
+      <Route path="/add-task" exact element={<AddTaskForm />}/>
+      <Route path="/modify-task/:id" exact element={<ModifyTaskForm />}/>
+      <Route path="/list-task" exact element={<TodoList />}/>
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   </BrowserRouter>
