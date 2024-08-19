@@ -24,15 +24,21 @@ const Entretien = require('../models/entretien_model.js');
   }
 };
 
-// Fonction pour créer un nouvel entretien
- const createEntretien = async (req, res) => {
+
+const createEntretien = async (req, res) => {
   try {
     const entretien = await Entretien.create(req.body);
+
+
     res.status(201).json(entretien);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
+
+
+
+
 
 // Fonction pour mettre à jour un entretien existant
  const updateEntretien = async (req, res) => {
@@ -115,5 +121,5 @@ module.exports = {
   createEntretien,
   updateEntretien,
   deleteEntretien,
-  changeEntretienStatus
+  changeEntretienStatus,
 };

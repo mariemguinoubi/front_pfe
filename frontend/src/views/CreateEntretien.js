@@ -23,7 +23,7 @@ const validationSchema = Yup.object().shape({
     .min(new Date(new Date().setDate(new Date().getDate() + 1)), 'La date et l\'heure doivent être dans le futur'),
   location: Yup.string().required('Le lieu est obligatoire'),
   title: Yup.string().required('Le titre est obligatoire'),
-  status: Yup.string().default('pending'),
+  status: Yup.string().default('Pending'),
 });
 
 const CreateEntretien = () => {
@@ -155,7 +155,7 @@ const CreateEntretien = () => {
                                   name="status"
                                   control={control}
                                   render={({ field }) => (
-                                    <Input {...field} placeholder="" type="text" defaultValue="pending" />
+                                    <Input {...field} placeholder="" type="text" defaultValue="Pending" />
                                   )}
                                 />
                               </InputGroup>

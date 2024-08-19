@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
@@ -13,24 +13,31 @@ import {
   Container,
   Row,
   Col,
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
 } from "reactstrap";
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import SimpleFooter from "components/Footers/SimpleFooter.js";
+import { useParams, useNavigate } from "react-router-dom"; // Import useNavigate
 
-// Validation schema
+// Define the validation schema
 const validationSchema = Yup.object().shape({
-  disponibilite: Yup.string().required('Availability is required'),
-  cv: Yup.mixed()
-    .required('CV is required'),
+  disponibilite: Yup.string().required('Disponibilité is required'),
+  cv: Yup.mixed(),
   lettreDeMotivation: Yup.mixed()
-    .required('Motivation letter is required')
 });
 
 const ModifyCandidature = () => {
-  const { handleSubmit, control, formState: { errors }, reset } = useForm({
+  const { id } = useParams(); // Get the candidature id from the route
+  const { handleSubmit, control, setValue, formState: { errors } } = useForm({
     resolver: yupResolver(validationSchema),
   });
-
+  const navigate = useNavigate();
+  const [candidature, setCandidature] = useState(null); // State to store the existing candidature data
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false); // Success modal state
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false); // Delete confirmation modal state
   const mainRef = useRef(null);
 
   useEffect(() => {
@@ -40,69 +47,68 @@ const ModifyCandidature = () => {
       mainRef.current.scrollTop = 0;
     }
 
-    // Fake data for testing
-    const fakeData = {
-      disponibilite: 'Available from June 2024',
-      cv: new File(['dummy content'], 'fake-cv.pdf', { type: 'application/pdf' }), // Fake CV file
-      lettreDeMotivation: new File(['dummy content'], 'fake-motivation-letter.pdf', { type: 'application/pdf' }) // Fake motivation letter file
+    // Fetch the existing candidature data
+    const fetchCandidature = async () => {
+      try {
+        const response = await axios.get(`http://localhost:5000/candidatures/${id}`);
+        setCandidature(response.data);
+        setValue('disponibilite', response.data.disponibilite);
+        // Set file input values manually, if necessary
+        // setValue('cv', response.data.cv); // Might require adjustments based on implementation
+        // setValue('lettreDeMotivation', response.data.lettreDeMotivation); // Might require adjustments based on implementation
+      } catch (error) {
+        console.error('Error fetching candidature:', error);
+      }
     };
 
-    // Populate form with fake data
-    reset({
-      disponibilite: fakeData.disponibilite,
-      cv: [],
-      lettreDeMotivation: []
-    });
-  }, [reset]);
+    fetchCandidature();
+  }, [id, setValue]);
 
-  const onSubmit = async data => {
+  const onSubmit = async (data) => {
     const formData = new FormData();
-    formData.append('disponibilite', data.disponibilite);
+    formData.append('disponibilite', data.disponibilite || '');
 
-    if (data.cv.length > 0) {
+    if (data.cv && data.cv.length > 0) {
       formData.append('cv', data.cv[0]); // Append the file object
     }
-    if (data.lettreDeMotivation.length > 0) {
+    if (data.lettreDeMotivation && data.lettreDeMotivation.length > 0) {
       formData.append('lettreDeMotivation', data.lettreDeMotivation[0]); // Append the file object
     }
 
-    // Get the current date
-    const currentDate = new Date().toISOString();
-    formData.append('dateSoumission', currentDate);
-
-    // Set the status to 'Non traité'
-    formData.append('etat', 'Non traité');
-
-    console.log('Submitted Data:', data);
-
-    // Commented out for backend integration
-    /*
     try {
-      const response = await axios.put('/api/modify-candidature', formData, {
+      const response = await axios.put(`http://localhost:5000/candidatures/${id}`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
       console.log('Success:', response.data);
+      setIsSuccessModalOpen(true); // Open success modal
     } catch (error) {
-      console.error('Error:', error);
+      console.error('Error:', error.response ? error.response.data : error.message);
     }
-    */
   };
 
   const handleDelete = async () => {
-    const candidatureId = "ID_OF_THE_CANDIDATURE_TO_DELETE"; // Replace with the actual ID
-
-    // Commented out for backend integration
-    /*
     try {
-      const response = await axios.delete(`/api/delete-candidature/${candidatureId}`);
+      const response = await axios.delete(`http://localhost:5000/candidatures/${id}`);
       console.log('Delete success:', response.data);
-      // Optionally, you can redirect or show a success message here
+      navigate('/list-candidat');
     } catch (error) {
-      console.error('Delete error:', error);
+      console.error('Delete error:', error.response ? error.response.data : error.message);
     }
-    */
+  };
+
+  const toggleSuccessModal = () => {
+    setIsSuccessModalOpen(!isSuccessModalOpen);
+  };
+
+  const toggleDeleteModal = () => {
+    setIsDeleteModalOpen(!isDeleteModalOpen);
+  };
+
+  const confirmDelete = () => {
+    toggleDeleteModal(); // Close the confirmation modal
+    handleDelete(); // Proceed with deletion
   };
 
   return (
@@ -125,73 +131,93 @@ const ModifyCandidature = () => {
                 <div className="mt-5 py-5 border-top text-center">
                   <Row className="justify-content-center">
                     <Col lg="9">
-                      <Form role="form" onSubmit={handleSubmit(onSubmit)}>
-                        <FormGroup>
-                          <div className="row">
-                            <div className="col-md-6">
-                              Availability
+                      {candidature && (
+                        <Form role="form" onSubmit={handleSubmit(onSubmit)}>
+                          <FormGroup>
+                            <div className="row">
+                              <div className="col-md-6">
+                                Availability
+                              </div>
+                              <div className="col-md-6">
+                                <InputGroup className="input-group-alternative mb-3">
+                                  <Controller
+                                    name="disponibilite"
+                                    control={control}
+                                    render={({ field }) => (
+                                      <Input {...field} placeholder="Enter availability" type="text" />
+                                    )}
+                                  />
+                                </InputGroup>
+                                {errors.disponibilite && <p className="text-danger">{errors.disponibilite.message}</p>}
+                              </div>
                             </div>
-                            <div className="col-md-6">
-                              <InputGroup className="input-group-alternative mb-3">
-                                <Controller
-                                  name="disponibilite"
-                                  control={control}
-                                  render={({ field }) => (
-                                    <Input {...field} placeholder="" type="text" />
-                                  )}
-                                />
-                              </InputGroup>
-                              {errors.disponibilite && <p className="text-danger">{errors.disponibilite.message}</p>}
+                          </FormGroup>
+                          <FormGroup>
+                            <div className="row">
+                              <div className="col-md-6">
+                                CV
+                              </div>
+                              <div className="col-md-6">
+                                {candidature.cv && (
+                                  <p>
+                                    <a href={`http://localhost:5000/candidatures/${id}/download/cv`} target="_blank" rel="noopener noreferrer">Download existing CV</a>
+                                  </p>
+                                )}
+                                <InputGroup className="input-group-alternative mb-3">
+                                  <Controller
+                                    name="cv"
+                                    control={control}
+                                    render={({ field }) => (
+                                      <Input
+                                        type="file"
+                                        accept=".pdf,.doc,.docx"
+                                        onChange={(e) => field.onChange(e.target.files)}
+                                      />
+                                    )}
+                                  />
+                                </InputGroup>
+                                {errors.cv && <p className="text-danger">{errors.cv.message}</p>}
+                              </div>
                             </div>
+                          </FormGroup>
+                          <FormGroup>
+                            <div className="row">
+                              <div className="col-md-6">
+                                Motivation Letter
+                              </div>
+                              <div className="col-md-6">
+                                {candidature.lettreDeMotivation && (
+                                  <p>
+                                    <a href={`http://localhost:5000/candidatures/${id}/download/lettreDeMotivation`} target="_blank" rel="noopener noreferrer">Download existing Motivation Letter</a>
+                                  </p>
+                                )}
+                                <InputGroup className="input-group-alternative mb-3">
+                                  <Controller
+                                    name="lettreDeMotivation"
+                                    control={control}
+                                    render={({ field }) => (
+                                      <Input
+                                        type="file"
+                                        accept=".pdf,.doc,.docx"
+                                        onChange={(e) => field.onChange(e.target.files)}
+                                      />
+                                    )}
+                                  />
+                                </InputGroup>
+                                {errors.lettreDeMotivation && <p className="text-danger">{errors.lettreDeMotivation.message}</p>}
+                              </div>
+                            </div>
+                          </FormGroup>
+                          <div className="text-center">
+                            <Button className="mt-4" color="primary" type="submit">
+                              Save changes
+                            </Button>
+                            <Button className="mt-4 ml-3" color="danger" onClick={toggleDeleteModal}>
+                              Delete
+                            </Button>
                           </div>
-                        </FormGroup>
-                        <FormGroup>
-                          <div className="row">
-                            <div className="col-md-6">
-                              CV
-                            </div>
-                            <div className="col-md-6">
-                              <InputGroup className="input-group-alternative mb-3">
-                                <Controller
-                                  name="cv"
-                                  control={control}
-                                  render={({ field }) => (
-                                    <Input {...field} placeholder="" type="file" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-                                  )}
-                                />
-                              </InputGroup>
-                              {errors.cv && <p className="text-danger">{errors.cv.message}</p>}
-                            </div>
-                          </div>
-                        </FormGroup>
-                        <FormGroup>
-                          <div className="row">
-                            <div className="col-md-6">
-                              Motivation Letter
-                            </div>
-                            <div className="col-md-6">
-                              <InputGroup className="input-group-alternative mb-3">
-                                <Controller
-                                  name="lettreDeMotivation"
-                                  control={control}
-                                  render={({ field }) => (
-                                    <Input {...field} placeholder="" type="file" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-                                  )}
-                                />
-                              </InputGroup>
-                              {errors.lettreDeMotivation && <p className="text-danger">{errors.lettreDeMotivation.message}</p>}
-                            </div>
-                          </div>
-                        </FormGroup>
-                        <div className="text-center">
-                          <Button className="mt-4" color="primary" type="submit">
-                            Save changes
-                          </Button>
-                          <Button className="mt-4 ml-3" color="danger" onClick={handleDelete}>
-                            Delete
-                          </Button>
-                        </div>
-                      </Form>
+                        </Form>
+                      )}
                     </Col>
                   </Row>
                 </div>
@@ -201,6 +227,35 @@ const ModifyCandidature = () => {
         </section>
       </main>
       <SimpleFooter />
+
+      {/* Success Modal */}
+      <Modal isOpen={isSuccessModalOpen} toggle={toggleSuccessModal}>
+        <ModalHeader toggle={toggleSuccessModal}>Success</ModalHeader>
+        <ModalBody>
+          The application has been successfully updated.
+        </ModalBody>
+        <ModalFooter>
+          <Button color="primary" onClick={() => { toggleSuccessModal(); navigate('/Offres-page'); }}>
+            OK
+          </Button>
+        </ModalFooter>
+      </Modal>
+
+      {/* Delete Confirmation Modal */}
+      <Modal isOpen={isDeleteModalOpen} toggle={toggleDeleteModal}>
+        <ModalHeader toggle={toggleDeleteModal}>Confirm Deletion</ModalHeader>
+        <ModalBody>
+          Are you sure you want to delete this application?
+        </ModalBody>
+        <ModalFooter>
+          <Button color="danger" onClick={confirmDelete}>
+            Yes, delete it
+          </Button>{' '}
+          <Button color="secondary" onClick={toggleDeleteModal}>
+            Cancel
+          </Button>
+        </ModalFooter>
+      </Modal>
     </>
   );
 };

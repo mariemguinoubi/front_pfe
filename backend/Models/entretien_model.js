@@ -20,7 +20,7 @@ const entretienSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: ['Pending', 'Accepted', 'Rejected'],
-      default: 'pending',
+      default: 'Pending',
       required: [true, 'Status is required'],
     },
   },

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 import {
   Card,
   CardBody,
@@ -27,10 +28,17 @@ const Offres = () => {
   const [editIndex, setEditIndex] = useState(null);
   const [validationMessage, setValidationMessage] = useState('');
   const [loading, setLoading] = useState(true);
+  const [userID, setUserID] = useState(null);
   const currentDate = new Date().toISOString().split('T')[0];
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Fetch all offers when component mounts
+    // Fetch user ID from localStorage
+    const storedUser = JSON.parse(localStorage.getItem('user'));
+    if (storedUser) {
+      setUserID(storedUser._id);
+    }
+
     const fetchOffers = async () => {
       try {
         const response = await axios.get('http://localhost:5000/offres');
@@ -41,6 +49,7 @@ const Offres = () => {
         setLoading(false);
       }
     };
+
     fetchOffers();
   }, []);
 
@@ -71,7 +80,6 @@ const Offres = () => {
 
     try {
       if (editIndex !== null) {
-        // Update existing card
         await axios.put(`http://localhost:5000/offres/${cards[editIndex]._id}`, newCard);
         setCards(prevCards => {
           const updatedCards = [...prevCards];
@@ -80,7 +88,6 @@ const Offres = () => {
         });
         setEditIndex(null);
       } else {
-        // Create new card
         const response = await axios.post('http://localhost:5000/offres', newCard);
         setCards(prevCards => [...prevCards, response.data]);
       }
@@ -106,6 +113,10 @@ const Offres = () => {
     }
   };
 
+  const handleApply = (id) => {
+    navigate(`/create-candidature/${id}`); // Navigate to CreateCandidature with offer ID
+  };
+
   const renderOffers = () => {
     return (
       <Row>
@@ -123,20 +134,50 @@ const Offres = () => {
                   </CardTitle>
                   <CardText>{card.description}</CardText>
                   <CardText><small className="text-muted">{card.date}</small></CardText>
-                  <div className="d-flex justify-content-center mt-4">
-                    <Button
-                      color="primary"
-                      onClick={() => handleUpdate(index)}
-                    >
-                      {editIndex === index ? 'Editing...' : 'Update'}
-                    </Button>
-                    <Button
-                      color="danger"
-                      className="ml-2"
-                      onClick={() => handleDelete(index)}
-                    >
-                      Delete
-                    </Button>
+                  <div className="d-flex flex-column align-items-center mt-4">
+                    {userID ? (
+                      <>
+                        <div className="mb-2">
+                          <Button
+                            color="primary"
+                            onClick={() => handleUpdate(index)}
+                          >
+                            {editIndex === index ? 'Editing...' : 'Update'}
+                          </Button>
+                          <Button
+                            color="danger"
+                            onClick={() => handleDelete(index)}
+                          >
+                            Delete
+                          </Button>
+                        </div>
+                        <div className="mb-2">
+                          <Button
+                            color="success"
+                            onClick={() => handleApply(card._id)}
+                          >
+                            Apply
+                          </Button>
+                        </div>
+                        <div className="mb-2">
+                          <Button
+                            color="info"
+                            onClick={() => navigate(`/list-candidat/${card._id}`)}
+                          >
+                            Check Candidatures
+                          </Button>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="mb-2">
+                        <Button
+                          color="success"
+                          onClick={() => handleApply(card._id)}
+                        >
+                          Apply
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </CardBody>
               </Card>
@@ -152,7 +193,6 @@ const Offres = () => {
       <DemoNavbar />
       <main>
         <div className="position-relative">
-          {/* Hero section */}
           <section className="section section-lg section-shaped pb-250">
             <div className="shape shape-style-1 shape-default">
               <span />
@@ -183,7 +223,6 @@ const Offres = () => {
           </section>
         </div>
 
-        {/* Form and Offers Section */}
         <section className="section section-lg pt-lg-0 mt--200">
           <Container>
             <Row className="justify-content-center">
@@ -229,22 +268,18 @@ const Offres = () => {
                                 </InputGroupAddon>
                                 <Input
                                   placeholder="Description"
-                                  type="text"
+                                  type="textarea"
                                   name="description"
                                   value={newCard.description}
                                   onChange={handleInputChange}
+                                  rows="5"
                                   required
                                 />
                               </InputGroup>
                             </FormGroup>
                             <FormGroup>
-                              <Label for="date">Date d'expiration</Label>
+                              <Label for="date">Date</Label>
                               <InputGroup className="input-group-alternative mb-3">
-                                <InputGroupAddon addonType="prepend">
-                                  <InputGroupText>
-                                    <i className="ni ni-calendar-grid-58" />
-                                  </InputGroupText>
-                                </InputGroupAddon>
                                 <Input
                                   placeholder="Date"
                                   type="date"
@@ -252,7 +287,6 @@ const Offres = () => {
                                   value={newCard.date}
                                   onChange={handleInputChange}
                                   required
-                                  min={currentDate}
                                 />
                               </InputGroup>
                             </FormGroup>
@@ -260,37 +294,28 @@ const Offres = () => {
                               <Label for="type">Type</Label>
                               <InputGroup className="input-group-alternative mb-3">
                                 <Input
-                                  type="select"
+                                  placeholder="Type"
+                                  type="text"
                                   name="type"
                                   value={newCard.type}
                                   onChange={handleInputChange}
                                   required
-                                >
-                                  <option value="">Select Type</option>
-                                  <option value="stage">Stage</option>
-                                  <option value="formation">Formation</option>
-                                  <option value="pack">Pack</option>
-                                  <option value="emploi">Offre d'emploi</option>
-                                </Input>
+                                />
                               </InputGroup>
                             </FormGroup>
-                            <div className="text-center">
-                              <Button
-                                className="mt-4"
-                                color="primary"
-                                type="submit"
-                              >
-                                {editIndex !== null ? 'Update' : 'Submit'}
-                              </Button>
-                            </div>
+                            <Button
+                              color="primary"
+                              type="submit"
+                              className="btn-block"
+                            >
+                              {editIndex !== null ? 'Update Offer' : 'Add Offer'}
+                            </Button>
                           </Form>
                         </CardBody>
                       </Card>
                     )}
 
-                    {/* Moved Offers Rendering into the Same Card */}
-                    {loading ? <p>Loading...</p> : renderOffers()}
-                    
+                    {!loading ? renderOffers() : <p>Loading...</p>}
                   </CardBody>
                 </Card>
               </Col>

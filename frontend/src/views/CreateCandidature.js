@@ -1,8 +1,9 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import axios from 'axios';
+import { useParams, useNavigate } from 'react-router-dom';
 import {
   Button,
   Card,
@@ -13,6 +14,10 @@ import {
   Container,
   Row,
   Col,
+  Modal, // Import Modal component from reactstrap
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
 } from "reactstrap";
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import SimpleFooter from "components/Footers/SimpleFooter.js";
@@ -25,11 +30,18 @@ const validationSchema = Yup.object().shape({
 });
 
 const CreateCandidature = () => {
+  const navigate = useNavigate(); 
   const { handleSubmit, control, formState: { errors } } = useForm({
     resolver: yupResolver(validationSchema),
   });
 
+  const { id } = useParams(); // Get offreID from the route
+  const storedUser = JSON.parse(localStorage.getItem('user')); // Get user from localStorage
+  const userID = storedUser._id; // Extract userID
   const mainRef = useRef(null);
+
+  // Modal state
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.scrollTop = 0;
@@ -39,20 +51,27 @@ const CreateCandidature = () => {
     }
   }, []);
 
+  const toggleSuccessModal = () => {
+    setIsSuccessModalOpen(!isSuccessModalOpen);
+  };
+
   const onSubmit = async (data) => {
     try {
       const formData = new FormData();
       formData.append('disponibilite', data.disponibilite);
       formData.append('cv', data.cv[0]);
       formData.append('lettreDeMotivation', data.lettreDeMotivation[0]);
+      formData.append('offreID', id); // Add offreID
+      formData.append('userID', userID); // Add userID
 
-      const response = await axios.post('http://localhost:5000/candidatures', formData, {
+      await axios.post('http://localhost:5000/candidatures', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
 
-      console.log('Success:', response.data);
+      // Show the success modal
+      toggleSuccessModal();
     } catch (error) {
       console.error('Error:', error.response ? error.response.data : error.message);
     }
@@ -159,6 +178,19 @@ const CreateCandidature = () => {
         </section>
       </main>
       <SimpleFooter />
+
+      {/* Success Modal */}
+      <Modal isOpen={isSuccessModalOpen} toggle={toggleSuccessModal}>
+        <ModalHeader toggle={toggleSuccessModal}>Success</ModalHeader>
+        <ModalBody>
+          Your application has been successfully submitted!
+        </ModalBody>
+        <ModalFooter>
+          <Button color="primary" onClick={() => navigate('/Offres-page')}>
+            OK
+          </Button>
+        </ModalFooter>
+      </Modal>
     </>
   );
 };

@@ -18,7 +18,7 @@ const OffreSchema = new Schema({
     type: {
         type: String,
     },
-    // candidats: [{
+    // userId: [{
     //     type: Schema.Types.ObjectId,
     //     ref: 'Candidat'
     // }]

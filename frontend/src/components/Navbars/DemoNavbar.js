@@ -6,9 +6,6 @@ import {
   UncontrolledCollapse,
   DropdownMenu,
   DropdownItem,
-  DropdownToggle,
-  UncontrolledDropdown,
-  Media,
   NavbarBrand,
   Navbar,
   NavItem,
@@ -16,34 +13,27 @@ import {
   Nav,
   Container,
   Row,
-  Col,
-  UncontrolledTooltip,
+  Col
 } from "reactstrap";
-// Supprimer l'importation de l'image si elle n'est plus utilisée
 
 class DemoNavbar extends React.Component {
-  componentDidMount() {
-    let headroom = new Headroom(document.getElementById("navbar-main"));
-    headroom.init();
-  }
   state = {
     collapseClasses: "",
     collapseOpen: false,
+ 
   };
 
-  onExiting = () => {
-    this.setState({
-      collapseClasses: "collapsing-out",
-    });
-  };
+  componentDidMount() {
+    let headroom = new Headroom(document.getElementById("navbar-main"));
+    headroom.init();
+ 
+  }
 
-  onExited = () => {
-    this.setState({
-      collapseClasses: "",
-    });
-  };
+ 
+
 
   render() {
+
     return (
       <>
         <header className="header-global">
@@ -88,174 +78,27 @@ class DemoNavbar extends React.Component {
                   </Row>
                 </div>
                 <Nav className="navbar-nav-hover align-items-lg-center" navbar>
-                  <UncontrolledDropdown nav>
-                    <DropdownToggle nav>
-                      <i className="ni ni-ui-04 d-lg-none mr-1" />
-                      <span className="nav-link-inner--text">Components</span>
-                    </DropdownToggle>
-                    <DropdownMenu className="dropdown-menu-xl">
-                      <div className="dropdown-menu-inner">
-                        <Media
-                          className="d-flex align-items-center"
-                          href="https://demos.creative-tim.com/argon-design-system-react/#/documentation/overview?ref=adsr-navbar"
-                          target="_blank"
-                        >
-                          <div className="icon icon-shape bg-gradient-primary rounded-circle text-white">
-                            <i className="ni ni-spaceship" />
-                          </div>
-                          <Media body className="ml-3">
-                            <h6 className="heading text-primary mb-md-1">
-                              Getting started
-                            </h6>
-                            <p className="description d-none d-md-inline-block mb-0">
-                              Learn how to use Argon compiling Scss, change
-                              brand colors and more.
-                            </p>
-                          </Media>
-                        </Media>
-                        <Media
-                          className="d-flex align-items-center"
-                          href="https://demos.creative-tim.com/argon-design-system-react/#/documentation/colors?ref=adsr-navbar"
-                          target="_blank"
-                        >
-                          <div className="icon icon-shape bg-gradient-success rounded-circle text-white">
-                            <i className="ni ni-palette" />
-                          </div>
-                          <Media body className="ml-3">
-                            <h6 className="heading text-primary mb-md-1">
-                              Foundation
-                            </h6>
-                            <p className="description d-none d-md-inline-block mb-0">
-                              Learn more about colors, typography, icons and the
-                              grid system we used for Argon.
-                            </p>
-                          </Media>
-                        </Media>
-                        <Media
-                          className="d-flex align-items-center"
-                          href="https://demos.creative-tim.com/argon-design-system-react/#/documentation/alert?ref=adsr-navbar"
-                          target="_blank"
-                        >
-                          <div className="icon icon-shape bg-gradient-warning rounded-circle text-white">
-                            <i className="ni ni-ui-04" />
-                          </div>
-                          <Media body className="ml-3">
-                            <h5 className="heading text-warning mb-md-1">
-                              Components
-                            </h5>
-                            <p className="description d-none d-md-inline-block mb-0">
-                              Browse our 50 beautiful handcrafted components
-                              offered in the Free version.
-                            </p>
-                          </Media>
-                        </Media>
-                      </div>
-                    </DropdownMenu>
-                  </UncontrolledDropdown>
-                  <UncontrolledDropdown nav>
-                    <DropdownToggle nav>
-                      <i className="ni ni-collection d-lg-none mr-1" />
-                      <span className="nav-link-inner--text">Examples</span>
-                    </DropdownToggle>
-                    <DropdownMenu>
-                      <DropdownItem to="/landing-page" tag={Link}>
-                        Landing
-                      </DropdownItem>
-                      <DropdownItem to="/Profile-page" tag={Link}>
-                        Profile
-                      </DropdownItem>
-                      <DropdownItem to="/login-page" tag={Link}>
-                        Login
-                      </DropdownItem>
-                      <DropdownItem to="/Formuser-page" tag={Link}>
-                        Formuser
-                      </DropdownItem>
-                      <DropdownItem to="/UserProfile-page" tag={Link}>
-                        UserProfile
-                      </DropdownItem>
-                    </DropdownMenu>
-                  </UncontrolledDropdown>
-                </Nav>
-                <Nav className="align-items-lg-center ml-lg-auto" navbar>
-                  {/* Supprimer la section de l'image de profil */}
-                  {/* <NavItem>
-                    <NavLink
-                      className="nav-link-icon"
-                      to="/Profile-page"
-                      tag={Link}
-                      id="tooltipProfile"
-                    >
-                      <img
-                        alt="Profile"
-                        src={profilePic}
-                        className="rounded-circle"
-                        style={{ width: '30px', height: '30px' }}
-                      />
-                      <span className="nav-link-inner--text d-lg-none ml-2">
-                        Profile
-                      </span>
-                    </NavLink>
-                    <UncontrolledTooltip delay={0} target="tooltipProfile">
-                      Go to Profile
-                    </UncontrolledTooltip>
-                  </NavItem> */}
                   <NavItem>
-                    <NavLink
-                      className="nav-link-icon"
-                      href="https://www.facebook.com/creativetim"
-                      id="tooltip333589074"
-                      target="_blank"
-                    >
-                      <i className="fa fa-facebook-square" />
-                      <span className="nav-link-inner--text d-lg-none ml-2">
-                        Facebook
-                      </span>
+                    <NavLink tag={Link} to="/" className="nav-link-inner--text">
+                      Home
                     </NavLink>
-                    <UncontrolledTooltip delay={0} target="tooltip333589074">
-                      Like us on Facebook
-                    </UncontrolledTooltip>
                   </NavItem>
+                  
                   <NavItem>
-                    <NavLink
-                      className="nav-link-icon"
-                      href="https://www.instagram.com/creativetimofficial"
-                      id="tooltip356693867"
-                      target="_blank"
-                    >
-                      <i className="fa fa-instagram" />
-                      <span className="nav-link-inner--text d-lg-none ml-2">
-                        Instagram
-                      </span>
+                    <NavLink tag={Link} to="/profile" className="nav-link-inner--text">
+                      Profile
                     </NavLink>
-                    <UncontrolledTooltip delay={0} target="tooltip356693867">
-                      Follow us on Instagram
-                    </UncontrolledTooltip>
                   </NavItem>
+             
+
                   <NavItem>
-                    <NavLink
-                      className="nav-link-icon"
-                      href="https://twitter.com/creativetim"
-                      id="tooltip184698705"
-                      target="_blank"
+                    <Button
+                      className="btn-neutral"
+                      color="default"
+                      onClick={() => this.props.history.push("/logout")}
                     >
-                      <i className="fa fa-twitter-square" />
-                      <span className="nav-link-inner--text d-lg-none ml-2">
-                        Twitter
-                      </span>
-                    </NavLink>
-                    <UncontrolledTooltip delay={0} target="tooltip184698705">
-                      Follow us on Twitter
-                    </UncontrolledTooltip>
-                  </NavItem>
-                  <NavItem className="d-none d-lg-block ml-lg-4">
-                    <Link to="/UserProfile-page">
-                      <Button className="btn-neutral btn-icon" color="default">
-                        <span className="btn-inner--icon">
-                          <i className="ni ni-user" />
-                        </span>
-                        <span className="btn-inner--text">Profile</span>
-                      </Button>
-                    </Link>
+                      Logout
+                    </Button>
                   </NavItem>
                 </Nav>
               </UncontrolledCollapse>

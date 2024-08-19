@@ -57,7 +57,7 @@ const login = (req, res, next) => {
                     }
                     if (result) {
                         // Password matches, generate a token
-                        const token = jwt.sign({ email: user.email }, 'verySecretValue', { expiresIn: '1h' });
+                        const token = jwt.sign({ email: user.email }, 'verySecretValue', { expiresIn: '6h' });
                         return res.status(200).json({
                             message: 'Login successful',
                             token,

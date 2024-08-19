@@ -26,12 +26,12 @@ const candidaturerouter = require('./routes/CandidatureRouter'); // Ensure the p
 const entretienRouter = require('./routes/entretien_router'); // Ensure the path to the CandidatureRoute is correct
 
 
+
 app.use('/offres', offrerouter);
 app.use('/candidatures', candidaturerouter);
 app.use('/user' , UserRoute)
 app.use('/entretiens', entretienRouter);
 app.use('/taches', tachesRoute);
-
 app.listen(5000, () => {
   console.log('Server is running on port 5000');
 });

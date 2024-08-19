@@ -21,6 +21,15 @@ const CandidatureSchema = new Schema({
     dateSoumission: {
         type: Date,
         default: Date.now
+    },
+        userId: {
+        type: Schema.Types.ObjectId,
+        ref: 'Candidat',
+        
+    },
+        offreId: {
+        type: Schema.Types.ObjectId,
+        ref: 'Offre'
     }
 });
 

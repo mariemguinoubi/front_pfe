@@ -11,12 +11,13 @@ import Landing from "views/examples/Landing.js";
 import Login from "views/examples/Login.js";
 import Profile from "views/examples/Profile.js";
 import Register from "views/examples/Register.js";
-import ModifyCandidature from "views/ModifyCandidature.js"; // Capitalized name
+import ModifyCandidature from "views/ModifyCandidature.js";
 import CreateCandidature from "views/CreateCandidature.js";
 import GetCandidature from "views/GetCandidature.js";
 import CreateEntretien from "views/CreateEntretien";
 import ModifyEnretien from "views/ModifyEnretien";
 import GetEntretien from "views/GetEntretien";
+import GetListEntretien from "views/GetListEntretien";
 import Formuser from "Formuser";
 import EditUser from "views/EditUser";
 import UserProfile from "UserProfile";
@@ -24,33 +25,46 @@ import Offres from "views/examples/Offres.js";
 import AddTaskForm from './views/AddTaskForm';
 import ModifyTaskForm from './views/ModifyTaskForm';
 import TodoList from './views/TodoList';
+import PrivateRoute from './views/PrivateRoute'; // Import the PrivateRoute component
+import PublicRoute from './views/PublicRoute'; // Import the PublicRoute component
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/" exact element={<Index />} />
+      <Route path="/landing-page" exact element={<Landing />} />
+
+      {/* Public Routes */}
+      <Route path="/login-page" element={<PublicRoute element={<Login />} />} />
+      <Route path="/register-page" element={<PublicRoute element={<Register />} />} />
+
+      {/* Private Routes */}
+      <Route path="/profile-page" element={<PrivateRoute element={<Profile />} />} />
+      <Route path="/Offres-page" element={<Offres />}  />
+      <Route path="/list-candidat/:id" element={<PrivateRoute element={<GetCandidature />} />} />
+      <Route path="/create-candidature/:id" element={<PrivateRoute element={<CreateCandidature />} />} />
+      <Route path="/modify-candidature/:id" element={<PrivateRoute element={<ModifyCandidature />} />} />
+      <Route path="/create-entretien" element={<PrivateRoute element={<CreateEntretien />} />} />
+      <Route path="/modify-enretien/:id" element={<PrivateRoute element={<ModifyEnretien />} />} />
+      <Route path="/entretien" element={<PrivateRoute element={<GetEntretien />} />} />
+      <Route path="/List-Entretien" element={<PrivateRoute element={<GetListEntretien />} />} />
+
+      <Route path="/Formuser-page" element={<PublicRoute element={<Formuser />} />} />
+      <Route path="/edituser/:userId" element={<PrivateRoute element={<EditUser />} />} />
+      <Route path="/UserProfile-page" element={<PrivateRoute element={<UserProfile />} />} />
+      <Route path="/add-task" element={<PrivateRoute element={<AddTaskForm />} />} />
+      <Route path="/modify-task/:id" element={<PrivateRoute element={<ModifyTaskForm />} />} />
+      <Route path="/list-task" element={<PrivateRoute element={<TodoList />} />} />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+};
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(
   <BrowserRouter>
-    <Routes>
-      <Route path="/" exact element={<Index />} />
-      <Route path="/landing-page" exact element={<Landing />} />
-      <Route path="/login-page" exact element={<Login />} />
-      <Route path="/profile-page" exact element={<Profile />} />
-      <Route path="/register-page" exact element={<Register />} />
-      <Route path="/Offres-page" exact element={<Offres />} />
-      <Route path="/list-candidat" exact element={<GetCandidature />} />
-      <Route path="/create-candidature" exact element={<CreateCandidature />} /> {/* Adjusted path */}
-      <Route path="/modify-candidature" exact element={<ModifyCandidature />} /> {/* Adjusted path */}
-      <Route path="/create-entretien" exact element={<CreateEntretien />} /> {/* Adjusted path */}
-      <Route path="/modify-candidature" exact element={<ModifyCandidature />} /> {/* Adjusted path */}
-      <Route path="/modify-enretien/:id" exact element={<ModifyEnretien />} /> {/* Adjusted path */}
-      <Route path="/list-entretien" exact element={<GetEntretien />} />
-      <Route path="/Formuser-page" exact element={<Formuser/>} />
-      <Route path="/edituser/:userId" element={<EditUser />} />
-      <Route path="/UserProfile-page" exact element={<UserProfile/>} />
-      <Route path="/add-task" exact element={<AddTaskForm />}/>
-      <Route path="/modify-task/:id" exact element={<ModifyTaskForm />}/>
-      <Route path="/list-task" exact element={<TodoList />}/>
-
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <AppRoutes />
   </BrowserRouter>
 );

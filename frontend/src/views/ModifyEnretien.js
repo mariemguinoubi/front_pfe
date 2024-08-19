@@ -43,19 +43,27 @@ const ModifyEnretient = () => {
     if (mainRef.current) {
       mainRef.current.scrollTop = 0;
     }
-
+  
     // Fetch existing data
     const fetchData = async () => {
       try {
         const response = await axios.get(`http://localhost:5000/entretiens/get/${id}`);
-        reset(response.data);
+        
+        // Format the date to yyyy-MM-ddTHH:mm
+        const formattedData = {
+          ...response.data,
+          date: response.data.date ? new Date(response.data.date).toISOString().slice(0, 16) : ''
+        };
+  
+        reset(formattedData);
       } catch (error) {
         console.error('Error fetching data:', error);
       }
     };
-
+  
     fetchData();
   }, [id, reset]);
+  
 
   const onSubmit = async data => {
     try {
