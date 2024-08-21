@@ -24,6 +24,8 @@ const tachesRoute = require('./routes/taches.route')
 const offrerouter = require('./routes/OffreRoute'); // Ensure the path to the OffreRoute is correct
 const candidaturerouter = require('./routes/CandidatureRouter'); // Ensure the path to the CandidatureRoute is correct
 const entretienRouter = require('./routes/entretien_router'); // Ensure the path to the CandidatureRoute is correct
+const chatRouter = require('./routes/chatRoute'); // Ensure the path to the CandidatureRoute is correct
+const messageRoute = require('./routes/messageRoute'); // Ensure the path to the CandidatureRoute is correct
 
 
 
@@ -32,6 +34,8 @@ app.use('/candidatures', candidaturerouter);
 app.use('/user' , UserRoute)
 app.use('/entretiens', entretienRouter);
 app.use('/taches', tachesRoute);
+app.use('/chats', chatRouter);
+app.use('/messages', messageRoute);
 app.listen(5000, () => {
   console.log('Server is running on port 5000');
 });
