@@ -27,7 +27,7 @@ import ModifyTaskForm from './views/ModifyTaskForm';
 import TodoList from './views/TodoList';
 import PrivateRoute from './views/PrivateRoute'; // Import the PrivateRoute component
 import PublicRoute from './views/PublicRoute'; // Import the PublicRoute component
-
+import ChatPage from './views/ChatPage'; 
 const AppRoutes = () => {
   return (
     <Routes>
@@ -55,6 +55,9 @@ const AppRoutes = () => {
       <Route path="/add-task" element={<PrivateRoute element={<AddTaskForm />} />} />
       <Route path="/modify-task/:id" element={<PrivateRoute element={<ModifyTaskForm />} />} />
       <Route path="/list-task" element={<PrivateRoute element={<TodoList />} />} />
+      <Route path="/chat"  element={<PrivateRoute element={<ChatPage />} />} />
+    <Route path="/chat/:firstID/:secondId" element={<PrivateRoute element={<ChatPage />} />} />
+    
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

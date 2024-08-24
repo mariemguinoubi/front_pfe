@@ -8,5 +8,6 @@ const router = express.Router();
 
 router.post('/', msg.createMessage);
 router.get('/:chatId',msg.getMessages);
+router.get('/notif/:userId', msg.getNotifications);
 
 module.exports = router;

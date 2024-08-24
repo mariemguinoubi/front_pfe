@@ -1,6 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Headroom from "headroom.js";
+import NotificationsPage from "../../views/NotificationsPage.js";
+
+
 import {
   Button,
   UncontrolledCollapse,
@@ -90,12 +93,16 @@ class DemoNavbar extends React.Component {
                     </NavLink>
                   </NavItem>
              
-
+                  <NavItem>
+                 <NotificationsPage/>
+                </NavItem>
                   <NavItem>
                     <Button
                       className="btn-neutral"
                       color="default"
-                      onClick={() => this.props.history.push("/logout")}
+                      onClick={() => {localStorage.removeItem('user');
+                        localStorage.removeItem('authToken')
+                      }}
                     >
                       Logout
                     </Button>

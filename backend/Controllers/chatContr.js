@@ -7,7 +7,7 @@ const chatModel = require('../models/chatModel.js');
         const chat=await chatModel.findOne({
             members:{$all:[firstId,secondId]}
         })
-        if(chat)return res.status(200).jason(chat);
+        if(chat)return res.status(200).json(chat);
         const newChat=new chatModel({
             members:[firstId,secondId]
         })
