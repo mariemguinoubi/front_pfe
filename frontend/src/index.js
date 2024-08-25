@@ -19,6 +19,7 @@ import ModifyEnretien from "views/ModifyEnretien";
 import GetEntretien from "views/GetEntretien";
 import GetListEntretien from "views/GetListEntretien";
 import Formuser from "Formuser";
+import ConsultTask from "views/ConsultTask";
 import EditUser from "views/EditUser";
 import UserProfile from "UserProfile";
 import Offres from "views/examples/Offres.js";
@@ -57,6 +58,7 @@ const AppRoutes = () => {
       <Route path="/list-task" element={<PrivateRoute element={<TodoList />} />} />
       <Route path="/chat"  element={<PrivateRoute element={<ChatPage />} />} />
     <Route path="/chat/:firstID/:secondId" element={<PrivateRoute element={<ChatPage />} />} />
+    <Route path="/consult-task/:id" element={<PrivateRoute element={<ConsultTask />}/>} /> {/* New route */}
     
 
       <Route path="*" element={<Navigate to="/" replace />} />

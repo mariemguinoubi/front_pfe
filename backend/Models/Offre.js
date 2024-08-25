@@ -18,10 +18,10 @@ const OffreSchema = new Schema({
     type: {
         type: String,
     },
-    // userId: [{
-    //     type: Schema.Types.ObjectId,
-    //     ref: 'Candidat'
-    // }]
+    userId: {
+        type: Schema.Types.ObjectId,
+        ref: 'user'
+    }
 });
 
 const Offre = mongoose.model('Offre', OffreSchema);

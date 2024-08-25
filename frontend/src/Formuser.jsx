@@ -32,7 +32,7 @@ const Formuser = () => {
     birthdate: '',      // Date of Birth
     description: '',    // Description
     password: '',       // Password
-    image: ''           // Image
+    image: null           // Image
   });
 
   const [errors, setErrors] = useState({});
@@ -133,7 +133,9 @@ const Formuser = () => {
         });
   
         alert('Form submitted successfully');
-        console.log(response.data); // handle the response from the backend if necessary
+        const {user} = response.data;
+        localStorage.setItem('authToken', response.data.token);
+        localStorage.setItem('user', JSON.stringify(response.data.user));
         navigate('/');
       } catch (error) {
         console.error('There was an error submitting the form', error);

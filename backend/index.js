@@ -5,6 +5,7 @@ const morgan = require("morgan");
 const bodyParser = require("body-parser");
 const http = require('http'); // Import http module for server
 const socketIo = require('socket.io'); // Import socket.io
+const path = require('path'); 
 
 const app = express();
 app.use(morgan('dev'));
@@ -34,6 +35,8 @@ app.use('/entretiens', entretienRouter);
 app.use('/taches', tachesRoute);
 app.use('/chats', chatRouter);
 app.use('/messages', messageRoute);
+
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Create an HTTP server
 const server = http.createServer(app);

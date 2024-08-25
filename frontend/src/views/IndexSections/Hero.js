@@ -1,123 +1,127 @@
-/*!
-
-=========================================================
-* Argon Design System React - v1.1.2
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/argon-design-system-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-* Licensed under MIT (https://github.com/creativetimofficial/argon-design-system-react/blob/master/LICENSE.md)
-
-* Coded by Creative Tim
-
-=========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-*/
 import React from "react";
+import { Container, Row, Col, Button} from "reactstrap";
+import backgroundImage from '../../assets/img/brand/bureau-de-recrutement.webp';
+import recruiterImage from '../../assets/img/brand/cabinet-recrutement-dsi.jpg';
 
-// reactstrap components
-import { Button, Container, Row, Col } from "reactstrap";
 
-class Hero extends React.Component {
-  render() {
-    return (
-      <>
-        <div className="position-relative">
-          {/* Hero for FREE version */}
-          <section className="section section-hero section-shaped">
-            {/* Background circles */}
-            <div className="shape shape-style-1 shape-default">
-              <span className="span-150" />
-              <span className="span-50" />
-              <span className="span-50" />
-              <span className="span-75" />
-              <span className="span-100" />
-              <span className="span-75" />
-              <span className="span-50" />
-              <span className="span-100" />
-              <span className="span-50" />
-              <span className="span-100" />
-            </div>
-            <Container className="shape-container d-flex align-items-center py-lg">
-              <div className="col px-0">
-                <Row className="align-items-center justify-content-center">
-                  <Col className="text-center" lg="6">
-                    <img
-                      alt="..."
-                      className="img-fluid"
-                      src={require("assets/img/brand/argon-react-white.png")}
-                      style={{ width: "200px" }}
-                    />
-                    <p className="lead text-white">
-                      A beautiful Design System for Bootstrap 4. It's Free and
-                      Open Source.
-                    </p>
-                    <div className="btn-wrapper mt-5">
-                      <Button
-                        className="btn-white btn-icon mb-3 mb-sm-0"
-                        color="default"
-                        href="https://www.creative-tim.com/product/argon-design-system-react?ref=adsr-landing-page"
-                        size="lg"
-                      >
-                        <span className="btn-inner--icon mr-1">
-                          <i className="ni ni-cloud-download-95" />
-                        </span>
-                        <span className="btn-inner--text">Download React</span>
-                      </Button>{" "}
-                      <Button
-                        className="btn-icon mb-3 mb-sm-0"
-                        color="github"
-                        href="https://github.com/creativetimofficial/argon-design-system-react"
-                        size="lg"
-                        target="_blank"
-                      >
-                        <span className="btn-inner--icon mr-1">
-                          <i className="fa fa-github" />
-                        </span>
-                        <span className="btn-inner--text">
-                          <span className="text-warning mr-1">Star us</span>
-                          on Github
-                        </span>
-                      </Button>
-                    </div>
-                    <div className="mt-5">
-                      <small className="text-white font-weight-bold mb-0 mr-2">
-                        *proudly coded by
-                      </small>
-                      <img
-                        alt="..."
-                        className="ml-1"
-                        style={{ height: "28px" }}
-                        src={require("assets/img/brand/creativetim-white-slim.png")}
-                      />
-                    </div>
-                  </Col>
-                </Row>
-              </div>
-            </Container>
-            {/* SVG separator */}
-            <div className="separator separator-bottom separator-skew zindex-100">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-                version="1.1"
-                viewBox="0 0 2560 100"
-                x="0"
-                y="0"
-              >
-                <polygon
-                  className="fill-white"
-                  points="2560 0 2560 100 0 100"
-                />
-              </svg>
-            </div>
-          </section>
-        </div>
-      </>
-    );
+const styles = {
+  heroContainer: {
+    position: "relative",
+    height: "100vh",
+    overflow: "hidden",
+   
+  },
+  heroSlide: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: "100%",
+    height: "100%",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    transition: "opacity 1s ease-in-out",
+    
+  },
+  textContainer: {
+    position: 'absolute',
+    bottom: '10px',
+    left: '20px',
+    padding: '10px',
+    backgroundColor: '#fff',
+    borderRadius: '5px',
+    zIndex: 10,
+    color:'#212529',
+  },
+  shapeContainer: {
+    position: 'relative',
+    color:'#212529',
+  },
+  separator: {
+    marginTop: '50px',
+  
   }
+};
+
+const keyframes = `
+@keyframes slideAnimation {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  30% { opacity: 1; }
+  40% { opacity: 0; }
 }
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+`;
+
+const Hero = () => {
+  return (
+    <div style={styles.heroContainer}>
+      <style>{`
+        ${keyframes}
+        .fadeIn-1 { animation: fadeIn 10s infinite; animation-delay: 0s; }
+        .fadeIn-2 { animation: fadeIn 10s infinite; animation-delay: 2s; }
+        .fadeIn-3 { animation: fadeIn 10s infinite; animation-delay: 4s; }
+        .fadeIn-4 { animation: fadeIn 10s infinite; animation-delay: 6s; }
+        .fadeIn-5 { animation: fadeIn 10s infinite; animation-delay: 8s; }
+      `}</style>
+      <div
+        style={{
+          ...styles.heroSlide,
+          backgroundImage: `url(${backgroundImage})`,
+          animation: "slideAnimation 10s infinite",
+        }}
+      >
+        {/* Slide 1 Content */}
+      </div>
+      <div
+        style={{
+          ...styles.heroSlide,
+          backgroundImage: `url(${recruiterImage})`,
+          animation: "slideAnimation 10s infinite",
+          animationDelay: "5s",
+        }}
+      >
+        <div style={styles.textContainer} className="text-overlay">
+          <div className="fadeIn-1"><h1 className="text-lightblue">You Are a Candidate</h1></div>
+          <div className="fadeIn-2"><h2 className="text-lightgreen">We Are Looking For</h2></div>
+          <div className="fadeIn-3"><h3 className="text-lightcoral">Efficiency</h3></div>
+          <div className="fadeIn-4"><h3 className="text-lightgoldenrodyellow">Reliability</h3></div>
+          <div className="fadeIn-5"><h3 className="text-lightpink">Integrity</h3></div>
+        </div>
+      </div>
+      <div style={{ ...styles.shapeContainer, color: '#212529' }} className="shape-container d-flex align-items-center py-lg">
+  <Row className="align-items-center justify-content-center">
+    <Col className="text-center" lg="6">
+      <h1 style={{ color: 'yourH1Color' }}>Welcome to Our Platform</h1>
+      <p style={{ color: 'yourPColor' }}>
+        Optimize your recruitment processes with our all-in-one, intuitive platform.
+      </p>
+    </Col>
+  </Row>
+</div>
+
+
+      <div style={styles.separator} className="separator separator-bottom separator-skew zindex-100">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          version="1.1"
+          viewBox="0 0 2560 100"
+          x="0"
+          y="0"
+        >
+          <polygon
+            className="fill-white"
+            points="2560 0 2560 100 0 100"
+          />
+        </svg>
+      </div>
+    </div>
+  );
+};
 
 export default Hero;

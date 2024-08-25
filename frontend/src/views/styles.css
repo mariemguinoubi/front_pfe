@@ -1,0 +1,87 @@
+/* Style pour le groupe d'input */
+.search-group {
+    max-width: 500px; /* Largeur maximale */
+    margin: 0 auto; /* Centrage horizontal */
+    border-radius: 30px; /* Coins arrondis plus marqués */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Ombre douce et élégante */
+    overflow: hidden; /* Assure que les coins arrondis sont bien appliqués */
+    transition: box-shadow 0.3s ease-in-out; /* Animation douce pour les changements d'ombre */
+    display: flex; /* Flexbox pour aligner les éléments */
+    align-items: center; /* Centre verticalement les éléments */
+  }
+  
+  /* Style pour l'input */
+  .search-input {
+    border: 1px solid #dcdcdc; /* Bordure gris clair */
+    border-radius: 30px; /* Coins arrondis */
+    padding: 12px 20px; /* Espacement interne */
+    font-size: 16px; /* Taille de police */
+    outline: none; /* Supprime le contour par défaut */
+    transition: all 0.3s ease; /* Animation douce pour les changements */
+    flex: 1; /* Occupe l'espace restant */
+    background-color: #f1f1f1; /* Fond gris très clair */
+  }
+  
+  .search-input:focus {
+    border: 2px solid #b0b0b0; /* Bordure gris moyen au focus */
+    box-shadow: 0 0 8px rgba(176, 176, 176, 0.25); /* Ombre légère autour de l'input */
+  }
+  
+  /* Style pour le texte d'entrée */
+  .input-group-text {
+    border: none; /* Supprime la bordure */
+    background-color: #b0b0b0; /* Fond gris moyen */
+    color: #fff; /* Couleur du texte blanc */
+    border-radius: 30px 0 0 30px; /* Coins arrondis à gauche */
+    padding: 12px 15px; /* Espacement interne */
+    font-size: 18px; /* Taille de police pour l'icône */
+    display: flex; /* Flexbox pour centrer l'icône */
+    align-items: center; /* Centre verticalement l'icône */
+    transition: background-color 0.3s ease; /* Animation douce pour la couleur de fond */
+  }
+  
+  .input-group-text:hover {
+    background-color: #a0a0a0; /* Couleur de fond plus claire au survol */
+  }
+  
+  /* Style pour le bouton de suppression */
+  .search-group .input-group-append .btn {
+    border: none; /* Supprime la bordure */
+    background-color: transparent; /* Fond transparent */
+  }
+  
+  .search-group .input-group-append .btn .ni-fat-remove {
+    font-size: 18px; /* Taille de police pour l'icône */
+    color: #b0b0b0; /* Couleur de l'icône */
+  }
+  
+  /* Style pour le dropdown */
+  .dropdown-toggle {
+    border: 1px solid #dcdcdc; /* Bordure gris clair */
+    border-radius: 30px; /* Coins arrondis */
+    background-color: #f1f1f1; /* Fond gris très clair */
+    padding: 12px 20px; /* Espacement interne */
+    font-size: 16px; /* Taille de police */
+    transition: background-color 0.3s ease; /* Animation douce pour le changement de couleur de fond */
+  }
+  
+  .dropdown-toggle:hover {
+    background-color: #e1e1e1; /* Couleur de fond au survol */
+  }
+  
+  .dropdown-menu {
+    border-radius: 30px; /* Coins arrondis */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre légère */
+    border: 1px solid #dcdcdc; /* Bordure gris clair */
+    padding: 0; /* Enlève les espacements internes pour le menu */
+  }
+  
+  .dropdown-item {
+    font-size: 16px; /* Taille de police */
+    padding: 12px 20px; /* Espacement interne */
+  }
+  
+  .dropdown-item:hover {
+    background-color: #f1f1f1; /* Couleur de fond au survol */
+  }
+  

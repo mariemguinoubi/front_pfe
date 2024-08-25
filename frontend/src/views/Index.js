@@ -1,99 +1,155 @@
-/*!
-
-=========================================================
-* Argon Design System React - v1.1.2
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/argon-design-system-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-* Licensed under MIT (https://github.com/creativetimofficial/argon-design-system-react/blob/master/LICENSE.md)
-
-* Coded by Creative Tim
-
-=========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-*/
 import React from "react";
-
-// reactstrap components
-import { Container, Row } from "reactstrap";
-
-// core components
+import { Card, CardBody, CardTitle, CardText, Container, Row, Col, Button } from "reactstrap";
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
-import CardsFooter from "components/Footers/CardsFooter.js";
-
-// index page sections
+import SimpleFooter from "components/Footers/SimpleFooter.js";
 import Hero from "./IndexSections/Hero.js";
-import Buttons from "./IndexSections/Buttons.js";
-import Inputs from "./IndexSections/Inputs.js";
-import CustomControls from "./IndexSections/CustomControls.js";
-import Menus from "./IndexSections/Menus.js";
-import Navbars from "./IndexSections/Navbars.js";
-import Tabs from "./IndexSections/Tabs.js";
-import Progress from "./IndexSections/Progress.js";
-import Pagination from "./IndexSections/Pagination.js";
-import Pills from "./IndexSections/Pills.js";
-import Labels from "./IndexSections/Labels.js";
-import Alerts from "./IndexSections/Alerts.js";
-import Typography from "./IndexSections/Typography.js";
-import Modals from "./IndexSections/Modals.js";
-import Datepicker from "./IndexSections/Datepicker.js";
-import TooltipPopover from "./IndexSections/TooltipPopover.js";
-import Carousel from "./IndexSections/Carousel.js";
-import Icons from "./IndexSections/Icons.js";
-import Login from "./IndexSections/Login.js";
-import Download from "./IndexSections/Download.js";
+import logo from "../assets/img/brand/elite.jpg"; // Ensure the path is correct
 
-class Index extends React.Component {
-  componentDidMount() {
-    document.documentElement.scrollTop = 0;
-    document.scrollingElement.scrollTop = 0;
-    this.refs.main.scrollTop = 0;
-  }
-  render() {
-    return (
-      <>
-        <DemoNavbar />
-        <main ref="main">
-          <Hero />
-          <Buttons />
-          <Inputs />
-          <section className="section">
-            <Container>
-              <CustomControls />
-              <Menus />
-            </Container>
-          </section>
-          <Navbars />
-          <section className="section section-components">
-            <Container>
-              <Tabs />
-              <Row className="row-grid justify-content-between align-items-center mt-lg">
-                <Progress />
-                <Pagination />
-              </Row>
-              <Row className="row-grid justify-content-between">
-                <Pills />
-                <Labels />
-              </Row>
-              <Alerts />
-              <Typography />
-              <Modals />
-              <Datepicker />
-              <TooltipPopover />
-            </Container>
-          </section>
-          <Carousel />
-          <Icons />
-          <Login />
-          <Download />
-        </main>
-        <CardsFooter />
-      </>
-    );
-  }
+function Index() {
+  const cardStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',  // Ensure all cards take full available height
+    marginBottom: '20px',
+    border: "none",
+    borderRadius: "10px",
+    boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
+    transition: "transform 0.3s ease-in-out",
+    backgroundColor: "#ffffff",
+  };
+
+  const cardBodyStyle = {
+    flex: '1',  // Allows the card body to grow and fill the height
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'space-between',  // Ensures space between content and button
+    padding: "30px",
+  };
+
+  const cardTitleStyle = {
+    fontSize: '1.25rem',
+    fontWeight: 'bold',
+    color: "#2c3e50",
+    marginBottom: '15px',
+  };
+
+  const cardTextStyle = {
+    flex: '1',
+    fontSize: '16px',
+    color: "#34495e",
+  };
+
+  const handleCardHover = (e, isHover) => {
+    e.currentTarget.style.transform = isHover ? "translateY(-8px)" : "translateY(0)";
+    e.currentTarget.style.backgroundColor = isHover ? "#f7f7f7" : "#ffffff";
+  };
+
+  return (
+    <>
+      <DemoNavbar />
+      <main>
+        <Hero />
+        <section className="section" style={{ padding: "60px 0", backgroundColor: "#ecf0f1" }}>
+          <Container>
+            <Row className="mb-5 align-items-center">
+              <Col lg="8" className="text-lg-left">
+                <h2 className="display-3 text-primary font-weight-bold">
+                  Welcome to Elite Council Consulting
+                </h2>
+                <p className="lead text-muted">
+                  We are a leading technology consulting firm specializing in software development, project management, and digital transformation.
+                </p>
+              </Col>
+              <Col lg="4" className="text-lg-right">
+                <img src={logo} alt="Elite Council Consulting Logo" style={{ width: "150px", marginBottom: "20px" }} />
+              </Col>
+            </Row>
+          </Container>
+        </section>
+
+        <section id="about-section" className="section" style={{ padding: "60px 0", backgroundColor: "#ecf0f1" }}>
+          <Container>
+            <Row className="mb-5">
+              <Col lg="12" className="text-left">
+                <h3 className="text-primary">About Our Services</h3>
+                <p className="text-muted">
+                  We offer a comprehensive range of services to help businesses effectively manage their recruitment processes, including job offer management, application tracking, interview scheduling, and more.
+                </p>
+              </Col>
+            </Row>
+          </Container>
+        </section>
+
+        <section id="offres-section" className="section landing-features" style={{ padding: "60px 0", backgroundColor: "#ecf0f1" }}>
+          <Container>
+            <Row className="text-left mb-5">
+              <Col lg="12">
+                <h2 className="display-3 text-primary font-weight-bold">
+                  Job Offers
+                </h2>
+                <p className="lead text-muted">
+                  Check out our latest job offers. Click "See more" to explore all available offers.
+                </p>
+              </Col>
+            </Row>
+            <Row>
+              <Col lg="4">
+                <Card style={cardStyle}
+                  onMouseEnter={(e) => handleCardHover(e, true)}
+                  onMouseLeave={(e) => handleCardHover(e, false)}
+                >
+                  <CardBody style={cardBodyStyle}>
+                    <CardTitle style={cardTitleStyle}>Full Stack Developer</CardTitle>
+                    <CardText style={cardTextStyle}>
+                      We are looking for an experienced Full Stack Developer to join our team.
+                    </CardText>
+                    <Button color="primary" href="/apply" className="mt-auto">Postuler</Button>
+                  </CardBody>
+                </Card>
+              </Col>
+              <Col lg="4">
+                <Card style={cardStyle}
+                  onMouseEnter={(e) => handleCardHover(e, true)}
+                  onMouseLeave={(e) => handleCardHover(e, false)}
+                >
+                  <CardBody style={cardBodyStyle}>
+                    <CardTitle style={cardTitleStyle}>IT Project Manager</CardTitle>
+                    <CardText style={cardTextStyle}>
+                      Join us as an IT Project Manager to manage our software projects.
+                    </CardText>
+                    <Button color="primary" href="/apply" className="mt-auto">Postuler</Button>
+                  </CardBody>
+                </Card>
+              </Col>
+              <Col lg="4">
+                <Card style={cardStyle}
+                  onMouseEnter={(e) => handleCardHover(e, true)}
+                  onMouseLeave={(e) => handleCardHover(e, false)}
+                >
+                  <CardBody style={cardBodyStyle}>
+                    <CardTitle style={cardTitleStyle}>Digital Transformation Consultant</CardTitle>
+                    <CardText style={cardTextStyle}>
+                      We are looking for a consultant to help our clients with their digital transformation.
+                    </CardText>
+                    <Button color="primary" href="/apply" className="mt-auto">Postuler</Button>
+                  </CardBody>
+                </Card>
+              </Col>
+              
+            </Row>
+            <Row className="text-center mt-5">
+              <Col lg="12">
+                <Button color="primary" href="/Offres-page">
+                  See More <i className="ni ni-bold-right ml-2" />
+                </Button>
+              </Col>
+            </Row>
+          </Container>
+        </section>
+      </main>
+      <SimpleFooter />
+    </>
+  );
 }
 
 export default Index;

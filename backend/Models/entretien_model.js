@@ -23,6 +23,16 @@ const entretienSchema = new mongoose.Schema(
       default: 'Pending',
       required: [true, 'Status is required'],
     },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'user',
+      
+    },
+    candidateId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Candidate',
+  
+    },
   },
   {
     timestamps: true, // Automatically adds createdAt and updatedAt fields

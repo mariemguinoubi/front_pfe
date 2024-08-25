@@ -8,29 +8,44 @@ import {
   PaginationItem,
   PaginationLink,
   Button,
-  Input
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupText,
+  Dropdown,
+  DropdownToggle,
+  DropdownMenu,
+  DropdownItem
 } from "reactstrap";
-import { Link } from 'react-router-dom'; // Import Link from react-router-dom
+import { Link } from 'react-router-dom';
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import SimpleFooter from "components/Footers/SimpleFooter.js";
-
-// Import the images
 import team1 from "assets/img/theme/team-1-800x800.jpg";
 import team2 from "assets/img/theme/team-2-800x800.jpg";
 import team3 from "assets/img/theme/team-3-800x800.jpg";
 import team4 from "assets/img/theme/team-4-800x800.jpg";
+import './styles.css'; // Ensure the path is correct
 
 class GetCandidature extends React.Component {
   state = {
     currentPage: 1,
-    itemsPerPage: 1, // Display one candidate per page
-    people: [] // Initialize as an empty array
+    itemsPerPage: 1,
+    people: [],
+    userId: null,
+    searchTerm: "",
+    searchFocused: false,
+    selectedStatus: 'All',
+    dropdownOpen: false
   };
 
   componentDidMount() {
     document.documentElement.scrollTop = 0;
     document.scrollingElement.scrollTop = 0;
     this.refs.main.scrollTop = 0;
+
+    const storedUser = JSON.parse(localStorage.getItem('user'));
+    const userID = storedUser ? storedUser._id : null;
+    this.setState({ userId: userID });
 
     fetch("http://localhost:5000/entretiens/get")
       .then(response => response.json())
@@ -47,9 +62,16 @@ class GetCandidature extends React.Component {
             justification: entretien.justification || "",
             location: entretien.location || "",
             editingDate: false,
-            newDate: ""
+            newDate: entretien.date, // Initialize with existing date
+            userId: entretien.userId
           }]
         }));
+
+        fakeCandidates.sort((a, b) => {
+          const dateA = new Date(a.entretiens[0].date);
+          const dateB = new Date(b.entretiens[0].date);
+          return dateA - dateB;
+        });
 
         this.setState({ people: fakeCandidates });
       })
@@ -67,7 +89,6 @@ class GetCandidature extends React.Component {
     const person = people.find(p => p.id === personId);
     if (person) {
       person.entretiens[entretienIndex].editingDate = true;
-      person.entretiens[entretienIndex].newDate = person.entretiens[entretienIndex].date;
       this.setState({ people });
     }
   };
@@ -93,17 +114,16 @@ class GetCandidature extends React.Component {
         },
         body: JSON.stringify({
           date: entretien.newDate,
-          etat: "Pending",
+          status: entretien.etat, // Preserve existing status
+          justification: entretien.justification,
+          location: entretien.location
         }),
       })
         .then(response => response.json())
         .then(updatedEntretien => {
-          console.log("Before update:", entretien.etat);
-          console.log("Updated interview:", updatedEntretien);
           entretien.date = updatedEntretien.date;
           entretien.editingDate = false;
           this.setState({ people });
-          console.log("After update:", entretien.etat);
         })
         .catch(error => {
           console.error("Error updating date:", error);
@@ -111,12 +131,49 @@ class GetCandidature extends React.Component {
     }
   };
 
+  handleSearchChange = (e) => {
+    this.setState({ searchTerm: e.target.value });
+  };
+
+  toggleDropdown = () => {
+    this.setState(prevState => ({
+      dropdownOpen: !prevState.dropdownOpen
+    }));
+  };
+
+  handleStatusChange = (status) => {
+    this.setState({ selectedStatus: status });
+    this.toggleDropdown();
+  };
+
+  filterPeople = () => {
+    const { people, searchTerm, selectedStatus } = this.state;
+    const lowercasedSearchTerm = searchTerm.toLowerCase();
+
+    return people.filter(person =>
+      person.entretiens.some(entretien => {
+        const matchesSearchTerm = (
+          entretien.titre.toLowerCase().includes(lowercasedSearchTerm) ||
+          entretien.etat.toLowerCase().includes(lowercasedSearchTerm) ||
+          entretien.date.toLowerCase().includes(lowercasedSearchTerm) ||
+          (entretien.location && entretien.location.toLowerCase().includes(lowercasedSearchTerm)) ||
+          (entretien.justification && entretien.justification.toLowerCase().includes(lowercasedSearchTerm))
+        );
+        
+        const matchesStatus = selectedStatus === 'All' || entretien.etat === selectedStatus;
+
+        return matchesSearchTerm && matchesStatus;
+      })
+    );
+  };
+
   render() {
-    const { people, currentPage, itemsPerPage } = this.state;
+    const { currentPage, itemsPerPage, searchTerm, searchFocused, selectedStatus, dropdownOpen } = this.state;
+    const filteredPeople = this.filterPeople();
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-    const currentItems = people.slice(indexOfFirstItem, indexOfLastItem);
-    const totalPages = Math.ceil(people.length / itemsPerPage);
+    const currentItems = filteredPeople.slice(indexOfFirstItem, indexOfLastItem);
+    const totalPages = Math.ceil(filteredPeople.length / itemsPerPage);
 
     return (
       <>
@@ -154,6 +211,32 @@ class GetCandidature extends React.Component {
                 <Row className="justify-content-center text-center mb-lg">
                   <Col lg="8">
                     <h2 className="display-3">Candidate Interviews</h2>
+                    <InputGroup className={`mb-4 search-group ${searchFocused ? 'focused' : ''}`}>
+                      <InputGroupAddon addonType="prepend">
+                        <InputGroupText>
+                          <i className="ni ni-zoom-split-in" />
+                        </InputGroupText>
+                      </InputGroupAddon>
+                      <Input
+                        placeholder="Search"
+                        type="text"
+                        value={searchTerm}
+                        onChange={this.handleSearchChange}
+                        onFocus={() => this.setState({ searchFocused: true })}
+                        onBlur={() => this.setState({ searchFocused: false })}
+                      />
+                    </InputGroup>
+                    <Dropdown isOpen={dropdownOpen} toggle={this.toggleDropdown} className="mb-4">
+                      <DropdownToggle caret>
+                        Status: {selectedStatus}
+                      </DropdownToggle>
+                      <DropdownMenu>
+                        <DropdownItem onClick={() => this.handleStatusChange('All')}>All</DropdownItem>
+                        <DropdownItem onClick={() => this.handleStatusChange('Pending')}>Pending</DropdownItem>
+                        <DropdownItem onClick={() => this.handleStatusChange('Accepted')}>Accepted</DropdownItem>
+                        <DropdownItem onClick={() => this.handleStatusChange('Rejected')}>Rejected</DropdownItem>
+                      </DropdownMenu>
+                    </Dropdown>
                   </Col>
                 </Row>
                 <Row className="justify-content-center">
@@ -218,15 +301,16 @@ class GetCandidature extends React.Component {
                                         Reschedule
                                       </Button>
                                     )}
-                                
                                   </div>
                                 )}
                                 <hr />
-                                <Link to={`/modify-enretien/${entretien.id}`}>
-                                      <Button color="info" className="mt-2">
-                                        Modify
-                                      </Button>
-                                    </Link>
+                                {entretien.userId === this.state.userId && (
+                                  <Link to={`/modify-enretien/${entretien.id}`}>
+                                    <Button color="info" className="mt-2">
+                                      Modify
+                                    </Button>
+                                  </Link>
+                                )}
                               </div>
                             ))
                           ) : (
@@ -237,56 +321,36 @@ class GetCandidature extends React.Component {
                     </Col>
                   ))}
                 </Row>
-                {/* Pagination Controls */}
                 <Row className="justify-content-center mt-4">
-                  <Col lg="8">
-                    <nav aria-label="Page navigation">
-                      <Pagination>
-                        <PaginationItem disabled={currentPage === 1}>
-                          <PaginationLink
-                            previous
-                            href="#pablo"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              this.handlePageChange(currentPage - 1);
-                            }}
-                          />
-                        </PaginationItem>
-                        {[...Array(totalPages).keys()].map((pageNumber) => (
-                          <PaginationItem
-                            key={pageNumber + 1}
-                            active={pageNumber + 1 === currentPage}
-                          >
-                            <PaginationLink
-                              href="#pablo"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                this.handlePageChange(pageNumber + 1);
-                              }}
-                            >
-                              {pageNumber + 1}
-                            </PaginationLink>
-                          </PaginationItem>
-                        ))}
-                        <PaginationItem disabled={currentPage === totalPages}>
-                          <PaginationLink
-                            next
-                            href="#pablo"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              this.handlePageChange(currentPage + 1);
-                            }}
-                          />
-                        </PaginationItem>
-                      </Pagination>
-                    </nav>
-                  </Col>
+                  <Pagination>
+                    <PaginationItem disabled={currentPage === 1}>
+                      <PaginationLink
+                        previous
+                        onClick={() => this.handlePageChange(currentPage - 1)}
+                      />
+                    </PaginationItem>
+                    {[...Array(totalPages)].map((_, index) => (
+                      <PaginationItem key={index + 1} active={index + 1 === currentPage}>
+                        <PaginationLink
+                          onClick={() => this.handlePageChange(index + 1)}
+                        >
+                          {index + 1}
+                        </PaginationLink>
+                      </PaginationItem>
+                    ))}
+                    <PaginationItem disabled={currentPage === totalPages}>
+                      <PaginationLink
+                        next
+                        onClick={() => this.handlePageChange(currentPage + 1)}
+                      />
+                    </PaginationItem>
+                  </Pagination>
                 </Row>
               </Container>
             </section>
           </section>
-          <SimpleFooter />
         </main>
+        <SimpleFooter />
       </>
     );
   }

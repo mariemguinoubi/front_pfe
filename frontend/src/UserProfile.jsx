@@ -26,59 +26,51 @@ const UserProfile = () => {
   const [formData, setFormData] = useState({});
   const [errors, setErrors] = useState({});
   const [imagePreview, setImagePreview] = useState(DEFAULT_IMAGE);
-  const [passwordVisible, setPasswordVisible] = useState(false);
-  const [passwordStrength, setPasswordStrength] = useState('');
+  const [loading, setLoading] = useState(true);  // Added loading state
   const navigate = useNavigate();
   const mainRef = useRef(null);
 
   useEffect(() => {
-    document.documentElement.scrollTop = 0;
-    document.scrollingElement.scrollTop = 0;
-    if (mainRef.current) {
-      mainRef.current.scrollTop = 0;
-    }
+    const fetchUserDetails = async () => {
+      const storedUser = JSON.parse(localStorage.getItem('user'));
+      if (!storedUser) {
+        navigate('/login');
+        return;
+      }
+      
+      try {
+        const response = await axios.post('http://localhost:5000/user/consulter', { UserID: storedUser._id });
+        const fetchedUser = response.data.response;
 
-    const storedUser = JSON.parse(localStorage.getItem('user'));
-    if (storedUser) {
-      const fetchUserDetails = async () => {
-        try {
-          const response = await axios.post('http://localhost:5000/user/consulter', { UserID: storedUser._id });
-          setUser(response.data.response);
-        } catch (error) {
-          console.error('Error fetching user details:', error);
-        }
-      };
-      fetchUserDetails();
-    } else {
-      navigate('/login');
-    }
+        setUser(fetchedUser);
+        setFormData({
+          name: fetchedUser.name || '',
+          email: fetchedUser.email || '',
+          phone: fetchedUser.phone || '',
+          competance: fetchedUser.competance || '',
+          birthdate: fetchedUser.birthdate || '',
+          description: fetchedUser.description || '',
+          address: fetchedUser.address || '',
+          image: fetchedUser.image || ''
+        });
+        setImagePreview(fetchedUser.image || DEFAULT_IMAGE);
+      } catch (error) {
+        console.error('Error fetching user details:', error);
+      } finally {
+        setLoading(false);  
+      }
+    };
+    
+    fetchUserDetails();
   }, [navigate]);
 
-  useEffect(() => {
-    if (user) {
-      setFormData({
-        name: user.name || '',
-        email: user.email || '',
-        phone: user.phone || '',
-        competance: user.competance || '',
-        birthdate: user.birthdate || '',
-        description: user.description || '',
-        address: user.address || '',
-        image: user.image || ''
-      });
-      setImagePreview(user.image || DEFAULT_IMAGE);
-    }
-  }, [user]);
-
-  const handleEditClick = () => {
-    setIsEditing(true);
-  };
+  const handleEditClick = () => setIsEditing(true);
 
   const handleDeleteClick = async () => {
     try {
-      await axios.delete('http://localhost:5000/user/supprimer', {
-        data: { userID: user._id }
-      });
+      await axios.delete('http://localhost:5000/user/supprimer', { data: { userID: user._id } });
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
       alert('User deleted successfully');
       navigate('/login');
     } catch (error) {
@@ -89,9 +81,9 @@ const UserProfile = () => {
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target;
-    if (type === 'file') {
+    if (type === 'file' && files.length > 0) {
       const file = files[0];
-      setFormData({ ...formData, [name]: file });
+      setFormData({ ...formData, image: file });
       setImagePreview(URL.createObjectURL(file));
     } else {
       setFormData({ ...formData, [name]: value });
@@ -101,53 +93,54 @@ const UserProfile = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = {};
-    if (!formData.name?.trim()) {
-      validationErrors.name = 'Name is required';
-    }
-    if (!formData.email?.trim()) {
-      validationErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      validationErrors.email = 'Email is not valid';
-    }
-    if (!formData.phone?.trim()) {
-      validationErrors.phone = 'Phone is required';
-    } else if (formData.phone.length < 8) {
-      validationErrors.phone = 'Phone should be at least 8 characters';
-    }
-    if (!formData.description?.trim()) {
-      validationErrors.description = 'Description is required';
-    }
-    if (!formData.birthdate?.trim()) {
-      validationErrors.birthdate = 'Birthdate is required';
-    }
-    if (!formData.competance?.trim()) {
-      validationErrors.competance = 'Competance is required';
-    }
-    if (!formData.address?.trim()) {
-      validationErrors.address = 'Address is required';
-    }
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length === 0) {
-      try {
-        const updatedUser = { ...formData, image: imagePreview };
-        await axios.post('http://localhost:5000/user/modifier', { UserID: user._id, ...updatedUser });
-        setUser(updatedUser);
-        localStorage.setItem('user', JSON.stringify(updatedUser));
-        setIsEditing(false);
-      } catch (error) {
-        console.error('Error updating user:', error);
-      }
-    }
-  };
 
-  const togglePasswordVisibility = () => {
-    setPasswordVisible(!passwordVisible);
-  };
+    // Validation logic
+    if (!formData.name?.trim()) validationErrors.name = 'Name is required';
+    if (!formData.email?.trim()) validationErrors.email = 'Email is required';
+    else if (!/\S+@\S+\.\S+/.test(formData.email)) validationErrors.email = 'Email is not valid';
+    if (!formData.phone?.trim()) validationErrors.phone = 'Phone is required';
+    else if (formData.phone.length < 8) validationErrors.phone = 'Phone should be at least 8 characters';
+    if (!formData.description?.trim()) validationErrors.description = 'Description is required';
+    if (!formData.birthdate?.trim()) validationErrors.birthdate = 'Birthdate is required';
+    if (!formData.competance?.trim()) validationErrors.competance = 'Competance is required';
+    if (!formData.address?.trim()) validationErrors.address = 'Address is required';
+
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length === 0) {
+        try {
+            const storedUser = JSON.parse(localStorage.getItem('user'));
+            if (!storedUser || !storedUser._id) {
+                alert('User ID is missing from localStorage');
+                return;
+            }
+
+            const formPayload = new FormData();
+            formPayload.append('UserID', storedUser._id);  // Ensure UserID is appended
+            Object.keys(formData).forEach((key) => formPayload.append(key, formData[key]));
+
+            const response = await axios.post('http://localhost:5000/user/modifier', formPayload, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
+
+            const updatedUser = response.data.data;
+            setUser(updatedUser);
+            localStorage.setItem('user', JSON.stringify(updatedUser));
+            setIsEditing(false);
+        } catch (error) {
+            console.error('Error updating user:', error);
+        }
+    }
+};
+
+  if (loading) {
+    return <p>Loading...</p>;  // Display a loading message while fetching data
+  }
 
   if (!user) {
-    return <p>Loading...</p>;
+    return <p>User not found</p>;  // Handle the case when user is not found
   }
-  
+
   return (
     <>
       <DemoNavbar />
@@ -177,8 +170,8 @@ const UserProfile = () => {
                     <Col lg="12">
                       <h3>User Profile</h3>
                       {!isEditing ? (
-                        <div>
-                          <img src={imagePreview} alt="user" style={{ width: '150px', height: 'auto' }} />
+                        <div className="Form">
+                          <img src={imagePreview || DEFAULT_IMAGE} alt="User Profile" style={{ width: '150px', height: 'auto' }} />
                           <p>Name: {user.name}</p>
                           <p>Email: {user.email}</p>
                           <p>Phone: {user.phone}</p>
@@ -202,7 +195,6 @@ const UserProfile = () => {
                                 type="text"
                                 name="name"
                                 placeholder="Name"
-                                autoComplete="off"
                                 value={formData.name || ''}
                                 onChange={handleChange}
                               />
@@ -220,7 +212,6 @@ const UserProfile = () => {
                                 type="email"
                                 name="email"
                                 placeholder="example@gmail.com"
-                                autoComplete="off"
                                 value={formData.email || ''}
                                 onChange={handleChange}
                               />
@@ -238,7 +229,6 @@ const UserProfile = () => {
                                 type="text"
                                 name="phone"
                                 placeholder="Phone"
-                                autoComplete="off"
                                 value={formData.phone || ''}
                                 onChange={handleChange}
                               />
@@ -249,19 +239,18 @@ const UserProfile = () => {
                             <InputGroup className="input-group-alternative mb-3">
                               <InputGroupAddon addonType="prepend">
                                 <InputGroupText>
-                                  <i className="ni ni-align-left" />
+                                  <i className="ni ni-briefcase-24" />
                                 </InputGroupText>
                               </InputGroupAddon>
                               <Input
-                                type="textarea"
-                                name="description"
-                                placeholder="Description"
-                                autoComplete="off"
-                                value={formData.description || ''}
+                                type="text"
+                                name="competance"
+                                placeholder="Competance"
+                                value={formData.competance || ''}
                                 onChange={handleChange}
                               />
                             </InputGroup>
-                            {errors.description && <span className="text-danger">{errors.description}</span>}
+                            {errors.competance && <span className="text-danger">{errors.competance}</span>}
                           </FormGroup>
                           <FormGroup>
                             <InputGroup className="input-group-alternative mb-3">
@@ -274,7 +263,6 @@ const UserProfile = () => {
                                 type="date"
                                 name="birthdate"
                                 placeholder="Birthdate"
-                                autoComplete="off"
                                 value={formData.birthdate || ''}
                                 onChange={handleChange}
                               />
@@ -285,32 +273,13 @@ const UserProfile = () => {
                             <InputGroup className="input-group-alternative mb-3">
                               <InputGroupAddon addonType="prepend">
                                 <InputGroupText>
-                                  <i className="ni ni-app" />
-                                </InputGroupText>
-                              </InputGroupAddon>
-                              <Input
-                                type="text"
-                                name="competance"
-                                placeholder="Competance"
-                                autoComplete="off"
-                                value={formData.competance || ''}
-                                onChange={handleChange}
-                              />
-                            </InputGroup>
-                            {errors.competance && <span className="text-danger">{errors.competance}</span>}
-                          </FormGroup>
-                          <FormGroup>
-                            <InputGroup className="input-group-alternative mb-3">
-                              <InputGroupAddon addonType="prepend">
-                                <InputGroupText>
-                                  <i className="ni ni-pin-3" />
+                                  <i className="ni ni-map-big" />
                                 </InputGroupText>
                               </InputGroupAddon>
                               <Input
                                 type="text"
                                 name="address"
                                 placeholder="Address"
-                                autoComplete="off"
                                 value={formData.address || ''}
                                 onChange={handleChange}
                               />
@@ -318,11 +287,21 @@ const UserProfile = () => {
                             {errors.address && <span className="text-danger">{errors.address}</span>}
                           </FormGroup>
                           <FormGroup>
-                            <Input type="file" name="image" onChange={handleChange} />
-                            {imagePreview && <img src={imagePreview} alt="preview" style={{ width: '150px', height: 'auto' }} />}
+                            <InputGroup className="input-group-alternative mb-3">
+                              <InputGroupAddon addonType="prepend">
+                                <InputGroupText>
+                                  <i className="ni ni-image" />
+                                </InputGroupText>
+                              </InputGroupAddon>
+                              <Input
+                                type="file"
+                                name="image"
+                                onChange={handleChange}
+                              />
+                            </InputGroup>
+                            {imagePreview && <img src={imagePreview} alt="User Image Preview" style={{ width: '150px', height: 'auto' }} />}
                           </FormGroup>
-                          <Button color="primary" type="submit">Save Changes</Button>
-                          <Button color="secondary" onClick={() => setIsEditing(false)}>Cancel</Button>
+                          <Button type="submit" color="primary">Save Changes</Button>
                         </Form>
                       )}
                     </Col>

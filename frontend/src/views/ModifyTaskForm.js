@@ -13,7 +13,10 @@ import {
   Row,
   Col,
   Spinner,
-  Alert
+  Alert,
+  Modal,
+  ModalHeader,
+  ModalBody
 } from "reactstrap";
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import SimpleFooter from "components/Footers/SimpleFooter.js";
@@ -41,6 +44,8 @@ const ModifyTaskForm = () => {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null); // State for success message
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false); // State for modal visibility
   const mainRef = useRef(null);
 
   useEffect(() => {
@@ -53,7 +58,17 @@ const ModifyTaskForm = () => {
     const fetchTask = async () => {
       try {
         const response = await axios.get(`http://localhost:5000/taches/get/${id}`);
-        reset(response.data);
+        const taskData = response.data;
+
+        // Format the dates to 'yyyy-MM-dd' format
+        if (taskData.startDate) {
+          taskData.startDate = new Date(taskData.startDate).toISOString().split('T')[0];
+        }
+        if (taskData.endDate) {
+          taskData.endDate = new Date(taskData.endDate).toISOString().split('T')[0];
+        }
+
+        reset(taskData); // Reset the form with fetched data
         setLoading(false);
       } catch (error) {
         setError('Error fetching task details');
@@ -64,10 +79,18 @@ const ModifyTaskForm = () => {
     fetchTask();
   }, [id, reset]);
 
+  const toggleSuccessModal = () => {
+    setIsSuccessModalOpen(!isSuccessModalOpen);
+  };
+
   const onSubmit = async (data) => {
     try {
       await axios.put(`http://localhost:5000/taches/update/${id}`, data);
-      navigate('/list-task'); // Redirect to the task list
+      setSuccess('Task updated successfully');
+      toggleSuccessModal(); // Open the success modal
+      setTimeout(() => {
+        navigate('/list-task'); // Redirect to the task list after 2 seconds
+      }, 2000); // Adjust the delay to ensure the modal is visible
     } catch (error) {
       console.error('Error updating task:', error);
       setError('Error updating task');
@@ -206,6 +229,7 @@ const ModifyTaskForm = () => {
                           <Button className="mt-4" color="primary" type="submit">
                             Modify Task
                           </Button>
+                          {/* Optionally, add a Delete button here */}
                         </div>
                       </Form>
                     </Col>
@@ -217,6 +241,14 @@ const ModifyTaskForm = () => {
         </section>
       </main>
       <SimpleFooter />
+
+      {/* Success Modal */}
+      <Modal isOpen={isSuccessModalOpen} toggle={toggleSuccessModal}>
+        <ModalHeader toggle={toggleSuccessModal}>Success</ModalHeader>
+        <ModalBody>
+          <p>{success}</p>
+        </ModalBody>
+      </Modal>
     </>
   );
 };

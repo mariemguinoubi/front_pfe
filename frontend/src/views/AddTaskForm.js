@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
@@ -12,8 +12,12 @@ import {
   InputGroup,
   Container,
   Row,
-  Col
+  Col,
+  Modal,
+  ModalHeader,
+  ModalBody
 } from "reactstrap";
+import { useNavigate } from "react-router-dom";
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import SimpleFooter from "components/Footers/SimpleFooter.js";
 
@@ -27,16 +31,23 @@ const validationSchema = Yup.object().shape({
     .typeError('Invalid date')
     .min(Yup.ref('startDate'), 'End date must be after start date'),
   status: Yup.string().required('Status is required'),
+  candidatId: Yup.string().required('Candidat ID is required'),
 });
 
-const AddTaskForm = () => {
+const AddTaskForm = ({ currentUser }) => {
   const { handleSubmit, control, formState: { errors } } = useForm({
     resolver: yupResolver(validationSchema),
     defaultValues: {
-      status: 'Pending' // Set default status to "In progress"
+      status: 'Pending'
     }
   });
 
+  const storedUser = JSON.parse(localStorage.getItem('user'));
+  const userID = storedUser._id;
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [candidates, setCandidates] = useState([]);
+  const navigate = useNavigate();
   const mainRef = useRef(null);
 
   useEffect(() => {
@@ -45,16 +56,52 @@ const AddTaskForm = () => {
     if (mainRef.current) {
       mainRef.current.scrollTop = 0;
     }
+
+    // Fetch candidates from API
+    const fetchCandidates = async () => {
+      try {
+        const response = await axios.get('http://localhost:5000/user');
+        const emailsData = response.data.response;
+        setCandidates(emailsData);
+        console.log(emailsData.response);
+      } catch (error) {
+        console.error('Erreur lors de la récupération des utilisateurs:', error);
+      }
+    };
+
+    fetchCandidates();
   }, []);
 
-  const onSubmit = async data => {
-    console.log(data);
+  const onSubmit = async (data) => {
     try {
-      const response = await axios.post('http://localhost:5000/taches/create', data); // Corrected URL
-      console.log('Success:', response.data);
+      const formData = {
+        title: data.title,
+        description: data.description,
+        startDate: data.startDate,
+        endDate: data.endDate,
+        status: data.status,
+        userId: userID,
+        candidateId: data.candidatId
+      };
+      console.log('form data submitted:', formData)
+      
+      await axios.post('http://localhost:5000/taches/create', formData);
+      
+      // Show success modal
+      setIsModalOpen(true);
+
+      // Redirect after 2 seconds
+      setTimeout(() => {
+        setIsModalOpen(false);
+        navigate('/list-task');
+      }, 2000);
     } catch (error) {
       console.error('Error:', error.response ? error.response.data : error.message);
     }
+  };
+
+  const toggleModal = () => {
+    setIsModalOpen(!isModalOpen);
   };
 
   return (
@@ -78,11 +125,10 @@ const AddTaskForm = () => {
                   <Row className="justify-content-center">
                     <Col lg="9">
                       <Form role="form" onSubmit={handleSubmit(onSubmit)}>
+                        {/* Title Field */}
                         <FormGroup>
                           <div className="row">
-                            <div className="col-md-6">
-                              Title
-                            </div>
+                            <div className="col-md-6">Title</div>
                             <div className="col-md-6">
                               <InputGroup className="input-group-alternative mb-3">
                                 <Controller
@@ -97,12 +143,10 @@ const AddTaskForm = () => {
                             </div>
                           </div>
                         </FormGroup>
-
+                        {/* Description Field */}
                         <FormGroup>
                           <div className="row">
-                            <div className="col-md-6">
-                              Description
-                            </div>
+                            <div className="col-md-6">Description</div>
                             <div className="col-md-6">
                               <InputGroup className="input-group-alternative mb-3">
                                 <Controller
@@ -117,12 +161,10 @@ const AddTaskForm = () => {
                             </div>
                           </div>
                         </FormGroup>
-
+                        {/* Start Date Field */}
                         <FormGroup>
                           <div className="row">
-                            <div className="col-md-6">
-                              Start Date
-                            </div>
+                            <div className="col-md-6">Start Date</div>
                             <div className="col-md-6">
                               <InputGroup className="input-group-alternative mb-3">
                                 <Controller
@@ -137,12 +179,10 @@ const AddTaskForm = () => {
                             </div>
                           </div>
                         </FormGroup>
-
+                        {/* End Date Field */}
                         <FormGroup>
                           <div className="row">
-                            <div className="col-md-6">
-                              End Date
-                            </div>
+                            <div className="col-md-6">End Date</div>
                             <div className="col-md-6">
                               <InputGroup className="input-group-alternative mb-3">
                                 <Controller
@@ -157,19 +197,17 @@ const AddTaskForm = () => {
                             </div>
                           </div>
                         </FormGroup>
-
+                        {/* Status Field */}
                         <FormGroup>
                           <div className="row">
-                            <div className="col-md-6">
-                              Status
-                            </div>
+                            <div className="col-md-6">Status</div>
                             <div className="col-md-6">
                               <InputGroup className="input-group-alternative mb-3">
                                 <Controller
                                   name="status"
                                   control={control}
                                   render={({ field }) => (
-                                    <Input {...field} placeholder="Status" type="select" disabled>
+                                    <Input {...field} placeholder="Status" type="select">
                                       <option value="In progress">In progress</option>
                                       <option value="Completed">Completed</option>
                                       <option value="Pending">Pending</option>
@@ -181,13 +219,44 @@ const AddTaskForm = () => {
                             </div>
                           </div>
                         </FormGroup>
-
+                        {/* Candidat ID Field */}
+                        <FormGroup>
+                          <div className="row">
+                            <div className="col-md-6">Candidat </div>
+                            <div className="col-md-6">
+                              <InputGroup className="input-group-alternative mb-3">
+                                <Controller
+                                  name="candidatId"
+                                  control={control}
+                                  render={({ field }) => (
+                                    <Input {...field} placeholder="Select Candidat ID" type="select">
+                                      <option value="">--Select a candidate--</option>
+                                      {candidates.map(candidate => (
+                                        <option key={candidate._id} value={candidate._id}>
+                                          {candidate.email}
+                                        </option>
+                                      ))}
+                                    </Input>
+                                  )}
+                                />
+                              </InputGroup>
+                              {errors.candidatId && <p className="text-danger">{errors.candidatId.message}</p>}
+                            </div>
+                          </div>
+                        </FormGroup>
+                        {/* Submit Button */}
                         <div className="text-center">
                           <Button className="mt-4" color="primary" type="submit">
                             Add Task
                           </Button>
                         </div>
                       </Form>
+                      <Modal isOpen={isModalOpen} toggle={toggleModal}>
+                        <ModalHeader toggle={toggleModal}>Success</ModalHeader>
+                        <ModalBody>
+                          Task added successfully!
+                        </ModalBody>
+                      </Modal>
                     </Col>
                   </Row>
                 </div>

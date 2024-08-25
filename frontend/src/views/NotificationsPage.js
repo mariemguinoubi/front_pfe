@@ -5,7 +5,7 @@ import { FaBell } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate
 import io from 'socket.io-client';
 
-const NotificationPage = () => {
+const NotificationsPage = () => {
     const [popoverOpen, setPopoverOpen] = useState(false);
     const [notifications, setNotifications] = useState([]);
     const [unreadCount, setUnreadCount] = useState(0);
@@ -157,4 +157,4 @@ const NotificationPage = () => {
     );
 };
 
-export default NotificationPage;
+export default NotificationsPage;

@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
@@ -13,25 +13,39 @@ import {
   Container,
   Row,
   Col,
+  Alert
 } from "reactstrap";
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import SimpleFooter from "components/Footers/SimpleFooter.js";
+import Swal from 'sweetalert2';
+import { useNavigate } from "react-router-dom";
 
+// Define the validation schema
 const validationSchema = Yup.object().shape({
   date: Yup.date()
-    .required('La date est obligatoire')
-    .min(new Date(new Date().setDate(new Date().getDate() + 1)), 'La date et l\'heure doivent être dans le futur'),
-  location: Yup.string().required('Le lieu est obligatoire'),
-  title: Yup.string().required('Le titre est obligatoire'),
+    .required('Date is required')
+    .min(new Date(new Date().setDate(new Date().getDate() + 1)), 'Date must be in the future'),
+  location: Yup.string().required('Location is required'),
+  title: Yup.string().required('Title is required'),
   status: Yup.string().default('Pending'),
+  candidateEmail: Yup.string().required('Candidate email is required')
 });
 
+const storedUser = JSON.parse(localStorage.getItem('user')); // Get user from localStorage
+const userID = storedUser ? storedUser._id : ''; // Extract userID
+
 const CreateEntretien = () => {
-  const { handleSubmit, control, formState: { errors } } = useForm({
+  const { handleSubmit, control, formState: { errors }, setValue } = useForm({
     resolver: yupResolver(validationSchema),
+    defaultValues: {
+      status: 'Pending'  // Default value for status
+    }
   });
 
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [candidates, setCandidates] = useState([]);
   const mainRef = useRef(null);
+  const navigate = useNavigate(); // For navigation
 
   useEffect(() => {
     document.documentElement.scrollTop = 0;
@@ -39,33 +53,67 @@ const CreateEntretien = () => {
     if (mainRef.current) {
       mainRef.current.scrollTop = 0;
     }
-  }, []);
 
-  const onSubmit = async data => {
-    // Convert date to ISO string
-    const isoDate = new Date(data.date).toISOString();
-  
-    const formData = {
-      date: isoDate,
-      location: data.location,
-      title: data.title,
-      status: data.status,
+    // Fetch emails when the component mounts
+    const fetchCandidates = async () => {
+      try {
+        const response = await axios.get('http://localhost:5000/user'); // Fetch emails from the endpoint
+        const emailsData = response.data.response;
+        setCandidates(emailsData);
+        console.log(emailsData.response);
+
+      } catch (error) {
+        console.error('Error fetching emails:', error);
+      }
     };
-  
-    console.log('Données du formulaire:', formData);
-  
+
+    fetchCandidates();
+  }, [setValue]);
+
+  const onSubmit = async (data) => {
     try {
+      const isoDate = new Date(data.date).toISOString();
+
+      const formData = {
+        date: isoDate,
+        location: data.location,
+        title: data.title,
+        status: data.status,
+        userId: userID,
+        candidateId: data.candidateEmail // Use the selected candidate email
+      };
+
+      console.log('Form data submitted:', formData);
+
       const response = await axios.post('http://localhost:5000/entretiens/create', formData, {
         headers: {
-          'Content-Type': 'application/json'
-        }
+          'Content-Type': 'application/json',
+        },
       });
-      console.log('Succès:', response.data);
+
+      console.log('Success:', response.data);
+      setAlertVisible(true);  // Show the success alert
+
+      Swal.fire({
+        title: 'Created!',
+        text: 'Interview created successfully!',
+        icon: 'success',
+        confirmButtonText: 'OK'
+      }).then(() => {
+        navigate('/entretien'); // Redirect after successful creation
+      });
     } catch (error) {
-      console.error('Erreur:', error);
+      if (error.response) {
+        console.error('Server response error:', error.response.data);
+      } else if (error.request) {
+        console.error('No response received:', error.request);
+      } else {
+        console.error('Error setting up the request:', error.message);
+      }
+      console.error('Full error:', error);
     }
   };
-  
+
   return (
     <>
       <DemoNavbar />
@@ -86,6 +134,11 @@ const CreateEntretien = () => {
                 <div className="mt-5 py-5 border-top text-center">
                   <Row className="justify-content-center">
                     <Col lg="9">
+                      {alertVisible && (
+                        <Alert color="success">
+                          Interview created successfully!
+                        </Alert>
+                      )}
                       <Form role="form" onSubmit={handleSubmit(onSubmit)}>
                         <FormGroup>
                           <div className="row">
@@ -98,7 +151,7 @@ const CreateEntretien = () => {
                                   name="title"
                                   control={control}
                                   render={({ field }) => (
-                                    <Input {...field} placeholder="" type="text" />
+                                    <Input {...field} placeholder="Enter the title" type="text" />
                                   )}
                                 />
                               </InputGroup>
@@ -117,7 +170,7 @@ const CreateEntretien = () => {
                                   name="date"
                                   control={control}
                                   render={({ field }) => (
-                                    <Input {...field} placeholder="" type="datetime-local" />
+                                    <Input {...field} placeholder="Enter the date and time" type="datetime-local" />
                                   )}
                                 />
                               </InputGroup>
@@ -136,11 +189,37 @@ const CreateEntretien = () => {
                                   name="location"
                                   control={control}
                                   render={({ field }) => (
-                                    <Input {...field} placeholder="" type="text" />
+                                    <Input {...field} placeholder="Enter the location" type="text" />
                                   )}
                                 />
                               </InputGroup>
                               {errors.location && <p className="text-danger">{errors.location.message}</p>}
+                            </div>
+                          </div>
+                        </FormGroup>
+                        <FormGroup>
+                          <div className="row">
+                            <div className="col-md-6">
+                              Candidate Email
+                            </div>
+                            <div className="col-md-6">
+                              <InputGroup className="input-group-alternative mb-3">
+                                <Controller
+                                  name="candidateEmail"
+                                  control={control}
+                                  render={({ field }) => (
+                                    <Input {...field} type="select">
+                                      <option value="">Select a candidate</option>
+                                      {candidates.map(candidate => (
+                                        <option key={candidate._id} value={candidate._id}>
+                                          {candidate.email} {/* Display email address */}
+                                        </option>
+                                      ))}
+                                    </Input>
+                                  )}
+                                />
+                              </InputGroup>
+                              {errors.candidateEmail && <p className="text-danger">{errors.candidateEmail.message}</p>}
                             </div>
                           </div>
                         </FormGroup>
@@ -155,7 +234,7 @@ const CreateEntretien = () => {
                                   name="status"
                                   control={control}
                                   render={({ field }) => (
-                                    <Input {...field} placeholder="" type="text" defaultValue="Pending" />
+                                    <Input {...field} placeholder="Status" type="text" />
                                   )}
                                 />
                               </InputGroup>

@@ -22,6 +22,15 @@ const taskSchema = mongoose.Schema(
       type: String,
       required: [true, 'Status is required'],
     },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',  // Ensure that 'User' matches the name of your User model
+    },
+    candidateId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Candidat',  // Ensure that 'User' matches the name of your User model
+    },
+
   },
   {
     timestamps: true,
