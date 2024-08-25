@@ -14,7 +14,7 @@ const createMessage = async (req, res) => {
         const notification = new notificationModel({
             senderId,
             recipientId,
-            text: `New message from ${senderId}: ${text}`,
+            text: `New message: ${text}`,
             isRead: false
         });
 
@@ -41,6 +41,28 @@ const getNotifications = async (req, res) => {
 };
 
 
+// Mark a notification as read
+const markNotificationAsRead = async (req, res) => {
+  const notificationId = req.params.id;
+
+  try {
+    // Find the notification by ID and update its read status
+    const notification = await notificationModel.findByIdAndUpdate(
+      notificationId,
+      { isRead: true },
+      { new: true } // Return the updated document
+    );
+
+    if (!notification) {
+      return res.status(404).json({ message: 'Notification not found' });
+    }
+
+    res.json({ message: 'Notification marked as read', notification });
+  } catch (error) {
+    console.error("Error marking notification as read:", error);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};
 
 const getMessages = async (req, res) => {
     const { chatId } = req.params;
@@ -57,6 +79,7 @@ const getMessages = async (req, res) => {
 module.exports = {
     createMessage,
     getMessages,
-    getNotifications
+    getNotifications,
+    markNotificationAsRead
 
 };

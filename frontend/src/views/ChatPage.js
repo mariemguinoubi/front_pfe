@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import { Container, Card, InputGroup, Input, Button, ListGroup, ListGroupItem } from 'reactstrap';
+import { Container, Card, InputGroup, Input, Button, ListGroup, ListGroupItem, Modal, ModalHeader, ModalBody } from 'reactstrap';
 import DemoNavbar from 'components/Navbars/DemoNavbar.js';
 import SimpleFooter from 'components/Footers/SimpleFooter';
 import io from 'socket.io-client';
@@ -15,7 +15,6 @@ const ChatPage = () => {
     const [messages, setMessages] = useState([]);
     const [newMessage, setNewMessage] = useState('');
     const [userNames, setUserNames] = useState({});
-    const [senderNames, setSenderNames] = useState({});
     const [userImages, setUserImages] = useState({});
     const [searchResults, setSearchResults] = useState([]);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -25,7 +24,6 @@ const ChatPage = () => {
     const [socket, setSocket] = useState(null);
     const [onlineUsers, setOnlineUsers] = useState([]);
     const [notifications, setNotifications] = useState([]);
-
     const { firstId, secondId } = useParams();
 
     // Function to fetch messages
@@ -34,7 +32,7 @@ const ChatPage = () => {
             const response = await axios.get(`http://localhost:5000/messages/${chatId}`);
             setMessages(response.data);
 
-            const senderNamesTemp = { ...senderNames };
+            const senderNamesTemp = { ...userNames };
             const userImagesTemp = { ...userImages };
             await Promise.all(
                 response.data.map(async (msg) => {
@@ -47,7 +45,7 @@ const ChatPage = () => {
                     }
                 })
             );
-            setSenderNames(senderNamesTemp);
+            setUserNames(senderNamesTemp);
             setUserImages(userImagesTemp);
         } catch (error) {
             console.error("Error fetching messages or sender names:", error);
@@ -55,7 +53,7 @@ const ChatPage = () => {
     };
 
     useEffect(() => {
-        const newSocket = io("http://localhost:4000");
+        const newSocket = io("http://localhost:5000");
         setSocket(newSocket);
         return () => {
             newSocket.disconnect();
@@ -75,7 +73,7 @@ const ChatPage = () => {
         if (socket && userId && newMessage.trim()) {
             const recipientId = selectedChat?.members.find(id => id !== userId);
             if (recipientId) {
-                socket.emit("sendMessage", { text: newMessage, chatId: selectedChat._id, senderId: userId, recipientId });
+               // socket.emit("sendMessage", { text: newMessage, chatId: selectedChat._id, senderId: userId, recipientId });
             }
         }
     }, [newMessage]);
@@ -92,7 +90,7 @@ const ChatPage = () => {
                 if (isChatOpen) {
                     setNotifications((prev) => [{ ...res, isRead: true }, ...prev]);
                 } else {
-                    setNotifications((prev) => [...prev, res]);
+                    setNotifications((prev) => [...prev, { ...res, recipientId: selectedChat?.members.find(id => id !== userId) }]);
                 }
             };
             socket.on("getMessage", handleMessage);
@@ -129,7 +127,6 @@ const ChatPage = () => {
 
                 if (firstId && secondId) {
                     const chat = response.data.find(chat => chat.members[0]==firstId && chat.members[1]==secondId);
-                    console.log(chat,response.data)
                     if (chat) {
                         setSelectedChat(chat);
                         fetchMessages(chat._id); // Call fetchMessages for the selected chat
@@ -153,18 +150,23 @@ const ChatPage = () => {
             messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
         }
     }, [messages]);
+    
 
     const handleSendMessage = async () => {
         if (newMessage.trim()) {
             try {
-                const response = await axios.post('http://localhost:5000/messages', {
-                    chatId: selectedChat._id,
-                    senderId: userId,
-                    text: newMessage
-                });
-                setMessages([...messages, response.data]);
-                setNewMessage('');
-                socket.emit("sendMessage", { text: newMessage, chatId: selectedChat._id, senderId: userId });
+                const recipientId = selectedChat?.members.find(id => id !== userId);
+                if (recipientId) {
+                    const response = await axios.post('http://localhost:5000/messages', {
+                        chatId: selectedChat._id,
+                        senderId: userId,
+                        recipientId,
+                        text: newMessage
+                    });
+                    setMessages([...messages, response.data]);
+                    setNewMessage('');
+                    socket.emit("sendMessage", { text: newMessage, chatId: selectedChat._id, senderId: userId, recipientId });
+                }
             } catch (error) {
                 console.error("Error sending message:", error);
             }
@@ -224,121 +226,128 @@ const ChatPage = () => {
                     <div className="shape shape-style-1 shape-default alpha-4"></div>
                 </section>
                 <Container>
-                    <Card className="card-profile shadow custom-margin">
-                        <section className="section">
-                            <Card body>
-                                <div style={{ display: 'flex', height: '70vh', backgroundColor: '#f4f6f9' }}>
-                                    <div style={{ flex: '1', borderRight: '1px solid #e0e0e0', padding: '10px', position: 'relative' }}>
-                                        <Button onClick={handleSearchClick} style={{ marginBottom: '10px', backgroundColor: '#007bff', border: 'none', color: '#fff' }}>
-                                            {isSearchOpen ? 'Close Search' : 'Search'}
-                                        </Button>
+            <Card className="card-profile shadow custom-margin">
+                <section className="section">
+                    <Card body>
+                        <div style={{ display: 'flex', height: '70vh', backgroundColor: '#f4f6f9' }}>
+                            {/* User List and Search */}
+                            <div style={{ flex: '1', overflowY: 'scroll', borderRight: '1px solid #dee2e6' }}>
+                                <Button color="primary" onClick={handleSearchClick} style={{ marginBottom: '10px' }}>
+                                    {isSearchOpen ? 'Close Search' : 'Search Users'}
+                                </Button>
+                                <Modal isOpen={isSearchOpen} toggle={() => setIsSearchOpen(false)} size="lg">
+                                    <ModalHeader toggle={() => setIsSearchOpen(false)}>Search Users</ModalHeader>
+                                    <ModalBody>
                                         <ListGroup>
-                                            {chats.map(chat => (
-                                               <ListGroupItem
-                                               key={chat._id}
-                                               action
-                                               onClick={() => setSelectedChat(chat)}
-                                               style={{
-                                                   cursor: 'pointer',
-                                                   backgroundColor: selectedChat?._id === chat._id ? '#007bff' : '#fff',
-                                                   color: selectedChat?._id === chat._id ? '#fff' : '#000'
-                                               }}
-                                           >
-                                               <img
-                                                   src={userImages[chat.members.find(id => id !== userId)] || defaultAvatar}
-                                                   alt="User"
-                                                   style={{ width: '40px', height: '40px', borderRadius: '50%', marginRight: '10px' }}
-                                               />
-                                               {userNames[chat.members.find(id => id !== userId)] || 'Unknown User'}
-                                           </ListGroupItem>
+                                            {searchResults.map(user => (
+                                                <ListGroupItem
+                                                    key={user._id}
+                                                    action
+                                                    onClick={() => handleUserSelect(user)}
+                                                >
+                                                    <img
+                                                        src={userImages[user._id] || defaultAvatar}
+                                                        alt="User"
+                                                        className="avatar"
+                                                        style={{ width: '50px', height: '50px', borderRadius: '50%', marginRight: '10px' }}
+                                                    />
+                                                    {user.name}
+                                                </ListGroupItem>
                                             ))}
                                         </ListGroup>
-                                        {isSearchOpen && (
-                                            <ListGroup style={{ position: 'absolute', top: '50px', width: '100%' }}>
-                                                {searchResults.map(user => (
-                                                    <ListGroupItem
-                                                        key={user._id}
-                                                        action
-                                                        onClick={() => handleUserSelect(user)}
-                                                        style={{ cursor: 'pointer' }}
-                                                    >
+                                    </ModalBody>
+                                </Modal>
+                                <ListGroup>
+                                    {chats.map(chat => (
+                                        <ListGroupItem
+                                            key={chat._id}
+                                            action
+                                            onClick={() => setSelectedChat(chat)}
+                                        >
+                                            <img
+                                                src={userImages[chat.members.find(id => id !== userId)] || defaultAvatar}
+                                                alt="User"
+                                                className="avatar"
+                                                style={{ width: '50px', height: '50px', borderRadius: '50%', marginRight: '10px' }}
+                                            />
+                                            {userNames[chat.members.find(id => id !== userId)]}
+                                        </ListGroupItem>
+                                    ))}
+                                </ListGroup>
+                            </div>
+
+                            {/* Chat Display and Message Input */}
+                            <div style={{ flex: '3', padding: '10px' }}>
+                                {selectedChat ? (
+                                    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                                        <div 
+                                            ref={messagesContainerRef} 
+                                            style={{ 
+                                                overflowY: 'scroll', 
+                                                flex: '1', 
+                                                padding: '10px', 
+                                                backgroundColor: '#fff', 
+                                                border: '1px solid #e0e0e0', 
+                                                borderRadius: '5px' 
+                                            }}
+                                        >
+                                            {messages.map((msg, index) => (
+                                                <div
+                                                    key={index}
+                                                    style={{
+                                                        display: 'flex',
+                                                        alignItems: 'flex-start',
+                                                        justifyContent: msg.senderId === userId ? 'flex-end' : 'flex-start',
+                                                        marginBottom: '10px'
+                                                    }}
+                                                >
+                                                    {msg.senderId !== userId && (
                                                         <img
-                                                            src={user.image || defaultAvatar}
+                                                            src={userImages[msg.senderId] || defaultAvatar}
                                                             alt="User"
-                                                            style={{ width: '40px', height: '40px', borderRadius: '50%', marginRight: '10px' }}
+                                                            style={{ width: '30px', height: '30px', borderRadius: '50%', marginRight: '10px' }}
                                                         />
-                                                        {user.name}
-                                                    </ListGroupItem>
-                                                ))}
-                                            </ListGroup>
-                                        )}
-                                    </div>
-                                    <div style={{ flex: '3', padding: '10px' }}>
-                                        {selectedChat ? (
-                                            <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-                                                <div ref={messagesContainerRef} style={{ overflowY: 'scroll', flex: '1', padding: '10px', backgroundColor: '#fff', border: '1px solid #e0e0e0', borderRadius: '5px' }}>
-                                                    {messages.map((msg, index) => (
-                                                        <div
-                                                            key={index}
-                                                            style={{
-                                                                display: 'flex',
-                                                                alignItems: 'flex-start',
-                                                                justifyContent: msg.senderId === userId ? 'flex-end' : 'flex-start',
-                                                                marginBottom: '10px'
-                                                            }}
-                                                        >
-                                                            {msg.senderId !== userId && (
-                                                                <img
-                                                                    src={userImages[msg.senderId] || defaultAvatar}
-                                                                    alt="User"
-                                                                    style={{ width: '30px', height: '30px', borderRadius: '50%', marginRight: '10px' }}
-                                                                />
-                                                            )}
-                                                            <div style={{
-                                                                maxWidth: '70%',
-                                                                padding: '10px',
-                                                                borderRadius: '10px',
-                                                                backgroundColor: msg.senderId === userId ? '#007bff' : '#e0e0e0',
-                                                                color: msg.senderId === userId ? '#fff' : '#000',
-                                                                display: 'flex',
-                                                                alignItems: 'center'
-                                                            }}>
-                                                                {msg.senderId !== userId && (
-                                                                    <img
-                                                                        src={userImages[msg.senderId] || defaultAvatar}
-                                                                        alt="User"
-                                                                        style={{ width: '30px', height: '30px', borderRadius: '50%', marginRight: '10px' }}
-                                                                    />
-                                                                )}
-                                                                {msg.text}
-                                                            </div>
-                                                        </div>
-                                                    ))}
+                                                    )}
+                                                    <div style={{
+                                                        maxWidth: '70%',
+                                                        padding: '10px',
+                                                        borderRadius: '10px',
+                                                        backgroundColor: msg.senderId === userId ? '#007bff' : '#e0e0e0',
+                                                        color: msg.senderId === userId ? '#fff' : '#000',
+                                                        display: 'flex',
+                                                        alignItems: 'center'
+                                                    }}>
+                                                        {msg.text}
+                                                    </div>
                                                 </div>
-                                                <InputGroup style={{ marginTop: '10px' }}>
-                                                    <Input
-                                                        type="text"
-                                                        value={newMessage}
-                                                        onChange={(e) => setNewMessage(e.target.value)}
-                                                        placeholder="Type a message..."
-                                                    />
-                                                    <Button
-                                                        onClick={handleSendMessage}
-                                                        style={{ backgroundColor: '#007bff', border: 'none', color: '#fff' }}
-                                                    >
-                                                        Send
-                                                    </Button>
-                                                </InputGroup>
-                                            </div>
-                                        ) : (
-                                            <div>Select a chat to start messaging</div>
-                                        )}
+                                            ))}
+                                        </div>
+                                        <InputGroup style={{ marginTop: '10px' }}>
+                                            <Input
+                                                    placeholder="Type your message..."
+                                                    value={newMessage}
+                                                    onChange={(e) => setNewMessage(e.target.value)}
+                                                    onKeyPress={(e) => {
+                                                        if (e.key === 'Enter') handleSendMessage();
+                                                    }}
+                                            />
+                                            <Button
+                                                onClick={handleSendMessage}
+                                                style={{ backgroundColor: '#007bff', border: 'none', color: '#fff' }}
+                                            >
+                                                Send
+                                            </Button>
+                                        </InputGroup>
                                     </div>
-                                </div>
-                            </Card>
-                        </section>
+                                ) : (
+                                    <div>Select a chat to start messaging</div>
+                                )}
+                            </div>
+                        </div>
                     </Card>
-                </Container>
+                </section>
+            </Card>
+        </Container>
             </main>
             <SimpleFooter />
         </>

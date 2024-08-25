@@ -1,14 +1,10 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Headroom from "headroom.js";
 import NotificationsPage from "../../views/NotificationsPage.js";
-
-
 import {
   Button,
   UncontrolledCollapse,
-  DropdownMenu,
-  DropdownItem,
   NavbarBrand,
   Navbar,
   NavItem,
@@ -16,26 +12,35 @@ import {
   Nav,
   Container,
   Row,
-  Col
+  Col,
 } from "reactstrap";
 
 class DemoNavbar extends React.Component {
   state = {
     collapseClasses: "",
     collapseOpen: false,
- 
+    role: null, // Add role to state
   };
 
   componentDidMount() {
     let headroom = new Headroom(document.getElementById("navbar-main"));
     headroom.init();
- 
+
+    // Retrieve user data from localStorage (assuming you store it there)
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user) {
+      this.setState({ role: user.role });
+    }
   }
 
- 
-
+  handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("authToken");
+    this.props.navigate("/"); // Use the navigate function passed from the wrapper
+  };
 
   render() {
+    const { role } = this.state;
 
     return (
       <>
@@ -81,32 +86,107 @@ class DemoNavbar extends React.Component {
                   </Row>
                 </div>
                 <Nav className="navbar-nav-hover align-items-lg-center" navbar>
-                  <NavItem>
-                    <NavLink tag={Link} to="/" className="nav-link-inner--text">
-                      Home
-                    </NavLink>
-                  </NavItem>
-                  
-                  <NavItem>
-                    <NavLink tag={Link} to="/profile" className="nav-link-inner--text">
-                      Profile
-                    </NavLink>
-                  </NavItem>
-             
-                  <NavItem>
-                 <NotificationsPage/>
-                </NavItem>
-                  <NavItem>
-                    <Button
-                      className="btn-neutral"
-                      color="default"
-                      onClick={() => {localStorage.removeItem('user');
-                        localStorage.removeItem('authToken')
-                      }}
-                    >
-                      Logout
-                    </Button>
-                  </NavItem>
+                  {role === null && (
+                    <>
+                      {/* Unauthenticated Navbar */}
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/login-page"
+                          className="nav-link-inner--text"
+                        >
+                          Login
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/register-page"
+                          className="nav-link-inner--text"
+                        >
+                          Register
+                        </NavLink>
+                      </NavItem>
+                    </>
+                  )}
+
+                  {role === "candidat" && (
+                    <>
+                      {/* Candidat Navbar */}
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/"
+                          className="nav-link-inner--text"
+                        >
+                          Home
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/profile-page"
+                          className="nav-link-inner--text"
+                        >
+                          Profile
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NotificationsPage />
+                      </NavItem>
+                      <NavItem>
+                        <Button
+                          className="btn-neutral"
+                          color="default"
+                          onClick={this.handleLogout}
+                        >
+                          Logout
+                        </Button>
+                      </NavItem>
+                    </>
+                  )}
+
+                  {role === "admin" && (
+                    <>
+                      {/* Admin Navbar */}
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/"
+                          className="nav-link-inner--text"
+                        >
+                          Home
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/manage-users"
+                          className="nav-link-inner--text"
+                        >
+                          Manage Users
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/admin-dashboard"
+                          className="nav-link-inner--text"
+                        >
+                          Dashboard
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <Button
+                          className="btn-neutral"
+                          color="default"
+                          onClick={this.handleLogout}
+                        >
+                          Logout
+                        </Button>
+                      </NavItem>
+                    </>
+                  )}
                 </Nav>
               </UncontrolledCollapse>
             </Container>
@@ -117,4 +197,10 @@ class DemoNavbar extends React.Component {
   }
 }
 
-export default DemoNavbar;
+// Wrapper component to use useNavigate
+function DemoNavbarWrapper() {
+  const navigate = useNavigate();
+  return <DemoNavbar navigate={navigate} />;
+}
+
+export default DemoNavbarWrapper;

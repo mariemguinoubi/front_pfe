@@ -61,9 +61,9 @@ const Login = () => {
       if (response.data.user) {
         localStorage.setItem('user', JSON.stringify(response.data.user));
         // Redirect to the desired page, e.g., dashboard
-        // navigate('/dashboard');
+       
       }
-
+      navigate('/');
     } catch (error) {
       // Log error details for debugging
       console.error('Login failed', error.response?.data || error.message);

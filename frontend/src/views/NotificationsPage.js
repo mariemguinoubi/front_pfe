@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Navbar, Nav, NavItem, NavLink, Badge, Popover, PopoverHeader, PopoverBody, ListGroup, ListGroupItem } from 'reactstrap';
 import { FaBell } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import io from 'socket.io-client';
 
 const NotificationPage = () => {
     const [popoverOpen, setPopoverOpen] = useState(false);
@@ -10,6 +11,7 @@ const NotificationPage = () => {
     const [unreadCount, setUnreadCount] = useState(0);
     const [userNames, setUserNames] = useState({}); // Store user names by their IDs
     const navigate = useNavigate(); // Initialize navigate
+    const [socket, setSocket] = useState(null);
 
     useEffect(() => {
         const fetchNotifications = async () => {
@@ -19,17 +21,20 @@ const NotificationPage = () => {
                 try {
                     const response = await axios.get(`http://localhost:5000/messages/notif/${userId}`);
                     const notificationsData = response.data;
-                    setNotifications(notificationsData);
-                    console.log("Fetched notifications:", notificationsData); // Log the notifications
+                    
+                    // Filter for unread notifications
+                    const unreadNotifications = notificationsData.filter(notif => !notif.isRead);
+                    setNotifications(unreadNotifications);
+                    
+                    // Calculate unread count
+                    setUnreadCount(unreadNotifications.length);
 
                     // Extract user IDs from notifications
-                    const userIds = [...new Set(notificationsData.map(notif => notif.senderId))];
-                    console.log("User IDs for fetching names:", userIds);
+                    const userIds = [...new Set(unreadNotifications.map(notif => notif.senderId))];
 
                     // Fetch user names
                     const userNamesData = await fetchUserNames(userIds);
                     setUserNames(userNamesData);
-                    console.log("Fetched user names:", userNamesData); // Log the user names
                 } catch (error) {
                     console.error("Error fetching notifications:", error);
                 }
@@ -37,31 +42,51 @@ const NotificationPage = () => {
         };
 
         fetchNotifications();
+
+        // Set up WebSocket connection
+        const socket = io('http://localhost:4000'); // Replace with your WebSocket server URL
+        setSocket(socket);
+
+        return () => {
+            socket.disconnect();
+        };
     }, []);
 
     useEffect(() => {
-        // Calculate the number of unread notifications
-        setUnreadCount(notifications.filter(notif => !notif.isRead).length);
-    }, [notifications]);
+        if (socket) {
+            const handleNewNotification = (notification) => {
+                // Update notifications state
+                setNotifications(prevNotifications => [notification, ...prevNotifications]);
+                setUnreadCount(prevCount => prevCount + 1);
+            };
+
+            socket.on('newNotification', handleNewNotification);
+
+            return () => {
+                socket.off('newNotification', handleNewNotification);
+            };
+        }
+    }, [socket]);
 
     const togglePopover = () => setPopoverOpen(!popoverOpen); // Toggle popover visibility
 
-    const handleNotificationClick = (notification) => {
-        console.log("Notification clicked:", notification);
+    const handleNotificationClick = async (notification) => {
+        try {
+            // Mark the notification as read in the backend
+            await axios.post(`http://localhost:5000/messages/markRead/${notification._id}`);
 
-        setNotifications(prevNotifications => {
-            const updatedNotifications = prevNotifications.map(notif =>
-                notif._id === notification._id ? { ...notif, isRead: true } : notif
-            );
-            setUnreadCount(updatedNotifications.filter(notif => !notif.isRead).length);
-            return updatedNotifications;
-        });
+            // Update state to remove the notification from the list
+            setNotifications(prevNotifications => {
+                const updatedNotifications = prevNotifications.filter(notif => notif._id !== notification._id);
+                setUnreadCount(updatedNotifications.length);
+                return updatedNotifications;
+            });
 
-        // axios.post(`http://localhost:5000/notifications/markRead/${notification._id}`)
-        //     .catch(error => console.error("Error marking notification as read:", error));
-        
-        // Navigate to ChatPage with conversation ID
-        navigate(`/chat/${notification.recipientId}/${notification.senderId}`); // Adjust the route to match your app's routing setup
+            // Navigate to ChatPage with conversation ID
+            navigate(`/chat/${notification.recipientId}/${notification.senderId}`); // Adjust the route to match your app's routing setup
+        } catch (error) {
+            console.error("Error marking notification as read:", error);
+        }
     };
 
     // Function to fetch user names by their IDs
@@ -70,7 +95,6 @@ const NotificationPage = () => {
             const responses = await Promise.all(
                 userIds.map(async (userId) => {
                     const response = await axios.post('http://localhost:5000/user/consulter', { UserID: userId });
-                    console.log(`User data for ID ${userId}:`, response.data.response); // Log user data for each userId
                     return { userId, userData: response.data.response };
                 })
             );
