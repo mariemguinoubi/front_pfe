@@ -19,10 +19,15 @@ import {
   ModalBody,
   ModalFooter,
   InputGroup,
-  InputGroupText
+  InputGroupText,
+  Dropdown,
+  DropdownToggle,
+  DropdownMenu,
+  DropdownItem,
 } from 'reactstrap';
 import DemoNavbar from 'components/Navbars/DemoNavbar.js';
 
+import { useNavigate } from 'react-router-dom';
 const Offres = () => {
   const [cards, setCards] = useState([]);
   const [showForm, setShowForm] = useState(false);
@@ -35,7 +40,10 @@ const Offres = () => {
   const [successMessage, setSuccessMessage] = useState('');
   const [loggedInUser, setLoggedInUser] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [selectedType, setSelectedType] = useState('');
   const currentDate = new Date().toISOString().split('T')[0];
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchOffers = async () => {
@@ -48,7 +56,7 @@ const Offres = () => {
         setLoading(false);
       }
     };
-
+   
     const fetchUser = () => {
       const user = localStorage.getItem('user');
       if (user) {
@@ -112,13 +120,11 @@ const Offres = () => {
   };
 
   const handleUpdate = (index) => {
-    const selectedCard = cards[index];
-    const formattedDate = new Date(selectedCard.date).toISOString().split('T')[0];
-    setNewCard({ ...selectedCard, date: formattedDate });
+    setNewCard({ ...cards[index] });
+ 
     setEditIndex(index);
     setShowForm(true);
   };
-  
 
   const handleDelete = async () => {
     try {
@@ -143,7 +149,7 @@ const Offres = () => {
       emploi: 1,
       pack: 2,
       formation: 3,
-      stage: 4
+      stage: 4,
     };
     return priorityMap[type] || 5;
   };
@@ -153,47 +159,79 @@ const Offres = () => {
     if (priorityDiff !== 0) return priorityDiff;
     return new Date(a.date) - new Date(b.date);
   });
+  
 
-  const filteredCards = sortedCards.filter(card =>
-    card.type ? card.type.toLowerCase().includes(searchQuery.toLowerCase()) : false
-  );
+  const filteredCards = sortedCards.filter(card => {
+    const title = card.title || ''; // Default to empty string if card.title is undefined
+    const matchesTitle = title.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesType = selectedType ? card.type === selectedType : true;
+    return matchesTitle && matchesType;
+  });
+  
+
+  const toggleDropdown = () => setDropdownOpen(prevState => !prevState);
+
+  const handleTypeSelect = (type) => {
+    setSelectedType(type);
+  };
+  const handleApply = (id) => {
+    navigate(`/create-candidature/${id}`); // Navigate to CreateCandidature with offer ID
+  };
 
   const renderOffers = () => {
     return (
       <Row>
-      {cards.length === 0 ? (
-        <Col className="text-center">
-          <p>No offers available.</p>
-        </Col>
-      ) : (
-        cards.map((card, index) => (
-          <Col md="4" key={card._id} className="mb-4">
-            <Card className="card-lift--hover shadow border-0">
-              <CardBody className="py-5 text-center">
-                <CardTitle tag="h5" className="text-primary">
-                  {card.title}
+        {filteredCards.length === 0 ? (
+          <Col className="text-center">
+            <p>No offers available.</p>
+          </Col>
+        ) : (
+          filteredCards.map((card, index) => (
+            <Col md="6" lg="4" key={card._id} className="mb-4 d-flex">
+              <Card className="bg-white shadow-lg border-0 p-4 flex-fill" style={{ minHeight: '350px' }}>
+                <CardBody className="d-flex flex-column">
+                  <CardTitle tag="h5" className="text-primary">
+                    {card.title}
                   </CardTitle>
-                  <CardText>{card.description}</CardText>
+                  <CardText className="flex-grow-1">{card.description}</CardText>
                   <CardText><small className="text-muted">{card.date}</small></CardText>
-                  <div className="d-flex justify-content-center mt-4">
-                    {loggedInUser && loggedInUser._id === card.userId && (
-                      <>
-                        <Button
-                          color="primary"
-                          onClick={() => handleUpdate(index)}
-                        >
-                          {editIndex === index ? 'Editing...' : 'Update'}
-                        </Button>
-                        <Button
-                          color="danger"
-                          className="ml-2"
-                          onClick={() => confirmDelete(index)}
-                        >
-                          Delete
-                        </Button>
-                      </>
-                    )}
-                  </div>
+                  <div className="d-flex flex-column mt-4">
+                    <div className="d-flex mb-2">
+                      {loggedInUser && loggedInUser._id === card.userId && (
+                        <>
+                          <Button
+                            color="primary"
+                            onClick={() => handleUpdate(index)}
+                            className="mr-2"
+                          >
+                            {editIndex === index ? 'Editing...' : 'Update'}
+                          </Button>
+                          <Button
+                            color="danger"
+                            onClick={() => confirmDelete(index)}
+                          >
+                            Delete 
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                    {!loggedInUser || (loggedInUser.role && loggedInUser.role !== "admin") ? (
+                      <Button
+                        color="success"
+                        onClick={() => handleApply(card._id)}
+                      >
+                        Apply
+                      </Button>
+                    ) : null}
+                         { (loggedInUser && loggedInUser._id===card.userId) ? (
+                      <Button
+                        color="success"
+                        onClick={() => navigate(`/list-candidat/${card._id}`)}
+                      >
+                        Check application
+                      </Button>
+                    ) : null}
+                    </div>
                 </CardBody>
               </Card>
             </Col>
@@ -202,6 +240,7 @@ const Offres = () => {
       </Row>
     );
   };
+  
 
   return (
     <>
@@ -240,42 +279,74 @@ const Offres = () => {
 
         <section className="section">
           <Container>
-            <Row className="mb-4">
-              <Col md="12">
-                <Card className="bg-white shadow-sm border-0 p-4">
-                  {/* Alerts */}
-                  {successMessage && (
-                    <Alert color="success" className="mt-4 text-center">
-                      {successMessage}
-                    </Alert>
+            <Card className="bg-white shadow-lg border-0 p-4">
+              <CardBody>
+                <Row className="mb-4 align-items-center">
+                  <Col md="4">
+                  {loggedInUser && loggedInUser.role === "admin" && (
+                    <Button
+                      color="primary"
+                      className="btn-sm"
+                      style={{ 
+                        width: '200px', // Réduit la longueur du bouton
+                        padding: '10px 10px', // Augmente la hauteur du bouton
+                        fontSize: '16px', // Ajuste la taille du texte
+                      }}
+                      onClick={() => {
+                        setShowForm(true);
+                        setEditIndex(null);
+                        setNewCard({ title: '', description: '', date: '', type: '', userId: loggedInUser?._id || '' });
+                        setValidationMessage('');
+                      }}
+                    >
+                      Add New Offer
+                    </Button>
                   )}
-                  {validationMessage && (
-                    <Alert color="danger" className="mt-2 text-center">
-                      {validationMessage}
-                    </Alert>
-                  )}
-                  
-                  <Row>
-                    <Col md="8">
-                      <Button
-                        color="primary"
-                        onClick={() => setShowForm(!showForm)}
-                        className="mb-3"
-                      >
-                        {editIndex !== null ? 'Edit Offer' : 'Add New Offer'}
-                      </Button>
+                  </Col>
+                  <Col md="4">
+                    <InputGroup>
+                    <InputGroupText>
+                        <i className="ni ni-zoom-split-in" />
+                      </InputGroupText>
+                      <Input
+                        placeholder="Search by title..."
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                      />
+                     
+                    </InputGroup>
+                  </Col>
+                  <Col md="4">
+                    <Dropdown isOpen={dropdownOpen} toggle={toggleDropdown}>
+                      <DropdownToggle caret outline color="primary" block>
+                        {selectedType || 'Select Type'}
+                      </DropdownToggle>
+                      <DropdownMenu>
+                        <DropdownItem onClick={() => handleTypeSelect('emploi')}>Emploi</DropdownItem>
+                        <DropdownItem onClick={() => handleTypeSelect('pack')}>Pack</DropdownItem>
+                        <DropdownItem onClick={() => handleTypeSelect('formation')}>Formation</DropdownItem>
+                        <DropdownItem onClick={() => handleTypeSelect('stage')}>Stage</DropdownItem>
+                      </DropdownMenu>
+                    </Dropdown>
+                  </Col>
+                </Row>
 
-                      {showForm && (
-                        <Form onSubmit={handleSubmit} className="mt-4">
+                {/* Formulaire */}
+                {showForm && (
+                  <Row className="mb-4">
+                    <Col md="12">
+                      <Card className="bg-white shadow-lg border-0 p-4">
+                        <Form onSubmit={handleSubmit}>
                           <FormGroup>
                             <Label for="title">Title</Label>
                             <Input
                               type="text"
                               name="title"
                               id="title"
-                              placeholder="Title"
                               value={newCard.title}
                               onChange={handleInputChange}
+                              placeholder="Enter offer title"
                             />
                           </FormGroup>
                           <FormGroup>
@@ -284,22 +355,21 @@ const Offres = () => {
                               type="textarea"
                               name="description"
                               id="description"
-                              placeholder="Description"
                               value={newCard.description}
                               onChange={handleInputChange}
+                              placeholder="Enter offer description"
                             />
                           </FormGroup>
                           <FormGroup>
                             <Label for="date">Date</Label>
                             <Input
-                                  placeholder="Date"
-                                  type="date"
-                                  name="date"
-                                  value={newCard.date}
-                                  onChange={handleInputChange}
-                                  required
-                                  min={currentDate}
-                                />
+                              type="date"
+                              name="date"
+                              id="date"
+                              value={newCard.date}
+                              onChange={handleInputChange}
+                              min={currentDate}
+                            />
                           </FormGroup>
                           <FormGroup>
                             <Label for="type">Type</Label>
@@ -310,66 +380,53 @@ const Offres = () => {
                               value={newCard.type}
                               onChange={handleInputChange}
                             >
-                              <option value="">Select Type</option>
-                              <option value="emploi">Offre d'emploi</option>
+                              <option value="">Select type</option>
+                              <option value="emploi">Emploi</option>
                               <option value="pack">Pack</option>
                               <option value="formation">Formation</option>
                               <option value="stage">Stage</option>
                             </Input>
                           </FormGroup>
-                          <div className="text-center">
-                            <Button type="submit" color="primary">
-                              {editIndex !== null ? 'Update Offer' : 'Create Offer'}
+                          <FormGroup>
+                            <Button color="primary" type="submit">
+                              {editIndex !== null ? 'Update Offer' : 'Add Offer'}
                             </Button>
-                          </div>
+                          </FormGroup>
+                          {validationMessage && (
+                            <Alert color="danger">{validationMessage}</Alert>
+                          )}
+                          {successMessage && (
+                            <Alert color="success">{successMessage}</Alert>
+                          )}
                         </Form>
-                      )}
-                    </Col>
-                    <Col md="4">
-                      <InputGroup className="mb-4">
-                        <InputGroupText>
-                          <i className="ni ni-zoom-split-in" />
-                        </InputGroupText>
-                        <Input
-                          placeholder="Search by type..."
-                          type="text"
-                          value={searchQuery}
-                          onChange={(e) => setSearchQuery(e.target.value)}
-                        />
-                      </InputGroup>
+                      </Card>
                     </Col>
                   </Row>
-                </Card>
-              </Col>
-            </Row>
+                )}
 
-            {loading ? (
-              <div className="text-center">
-                <i className="fas fa-spinner fa-spin"></i>
-              </div>
-            ) : (
-              renderOffers()
-            )}
-
-            <Modal isOpen={showModal} toggle={() => setShowModal(!showModal)}>
-              <ModalHeader toggle={() => setShowModal(!showModal)}>
-                Confirm Delete
-              </ModalHeader>
-              <ModalBody>
-                Are you sure you want to delete this offer?
-              </ModalBody>
-              <ModalFooter>
-                <Button color="danger" onClick={handleDelete}>
-                  Yes, Delete
-                </Button>{' '}
-                <Button color="secondary" onClick={() => setShowModal(false)}>
-                  Cancel
-                </Button>
-              </ModalFooter>
-            </Modal>
+                {/* Render Offers */}
+                {renderOffers()}
+              </CardBody>
+            </Card>
           </Container>
         </section>
       </main>
+
+      {/* Delete Confirmation Modal */}
+      <Modal isOpen={showModal} toggle={() => setShowModal(false)}>
+        <ModalHeader toggle={() => setShowModal(false)}>Confirm Deletion</ModalHeader>
+        <ModalBody>
+          Are you sure you want to delete this offer?
+        </ModalBody>
+        <ModalFooter>
+          <Button color="secondary" onClick={() => setShowModal(false)}>
+            Cancel
+          </Button>
+          <Button color="danger" onClick={handleDelete}>
+            Delete
+          </Button>
+        </ModalFooter>
+      </Modal>
     </>
   );
 };

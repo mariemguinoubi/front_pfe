@@ -64,12 +64,24 @@ const ConsultTask = () => {
                             <p><strong>End Date:</strong> {new Date(task.endDate).toLocaleDateString()}</p>
                             <p><strong>Status:</strong> {task.status}</p>
                             <p><strong>User ID:</strong> {task.userId}</p>
-                            <p><strong>Candidat ID:</strong> {task.candidatId}</p>
+                          
                           </div>
                           <div className="text-center mt-4">
-                            <Button color="primary" onClick={() => navigate('/list-task')}>
-                              Back to Task List
-                            </Button>
+                          <Button
+                            color="primary"
+                            onClick={() => {
+                              const storedUser = JSON.parse(localStorage.getItem("user"));
+
+                              if (storedUser.role === "admin") {
+                                navigate('/list-task');
+                              } else {
+                                navigate('/mytask');
+                              }
+                            }}
+                          >
+                            Back to Task List
+                          </Button>
+
                           </div>
                         </Col>
                       </Row>

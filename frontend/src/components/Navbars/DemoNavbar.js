@@ -36,11 +36,26 @@ class DemoNavbar extends React.Component {
   handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("authToken");
-    this.props.navigate("/"); // Use the navigate function passed from the wrapper
+    this.setState({ role: null }); // Reset role to null on logout
+    this.props.navigate("/"); // Redirect to home page
   };
 
   render() {
     const { role } = this.state;
+    const navbarStyle = {
+      backgroundColor: "#5e72e4", // Blue background color
+      color: "#5e72e4",
+      position: "fixed", // Fix the navbar at the top
+      width: "100%", // Full width
+      top: 0,
+      left: 0,
+      zIndex: 9999, // Ensure it stays above other content
+    };
+
+    const navLinkStyle = {
+      color: "#ffffff",
+      padding: "10px 15px",
+    };
 
     return (
       <>
@@ -90,21 +105,53 @@ class DemoNavbar extends React.Component {
                     <>
                       {/* Unauthenticated Navbar */}
                       <NavItem>
-                        <NavLink
-                          tag={Link}
-                          to="/login-page"
-                          className="nav-link-inner--text"
-                        >
-                          Login
+                        <NavLink to="/" tag={Link} style={navLinkStyle}>
+                          Home
                         </NavLink>
                       </NavItem>
                       <NavItem>
                         <NavLink
+                          to="/#about-section"
                           tag={Link}
-                          to="/register-page"
-                          className="nav-link-inner--text"
+                          style={navLinkStyle}
+                          onClick={() => {
+                            const aboutSection = document.getElementById("about-section");
+                            if (aboutSection) {
+                              aboutSection.scrollIntoView({ behavior: "smooth" });
+                            }
+                          }}
                         >
-                          Register
+                          About
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink href="/contact" onClick={this.handleContactClick} style={navLinkStyle}>
+                          Contact
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          to="/#offres-section"
+                          tag={Link}
+                          style={navLinkStyle}
+                          onClick={() => {
+                            const offresSection = document.getElementById("offres-section");
+                            if (offresSection) {
+                              offresSection.scrollIntoView({ behavior: "smooth" });
+                            }
+                          }}
+                        >
+                          Our Offers
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink to="/formuser-page" tag={Link} style={navLinkStyle}>
+                          Sign Up
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink to="/login-page" tag={Link} style={navLinkStyle}>
+                          Sign In
                         </NavLink>
                       </NavItem>
                     </>
@@ -116,19 +163,37 @@ class DemoNavbar extends React.Component {
                       <NavItem>
                         <NavLink
                           tag={Link}
-                          to="/"
+                          to="/Offres-page"
                           className="nav-link-inner--text"
                         >
-                          Home
+                          Offres
                         </NavLink>
                       </NavItem>
                       <NavItem>
                         <NavLink
                           tag={Link}
-                          to="/profile-page"
+                          to="/List-Entretien"
                           className="nav-link-inner--text"
                         >
-                          Profile
+                          Entretient
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/mytask"
+                          className="nav-link-inner--text"
+                        >
+                          Task
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/list-candida"
+                          className="nav-link-inner--text"
+                        >
+                          Applications
                         </NavLink>
                       </NavItem>
                       <NavItem>
@@ -161,20 +226,33 @@ class DemoNavbar extends React.Component {
                       <NavItem>
                         <NavLink
                           tag={Link}
-                          to="/manage-users"
+                          to="/offres-page"
                           className="nav-link-inner--text"
                         >
-                          Manage Users
+                          Offres
                         </NavLink>
                       </NavItem>
                       <NavItem>
                         <NavLink
                           tag={Link}
-                          to="/admin-dashboard"
+                          to="/entretien"
                           className="nav-link-inner--text"
                         >
-                          Dashboard
+                          Entretient
                         </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/list-task"
+                          className="nav-link-inner--text"
+                        >
+                          Task
+                        </NavLink>
+                      </NavItem>
+                   
+                      <NavItem>
+                        <NotificationsPage />
                       </NavItem>
                       <NavItem>
                         <Button

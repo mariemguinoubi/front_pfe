@@ -17,28 +17,39 @@ const GetListEntretien = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(5); // Display multiple interviews per page
   const [interviews, setInterviews] = useState([]); // Initialize as an empty array
+  const [userId, setUserId] = useState(null); // State for userId
   const mainRef = useRef(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/entretiens/get")
-      .then((response) => response.json())
-      .then((data) => {
-        const interviewList = data.map((entretien) => ({
-          id: entretien._id,
-          date: entretien.date,
-          titre: entretien.title,
-          status: entretien.status,
-          justification: entretien.justification || "",
-          location: entretien.location || "",
-          editingJustification: false,
-          newJustification: ""
-        }));
+    // Retrieve the userId from session/localStorage/context
+    const storedUser = JSON.parse(localStorage.getItem('user'));
+    const userId = storedUser ? storedUser._id : null; // Example of fetching from localStorage
+    setUserId(userId);
 
-        setInterviews(interviewList);
-      })
-      .catch((error) => {
-        console.error("Error fetching interviews:", error);
-      });
+    if (userId) {
+      fetch(`http://localhost:5000/entretiens/get`)
+        .then((response) => response.json())
+        .then((data) => {
+          // Filter interviews based on candidateId
+          const interviewList = data
+            .filter((entretien) => entretien.candidateId === userId)
+            .map((entretien) => ({
+              id: entretien._id,
+              date: entretien.date,
+              titre: entretien.title,
+              status: entretien.status,
+              justification: entretien.justification || "",
+              location: entretien.location || "",
+              editingJustification: false,
+              newJustification: ""
+            }));
+
+          setInterviews(interviewList);
+        })
+        .catch((error) => {
+          console.error("Error fetching interviews:", error);
+        });
+    }
   }, []);
 
   const handlePageChange = (pageNumber) => {
@@ -138,9 +149,17 @@ const GetListEntretien = () => {
           <Container>
             <Card className="card-profile shadow custom-margin">
               <div className="px-4">
+                <center>
+                  <br></br>
+                <h2>my interviews</h2></center>
                 <Row className="justify-content-center">
                   <Col className="order-lg-1" lg="10">
                     <Container className="mt-5">
+                    {currentItems.length === 0 ? (
+                        <Col className="text-center">
+                          <p>No interviews available.</p>
+                        </Col>
+                      ) : (
                       <Row className="justify-content-center">
                         {currentItems.map((interview) => (
                           <Col lg="6" key={interview.id}>
@@ -214,6 +233,7 @@ const GetListEntretien = () => {
                           </Col>
                         ))}
                       </Row>
+                      )}
                       {/* Pagination Controls */}
                       <Row className="justify-content-center mt-4">
                         <Col lg="8">

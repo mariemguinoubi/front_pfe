@@ -1,26 +1,32 @@
 import React from "react";
 import { Button, Card, Container, Row, Col, Pagination, PaginationItem, PaginationLink, Spinner } from "reactstrap";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import SimpleFooter from "components/Footers/SimpleFooter.js";
 
 // Import the images
 import team1 from "assets/img/theme/team-1-800x800.jpg";
 
-const GetCandidature = () => {
-  const { id } = useParams(); // Get the offer ID from URL parameters
+const GetListCandidature = () => {
   const [currentPage, setCurrentPage] = React.useState(1);
   const [itemsPerPage] = React.useState(3);
   const [people, setPeople] = React.useState([]);
   const [totalItems, setTotalItems] = React.useState(0);
   const [loading, setLoading] = React.useState(true);
-  const storedUser = JSON.parse(localStorage.getItem('user')); // Get user from localStorage
-  const userID = storedUser._id; 
+  const [userID, setUserID] = React.useState(null); // State for userID
+  
   React.useEffect(() => {
+    // Retrieve the userId from session/localStorage
+    const storedUser = JSON.parse(localStorage.getItem('user'));
+    setUserID(storedUser?._id); // Get userId from localStorage
+
     document.documentElement.scrollTop = 0;
     document.scrollingElement.scrollTop = 0;
-    fetchData();
-  }, [id, currentPage]);
+
+    if (storedUser?._id) {
+      fetchData(storedUser._id); // Fetch data based on userId
+    }
+  }, [currentPage]);
 
   const fetchUserById = async (userId) => {
     try {
@@ -44,14 +50,14 @@ const GetCandidature = () => {
     }
   };
 
-  const fetchData = async () => {
+  const fetchData = async (userId) => {
     setLoading(true);
     try {
       const response = await fetch('http://localhost:5000/candidatures');
       const data = await response.json();
 
-      // Filter the data based on the offer ID
-      const filteredData = data.filter(person => person.offreId === id);
+      // Filter the data based on userId
+      const filteredData = data.filter(person => person.userId === userId);
 
       // Fetch user data for each candidature and add it to the candidature data
       const peopleWithUserData = await Promise.all(
@@ -60,7 +66,7 @@ const GetCandidature = () => {
           return { ...person, userData };
         })
       );
-console.log(peopleWithUserData)
+
       setPeople(peopleWithUserData);
       setTotalItems(peopleWithUserData.length);
     } catch (error) {
@@ -124,7 +130,7 @@ console.log(peopleWithUserData)
                   <Col lg="8" className="text-center">
                     <Card className="h-100">
                       <div className="card-body text-center">
-                        <p>No candidatures found for the selected offer.</p>
+                        <p>No candidatures found for the user.</p>
                       </div>
                     </Card>
                   </Col>
@@ -175,11 +181,11 @@ console.log(peopleWithUserData)
                                 {person.etat}
                               </span>
                             </p>
-                                 {person.userId === userID && (
-                            <Link to={`/modify-candidature/${person._id}`} className="btn btn-primary mt-3">
-                              Modify
-                            </Link>
-                                    )}
+                            {person.userId === userID && (
+                              <Link to={`/modify-candidature/${person._id}`} className="btn btn-primary mt-3">
+                                Modify
+                              </Link>
+                            )}
                           </div>
                         </Card>
                       </Col>
@@ -235,10 +241,10 @@ console.log(peopleWithUserData)
             </Container>
           </section>
         </section>
+        <SimpleFooter />
       </main>
-      <SimpleFooter />
     </>
   );
 };
 
-export default GetCandidature;
+export default GetListCandidature;

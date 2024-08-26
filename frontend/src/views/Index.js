@@ -103,7 +103,7 @@ function Index() {
                     <CardText style={cardTextStyle}>
                       We are looking for an experienced Full Stack Developer to join our team.
                     </CardText>
-                    <Button color="primary" href="/apply" className="mt-auto">Postuler</Button>
+                    <Button color="primary" href="/create-candidature" className="mt-auto">Apply</Button>
                   </CardBody>
                 </Card>
               </Col>
@@ -117,7 +117,7 @@ function Index() {
                     <CardText style={cardTextStyle}>
                       Join us as an IT Project Manager to manage our software projects.
                     </CardText>
-                    <Button color="primary" href="/apply" className="mt-auto">Postuler</Button>
+                    <Button color="primary" href="/create-candidature" className="mt-auto">Apply</Button>
                   </CardBody>
                 </Card>
               </Col>
@@ -131,7 +131,7 @@ function Index() {
                     <CardText style={cardTextStyle}>
                       We are looking for a consultant to help our clients with their digital transformation.
                     </CardText>
-                    <Button color="primary" href="/apply" className="mt-auto">Postuler</Button>
+                    <Button color="primary" href="/create-candidature" className="mt-auto">Apply</Button>
                   </CardBody>
                 </Card>
               </Col>

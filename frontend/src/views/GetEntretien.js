@@ -211,32 +211,50 @@ class GetCandidature extends React.Component {
                 <Row className="justify-content-center text-center mb-lg">
                   <Col lg="8">
                     <h2 className="display-3">Candidate Interviews</h2>
-                    <InputGroup className={`mb-4 search-group ${searchFocused ? 'focused' : ''}`}>
-                      <InputGroupAddon addonType="prepend">
-                        <InputGroupText>
-                          <i className="ni ni-zoom-split-in" />
-                        </InputGroupText>
-                      </InputGroupAddon>
-                      <Input
-                        placeholder="Search"
-                        type="text"
-                        value={searchTerm}
-                        onChange={this.handleSearchChange}
-                        onFocus={() => this.setState({ searchFocused: true })}
-                        onBlur={() => this.setState({ searchFocused: false })}
-                      />
-                    </InputGroup>
-                    <Dropdown isOpen={dropdownOpen} toggle={this.toggleDropdown} className="mb-4">
-                      <DropdownToggle caret>
-                        Status: {selectedStatus}
-                      </DropdownToggle>
-                      <DropdownMenu>
-                        <DropdownItem onClick={() => this.handleStatusChange('All')}>All</DropdownItem>
-                        <DropdownItem onClick={() => this.handleStatusChange('Pending')}>Pending</DropdownItem>
-                        <DropdownItem onClick={() => this.handleStatusChange('Accepted')}>Accepted</DropdownItem>
-                        <DropdownItem onClick={() => this.handleStatusChange('Rejected')}>Rejected</DropdownItem>
-                      </DropdownMenu>
-                    </Dropdown>
+                    <Row className="mb-4">
+          
+                        {JSON.parse(localStorage.getItem('user')).role === 'admin' && (
+                          <Link to="/add-interview">
+                            <Button color="primary">
+                              Add Interview
+                            </Button>
+                          </Link>
+                        )}
+                      
+                    </Row>
+                    <Row className="mb-4">
+                      <Col md="6" className="text-md-left">
+                        <InputGroup className={`search-group ${searchFocused ? 'focused' : ''}`}>
+                          <InputGroupAddon addonType="prepend">
+                            <InputGroupText>
+                              <i className="ni ni-zoom-split-in" />
+                            </InputGroupText>
+                          </InputGroupAddon>
+                          <Input
+                            placeholder="Search"
+                            type="text"
+                            value={searchTerm}
+                            onChange={this.handleSearchChange}
+                            onFocus={() => this.setState({ searchFocused: true })}
+                            onBlur={() => this.setState({ searchFocused: false })}
+                                                />
+                        </InputGroup>
+                      </Col>
+                      <Col md="6" className="text-md-right">
+                        <Dropdown isOpen={dropdownOpen} toggle={this.toggleDropdown} className="status-dropdown">
+                          <DropdownToggle caret >
+                            Status: {selectedStatus}
+                          </DropdownToggle>
+                          <DropdownMenu   aria-labelledby="nav-inner-primary_dropdown_1"
+                            center>
+                            <DropdownItem onClick={() => this.handleStatusChange('All')}>All</DropdownItem>
+                            <DropdownItem onClick={() => this.handleStatusChange('Pending')}>Pending</DropdownItem>
+                            <DropdownItem onClick={() => this.handleStatusChange('Accepted')}>Accepted</DropdownItem>
+                            <DropdownItem onClick={() => this.handleStatusChange('Rejected')}>Rejected</DropdownItem>
+                          </DropdownMenu>
+                        </Dropdown>
+                      </Col>
+                    </Row>
                   </Col>
                 </Row>
                 <Row className="justify-content-center">
@@ -285,10 +303,15 @@ class GetCandidature extends React.Component {
                                           type="datetime-local"
                                           value={entretien.newDate}
                                           onChange={(e) => this.handleDateChange(person.id, index, e.target.value)}
+                                          style={{
+                                            borderRadius: '0.375rem',
+                                            borderColor: '#dee2e6',
+                                          }}
                                         />
                                         <Button
                                           color="primary"
                                           onClick={() => this.handleSaveDate(person.id, index)}
+                                          className="mt-2"
                                         >
                                           Save
                                         </Button>
@@ -297,6 +320,7 @@ class GetCandidature extends React.Component {
                                       <Button
                                         color="warning"
                                         onClick={() => this.handleEditDate(person.id, index)}
+                                        className="mt-2"
                                       >
                                         Reschedule
                                       </Button>

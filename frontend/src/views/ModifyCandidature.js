@@ -92,7 +92,7 @@ const ModifyCandidature = () => {
     try {
       const response = await axios.delete(`http://localhost:5000/candidatures/${id}`);
       console.log('Delete success:', response.data);
-      navigate('/list-candidat');
+      navigate('/list-candida');
     } catch (error) {
       console.error('Delete error:', error.response ? error.response.data : error.message);
     }

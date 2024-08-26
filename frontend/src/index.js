@@ -29,6 +29,10 @@ import TodoList from './views/TodoList';
 import PrivateRoute from './views/PrivateRoute'; // Import the PrivateRoute component
 import PublicRoute from './views/PublicRoute'; // Import the PublicRoute component
 import ChatPage from './views/ChatPage'; 
+import GetListCandidature from './views/GetListCandidature'; 
+import MyTasks from './views/MyTasks'; 
+
+
 const AppRoutes = () => {
   return (
     <Routes>
@@ -43,7 +47,11 @@ const AppRoutes = () => {
       <Route path="/profile-page" element={<PrivateRoute element={<Profile />} />} />
       <Route path="/Offres-page" element={<Offres />}  />
       <Route path="/list-candidat/:id" element={<PrivateRoute element={<GetCandidature />} />} />
+      <Route path="/list-candida" element={<PrivateRoute element={<GetListCandidature />} />} />
+
       <Route path="/create-candidature/:id" element={<PrivateRoute element={<CreateCandidature />} />} />
+      <Route path="/create-candidature" element={<PrivateRoute element={<CreateCandidature />} />} />
+
       <Route path="/modify-candidature/:id" element={<PrivateRoute element={<ModifyCandidature />} />} />
       <Route path="/create-entretien" element={<PrivateRoute element={<CreateEntretien />} />} />
       <Route path="/modify-enretien/:id" element={<PrivateRoute element={<ModifyEnretien />} />} />
@@ -56,6 +64,8 @@ const AppRoutes = () => {
       <Route path="/add-task" element={<PrivateRoute element={<AddTaskForm />} />} />
       <Route path="/modify-task/:id" element={<PrivateRoute element={<ModifyTaskForm />} />} />
       <Route path="/list-task" element={<PrivateRoute element={<TodoList />} />} />
+      <Route path="/mytask" element={<PrivateRoute element={<MyTasks />} />} />
+
       <Route path="/chat"  element={<PrivateRoute element={<ChatPage />} />} />
     <Route path="/chat/:firstID/:secondId" element={<PrivateRoute element={<ChatPage />} />} />
     <Route path="/consult-task/:id" element={<PrivateRoute element={<ConsultTask />}/>} /> {/* New route */}
