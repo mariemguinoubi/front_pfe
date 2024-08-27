@@ -15,6 +15,8 @@ import {
   Col,
 } from "reactstrap";
 
+import LogoImage from "../../assets/img/brand/logo.jpg";
+
 class DemoNavbar extends React.Component {
   state = {
     collapseClasses: "",
@@ -42,39 +44,38 @@ class DemoNavbar extends React.Component {
 
   render() {
     const { role } = this.state;
+
     const navbarStyle = {
       backgroundColor: "#5e72e4", // Blue background color
       color: "#5e72e4",
       position: "fixed", // Fix the navbar at the top
       width: "100%", // Full width
       top: 0,
+      display: "flex",
+      justifyContent: "center", // Center the content horizontally
+     // alignItems: "center", // Align the items vertically
+      width: "100%",
       left: 0,
       zIndex: 9999, // Ensure it stays above other content
+      //padding: "5px 0", // Reduce top and bottom padding to reduce height
     };
 
     const navLinkStyle = {
       color: "#ffffff",
-      padding: "10px 15px",
+     // padding: "8px 12px", // Adjust padding to make the navbar more compact
+      fontSize: "14px", // Reduce font size slightly if needed
     };
 
     return (
       <>
         <header className="header-global">
           <Navbar
-            className="navbar-main navbar-transparent navbar-light headroom"
+            className="navbar-main headroom"
             expand="lg"
             id="navbar-main"
+            style={navbarStyle}
           >
             <Container>
-              <NavbarBrand className="mr-lg-5" to="/" tag={Link}>
-                <img
-                  alt="..."
-                  src={require("assets/img/brand/argon-react-white.png")}
-                />
-              </NavbarBrand>
-              <button className="navbar-toggler" id="navbar_global">
-                <span className="navbar-toggler-icon" />
-              </button>
               <UncontrolledCollapse
                 toggler="#navbar_global"
                 navbar
@@ -87,8 +88,9 @@ class DemoNavbar extends React.Component {
                     <Col className="collapse-brand" xs="6">
                       <Link to="/">
                         <img
-                          alt="..."
-                          src={require("assets/img/brand/argon-react.png")}
+                          alt="Logo"
+                          src={LogoImage}
+                          style={{ width: "100px" }} // Adjust size if needed
                         />
                       </Link>
                     </Col>
@@ -100,7 +102,11 @@ class DemoNavbar extends React.Component {
                     </Col>
                   </Row>
                 </div>
-                <Nav className="navbar-nav-hover align-items-lg-center" navbar>
+                <Nav
+                  className="navbar-nav-hover align-items-lg-center"
+                  navbar
+                  style={navbarStyle}
+                >
                   {role === null && (
                     <>
                       {/* Unauthenticated Navbar */}
@@ -125,7 +131,7 @@ class DemoNavbar extends React.Component {
                         </NavLink>
                       </NavItem>
                       <NavItem>
-                        <NavLink href="/contact" onClick={this.handleContactClick} style={navLinkStyle}>
+                        <NavLink href="/contact" style={navLinkStyle}>
                           Contact
                         </NavLink>
                       </NavItem>
@@ -165,6 +171,7 @@ class DemoNavbar extends React.Component {
                           tag={Link}
                           to="/Offres-page"
                           className="nav-link-inner--text"
+                          style={navLinkStyle}
                         >
                           Offres
                         </NavLink>
@@ -174,6 +181,7 @@ class DemoNavbar extends React.Component {
                           tag={Link}
                           to="/List-Entretien"
                           className="nav-link-inner--text"
+                          style={navLinkStyle}
                         >
                           Entretient
                         </NavLink>
@@ -183,6 +191,7 @@ class DemoNavbar extends React.Component {
                           tag={Link}
                           to="/mytask"
                           className="nav-link-inner--text"
+                          style={navLinkStyle}
                         >
                           Task
                         </NavLink>
@@ -192,8 +201,19 @@ class DemoNavbar extends React.Component {
                           tag={Link}
                           to="/list-candida"
                           className="nav-link-inner--text"
+                          style={navLinkStyle}
                         >
                           Applications
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/chat"
+                          className="nav-link-inner--text"
+                          style={navLinkStyle}
+                        >
+                          messages
                         </NavLink>
                       </NavItem>
                       <NavItem>
@@ -219,6 +239,7 @@ class DemoNavbar extends React.Component {
                           tag={Link}
                           to="/"
                           className="nav-link-inner--text"
+                          style={navLinkStyle}
                         >
                           Home
                         </NavLink>
@@ -228,6 +249,7 @@ class DemoNavbar extends React.Component {
                           tag={Link}
                           to="/offres-page"
                           className="nav-link-inner--text"
+                          style={navLinkStyle}
                         >
                           Offres
                         </NavLink>
@@ -237,6 +259,7 @@ class DemoNavbar extends React.Component {
                           tag={Link}
                           to="/entretien"
                           className="nav-link-inner--text"
+                          style={navLinkStyle}
                         >
                           Entretient
                         </NavLink>
@@ -246,19 +269,31 @@ class DemoNavbar extends React.Component {
                           tag={Link}
                           to="/list-task"
                           className="nav-link-inner--text"
+                          style={navLinkStyle}
                         >
                           Task
                         </NavLink>
                       </NavItem>
-                   
+                      <NavItem>
+                        <NavLink
+                          tag={Link}
+                          to="/chat"
+                          className="nav-link-inner--text"
+                          style={navLinkStyle}
+                        >
+                          messages
+                        </NavLink>
+                      </NavItem>
                       <NavItem>
                         <NotificationsPage />
                       </NavItem>
+                     
                       <NavItem>
                         <Button
                           className="btn-neutral"
                           color="default"
                           onClick={this.handleLogout}
+                         // style={navLinkStyle}
                         >
                           Logout
                         </Button>

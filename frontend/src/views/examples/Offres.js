@@ -180,6 +180,7 @@ const Offres = () => {
 
   const renderOffers = () => {
     return (
+      
       <Row>
         {filteredCards.length === 0 ? (
           <Col className="text-center">
@@ -245,6 +246,7 @@ const Offres = () => {
   return (
     <>
       <DemoNavbar />
+    
       <main>
         <div className="position-relative">
           <section className="section section-lg section-shaped pb-250">
@@ -274,10 +276,7 @@ const Offres = () => {
                 />
               </svg>
             </div>
-          </section>
-        </div>
-
-        <section className="section">
+            
           <Container>
             <Card className="bg-white shadow-lg border-0 p-4">
               <CardBody>
@@ -410,6 +409,7 @@ const Offres = () => {
             </Card>
           </Container>
         </section>
+         </div>
       </main>
 
       {/* Delete Confirmation Modal */}

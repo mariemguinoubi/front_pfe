@@ -1,32 +1,55 @@
-import React from "react";
-import { Button, Card, Container, Row, Col, Pagination, PaginationItem, PaginationLink, Spinner } from "reactstrap";
-import { Link } from "react-router-dom";
-import DemoNavbar from "components/Navbars/DemoNavbar.js";
-import SimpleFooter from "components/Footers/SimpleFooter.js";
+import React from 'react';
+import { Button, Card, Container, Row, Col, Pagination, PaginationItem, PaginationLink, Spinner } from 'reactstrap';
+import { Link, useParams } from 'react-router-dom';
+import DemoNavbar from 'components/Navbars/DemoNavbar.js';
+import SimpleFooter from 'components/Footers/SimpleFooter.js';
 
 // Import the images
-import team1 from "assets/img/theme/team-1-800x800.jpg";
+import team1 from 'assets/img/theme/team-1-800x800.jpg';
 
-const GetListCandidature = () => {
+const GetCandidature = () => {
+  const { id: offreId } = useParams(); // Get offreId from route parameters
   const [currentPage, setCurrentPage] = React.useState(1);
   const [itemsPerPage] = React.useState(3);
   const [people, setPeople] = React.useState([]);
   const [totalItems, setTotalItems] = React.useState(0);
   const [loading, setLoading] = React.useState(true);
-  const [userID, setUserID] = React.useState(null); // State for userID
-  
-  React.useEffect(() => {
-    // Retrieve the userId from session/localStorage
-    const storedUser = JSON.parse(localStorage.getItem('user'));
-    setUserID(storedUser?._id); // Get userId from localStorage
 
+  const storedUser = JSON.parse(localStorage.getItem('user'));
+  const userID=storedUser._id;
+  React.useEffect(() => {
     document.documentElement.scrollTop = 0;
     document.scrollingElement.scrollTop = 0;
 
-    if (storedUser?._id) {
-      fetchData(storedUser._id); // Fetch data based on userId
-    }
+    fetchData(); // Fetch all candidatures
   }, [currentPage]);
+
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      // Fetch all candidatures
+      const response = await fetch('http://localhost:5000/candidatures');
+      const data = await response.json();
+
+      // Filter candidatures based on offreId
+      const filteredData = data.filter(candidature => candidature.offreId === offreId);
+
+      // Fetch user data for each filtered candidature and add it to the candidature data
+      const peopleWithUserData = await Promise.all(
+        filteredData.map(async (person) => {
+          const userData = await fetchUserById(person.userId);
+          return { ...person, userData };
+        })
+      );
+
+      setPeople(peopleWithUserData);
+      setTotalItems(peopleWithUserData.length);
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const fetchUserById = async (userId) => {
     try {
@@ -47,32 +70,6 @@ const GetListCandidature = () => {
     } catch (error) {
       console.error(`Error fetching user data for userId ${userId}:`, error);
       return null;
-    }
-  };
-
-  const fetchData = async (userId) => {
-    setLoading(true);
-    try {
-      const response = await fetch('http://localhost:5000/candidatures');
-      const data = await response.json();
-
-      // Filter the data based on userId
-      const filteredData = data.filter(person => person.userId === userId);
-
-      // Fetch user data for each candidature and add it to the candidature data
-      const peopleWithUserData = await Promise.all(
-        filteredData.map(async (person) => {
-          const userData = await fetchUserById(person.userId);
-          return { ...person, userData };
-        })
-      );
-
-      setPeople(peopleWithUserData);
-      setTotalItems(peopleWithUserData.length);
-    } catch (error) {
-      console.error('Error fetching data:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -122,7 +119,7 @@ const GetListCandidature = () => {
             <Container>
               <Row className="justify-content-center text-center mb-lg">
                 <Col lg="8">
-                  <h2 className="display-3">Meet the Candidate</h2>
+                  <h2 className="display-3">Meet the Candidates</h2>
                 </Col>
               </Row>
               {totalItems === 0 ? (
@@ -130,7 +127,7 @@ const GetListCandidature = () => {
                   <Col lg="8" className="text-center">
                     <Card className="h-100">
                       <div className="card-body text-center">
-                        <p>No candidatures found for the user.</p>
+                        <p>No applications found.</p>
                       </div>
                     </Card>
                   </Col>
@@ -241,10 +238,10 @@ const GetListCandidature = () => {
             </Container>
           </section>
         </section>
-        <SimpleFooter />
       </main>
+      <SimpleFooter />
     </>
   );
 };
 
-export default GetListCandidature;
+export default GetCandidature;

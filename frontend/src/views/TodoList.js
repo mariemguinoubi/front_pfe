@@ -40,11 +40,51 @@ const TodoList = () => {
   const fetchTasks = async () => {
     try {
       const response = await axios.get("http://localhost:5000/taches/get");
-      setTasks(response.data);
+      
+      const tasksWithCandidateNames = await Promise.all(
+        response.data.map(async (task) => {
+          try {
+            const candidate = await fetchUserById(task.candidateId);
+            console.log("Candidate fetched:", candidate); // Log candidate data
+            const candidateName = candidate?.response?.name || "Unknown Candidate";
+            console.log("Candidate Name:", candidateName); // Log candidate name
+            return { ...task, candidateName };
+          } catch (error) {
+            console.error(`Error fetching candidate for task ${task._id}:`, error);
+            return { ...task, candidateName: "Error fetching name" }; // Handle individual task error gracefully
+          }
+        })
+      );
+  
+      setTasks(tasksWithCandidateNames);
       setLoading(false);
     } catch (error) {
+      console.error("Error fetching tasks:", error); // Log the overall error
       setError("Error fetching tasks");
       setLoading(false);
+    }
+  };
+  
+
+  const fetchUserById = async (userId) => {
+    try {
+      const response = await fetch("http://localhost:5000/user/consulter", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ UserID: userId }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      const userData = await response.json();
+      return userData;
+    } catch (error) {
+      console.error(`Error fetching user data for userId ${userId}:`, error);
+      return null;
     }
   };
 
@@ -122,7 +162,7 @@ const TodoList = () => {
                                 {task.title}
                               </span>
                               <br />
-                              <small>User ID: {task.userId}</small>
+                              <small>Candidate Name: {task.candidateName}</small>
                               <br />
                             </Col>
                             <Col md="4" className="text-right">
@@ -162,9 +202,7 @@ const TodoList = () => {
 
       <Modal isOpen={isModalOpen} toggle={toggleModal}>
         <ModalHeader toggle={toggleModal}>Success</ModalHeader>
-        <ModalBody>
-          {modalContent}
-        </ModalBody>
+        <ModalBody>{modalContent}</ModalBody>
       </Modal>
     </>
   );

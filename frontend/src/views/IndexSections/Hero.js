@@ -78,12 +78,12 @@ const Hero = () => {
         {/* Slide 1 Content */}
       </div>
       <div
-        style={{
-          ...styles.heroSlide,
-          backgroundImage: `url(${recruiterImage})`,
-          animation: "slideAnimation 10s infinite",
-          animationDelay: "5s",
-        }}
+        // style={{
+        //   ...styles.heroSlide,
+        //   backgroundImage: `url(${recruiterImage})`,
+        //   animation: "slideAnimation 10s infinite",
+        //   animationDelay: "5s",
+        // }}
       >
         <div style={styles.textContainer} className="text-overlay">
           <div className="fadeIn-1"><h1 className="text-lightblue">You Are a Candidate</h1></div>
@@ -98,7 +98,7 @@ const Hero = () => {
     <Col className="text-center" lg="6">
       <h1 style={{ color: 'yourH1Color' }}>Welcome to Our Platform</h1>
       <p style={{ color: 'yourPColor' }}>
-        Optimize your recruitment processes with our all-in-one, intuitive platform.
+      Optimize your recruitment processes with our all-in-one, intuitive platform.
       </p>
     </Col>
   </Row>

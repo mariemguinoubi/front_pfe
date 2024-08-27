@@ -63,7 +63,7 @@ const ConsultTask = () => {
                             <p><strong>Start Date:</strong> {new Date(task.startDate).toLocaleDateString()}</p>
                             <p><strong>End Date:</strong> {new Date(task.endDate).toLocaleDateString()}</p>
                             <p><strong>Status:</strong> {task.status}</p>
-                            <p><strong>User ID:</strong> {task.userId}</p>
+                     
                           
                           </div>
                           <div className="text-center mt-4">
