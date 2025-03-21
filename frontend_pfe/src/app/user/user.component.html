@@ -1,0 +1,55 @@
+<div class="image-container">
+    <app-navbar></app-navbar>
+    
+    <img src="assets/images/background.jpg" class="background-image">
+    
+    <img src="assets/images/signup.jpg" class="overlay-image">
+    
+    <div class="form-section">
+        <div class="card">
+            <h2>Create an Account</h2>
+            <h3>Create an account today and start your Medisite</h3><br>
+            
+            <form (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label for="name">First Name</label><br><br>
+                    <input type="text" id="name" class="form-control" [(ngModel)]="user.name" name="name" placeholder="Enter your first name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-mail</label><br><br>
+                    <input type="email" id="email" class="form-control" [(ngModel)]="user.email" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Select Role</label><br><br>
+                    <select id="role" class="form-control" [(ngModel)]="user.role" name="role" required>
+                        <option value="" selected disabled>Select a role</option>
+                        <option value="radiologue">Radiologue</option>
+                        <option value="doctor">Doctor</option>
+                    </select>
+                </div>
+  
+                <div class="form-group">
+                    <label for="password">Set Password</label><br><br>
+                    <input type="password" id="password" class="form-control" [(ngModel)]="user.password" name="password" placeholder="Create a password" required>
+                </div>
+  
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label><br><br>
+                    <input type="password" id="confirmPassword" class="form-control" [(ngModel)]="user.confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+  
+                <!-- Champ pour télécharger l'image de profil -->
+                <div class="form-group">
+                    <label for="image">Select Picture</label><br><br>
+                    <input type="file" id="image" class="form-control" accept="image/*" (change)="onFileSelected($event)" required>
+                </div><br>
+  
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+                <h4>Already have an account? <a href="/sign-in" style="color: blue; text-decoration: none;">Sign In</a></h4>
+            </form>
+        </div>
+    </div>
+  </div>
+  

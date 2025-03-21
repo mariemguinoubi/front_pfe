@@ -1,0 +1,67 @@
+<app-admin-sidebar></app-admin-sidebar> <!-- Sidebar de navigation -->
+
+<div class="dashboard-container">
+  <h1 class="dashboard-title">Administrator Dashboard</h1>
+
+  <div class="statistics-cards">
+    <!-- Total Users -->
+    <div class="card" mat-card>
+      <mat-card-header>
+        <mat-card-title>Total Users</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="statistic-value">{{ statistics.totalUsers }}</div>
+      </mat-card-content>
+    </div>
+
+    <!-- Valid Reports -->
+    <div class="card" mat-card>
+      <mat-card-header>
+        <mat-card-title>Valid Reports</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="statistic-value">{{ statistics.validReports }}</div>
+      </mat-card-content>
+    </div>
+
+    <!-- Reported Accounts -->
+    <div class="card" mat-card>
+      <mat-card-header>
+        <mat-card-title>Reported Accounts</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="statistic-value">{{ statistics.reportedAccounts }}</div>
+      </mat-card-content>
+    </div>
+
+    <!-- Medical Images -->
+    <div class="card" mat-card>
+      <mat-card-header>
+        <mat-card-title>Medical Images</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="statistic-value">{{ statistics.medicalImages }}</div>
+      </mat-card-content>
+    </div>
+
+    <!-- Radiologists -->
+    <div class="card" mat-card>
+      <mat-card-header>
+        <mat-card-title>Radiologists</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="statistic-value">{{ statistics.radiologists }}</div>
+      </mat-card-content>
+    </div>
+
+    <!-- Doctors -->
+    <div class="card" mat-card>
+      <mat-card-header>
+        <mat-card-title>Doctors</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="statistic-value">{{ statistics.doctors }}</div>
+      </mat-card-content>
+    </div>
+  </div>
+</div>

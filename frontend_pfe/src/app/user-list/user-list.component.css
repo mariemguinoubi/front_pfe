@@ -1,0 +1,38 @@
+.user-list-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin-top: 50px;
+  }
+  
+  .user-list-table {
+    width: 100%;
+    max-width: 90%;
+    margin-left: 250px;
+    border-collapse: collapse;
+  }
+  
+  .table-header {
+    background-color: #e6f0ee;
+    color: #000;
+    padding: 10px;
+    text-align: left;
+  }
+  
+  .table-cell {
+    padding: 10px;
+    text-align: left;
+   
+  }
+  
+  .mat-elevation-z8 {
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  
+  
+  button.mat-icon-button img {
+    width: 24px; /* Ajustez la taille de l'image */
+    height: 24px; /* Ajustez la taille de l'image */
+  }
+  

@@ -1,0 +1,78 @@
+/* Global styling */
+.dashboard-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f4f7fc; /* Light background for the whole page */
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .dashboard-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #3f51b5;
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  /* Container for all cards */
+  .statistics-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+  }
+  
+  /* Card styles */
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    padding: 20px;
+  }
+  
+  .card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Card Header */
+  mat-card-header {
+    background-color: #3f51b5;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+  
+  /* Statistic values */
+  .statistic-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 15px;
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 1px;
+  }
+  
+  /* Progress Bar */
+  mat-progress-bar {
+    margin-top: 10px;
+    width: 100%;
+  }
+  
+  /* Responsive for mobile */
+  @media (max-width: 768px) {
+    .statistics-cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  

@@ -1,0 +1,120 @@
+/* Container de l'image de fond */
+.image-container {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    height: 50vh;
+    background-size: cover;
+  }
+  
+  /* Image de fond */
+  .background-image {
+    width: 100%;
+    height: 200px;
+  }
+  
+  /* Image superposée */
+  .overlay-image {
+    position: absolute;
+    left: 10%;
+    top: 130%;
+    transform: translateY(-50%);
+    width: 550px;
+    height: 700px;
+  }
+  
+  /* Section qui contient le formulaire */
+  .form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    right: 5%;
+    top: 130%; /* Augmenter la valeur pour pousser le formulaire un peu plus bas */
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+  
+  /* Carte du formulaire */
+  .card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px 50px; /* Réduire le padding supérieur et inférieur pour rapprocher le contenu du bord */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 500px;
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  /* Titre principal (h2) */
+  h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 5px; /* Réduire l'espace entre le titre et le bas de la carte */
+  }
+  
+  /* Sous-titre */
+  h3 {
+    font-size: 1.2rem;
+    color: #888;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  /* Groupe de champs de formulaire */
+  .form-group {
+    margin-top: -5px;
+    margin-bottom: 15px;
+    text-align: left;
+  }
+  
+  /* Étiquettes des champs de formulaire */
+  .form-group label {
+    font-weight: bold;
+  }
+  
+  /* Champs de formulaire */
+  .form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+  
+  /* Bouton principal */
+  .btn-primary {
+    background-color: #3FCCBA;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 60%;
+    transition: 0.3s;
+  }
+  
+  /* Effet au survol du bouton */
+  .btn-primary:hover {
+    background-color: #118897;
+  }
+  
+  /* Style pour le select */
+  select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+  
+  /* Style des options dans le select */
+  option {
+    padding: 10px;
+  }
+  
