@@ -1,0 +1,17 @@
+<div class="calendar-container">
+    <!-- Calendrier affiché via Angular Calendar -->
+    <mwl-calendar-month-view
+      [events]="events"
+      (dayClicked)="onDateClick($event)">
+    </mwl-calendar-month-view>
+  </div>
+  
+  <!-- Affichage des statistiques -->
+  <div *ngIf="selectedDate" class="stats-container">
+    <h3>Statistiques pour {{ selectedDate }}</h3>
+    <p><strong>Nombre d'utilisateurs:</strong> {{ stats.numberOfUsers }}</p>
+    <p><strong>Rapports validés:</strong> {{ stats.validatedReports }}</p>
+    <p><strong>Nombre d'images analysées:</strong> {{ stats.numberOfImages }}</p>
+    <p><strong>Nombre de radiologues:</strong> {{ stats.numberOfRadiologists }}</p>
+  </div>
+  
