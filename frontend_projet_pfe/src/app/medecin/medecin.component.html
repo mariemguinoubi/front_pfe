@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediSite - Barre de Navigation</title>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@angular/material@12.0.0/prebuilt-themes/indigo-pink.css">
+</head>
+<body>
+
+  
+  <app-navmedecin></app-navmedecin>
+
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Rechercher un patient..."
+        (keyup)="applyFilter()"
+        [(ngModel)]="searchInput"
+      >
+      <input
+        type="date"
+        id="searchDate"
+        (change)="applyFilter()"
+        [(ngModel)]="searchDate"
+      >
+    </div>
+  </div>
+
+  
+  <div class="button-container">
+    <a href="/patient-form" mat-raised-button color="primary">➕ Ajouter un nouveau dossier</a>
+  </div>
+
+  
+  <div class="archive-table-container">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 archive-table">
+
+     
+      <ng-container matColumnDef="file_number">
+        <th mat-header-cell *matHeaderCellDef>Numéro de dossier</th>
+        <td mat-cell *matCellDef="let element">{{ element.file_number }}</td>
+      </ng-container>
+
+     
+      <ng-container matColumnDef="cin">
+        <th mat-header-cell *matHeaderCellDef>CIN</th>
+        <td mat-cell *matCellDef="let element">{{ element.cin }}</td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="created_at">
+        <th mat-header-cell *matHeaderCellDef>Créé le</th>
+        <td mat-cell *matCellDef="let element">{{ element.created_at | date:'short' }}</td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="last_viewed_at">
+        <th mat-header-cell *matHeaderCellDef>Dernière consultation</th>
+        <td mat-cell *matCellDef="let element">{{ element.last_viewed_at | date:'short' }}</td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let element">
+          <a [routerLink]="['/patient-profile', element.file_number]">🔍 Voir le profil</a>
+        </td>
+      </ng-container>
+
+      
+      
+
+      
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+  </div>
+
+</body>
+</html>

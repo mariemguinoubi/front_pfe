@@ -1,0 +1,121 @@
+<form #form="ngForm" (ngSubmit)="analyzeImage()" novalidate>
+  <div class="container">
+    <div class="form-card">
+      <h2>Analyse d'image médicale</h2>
+
+      <!-- Nom -->
+      <div class="form-group">
+        <label for="name">Nom :</label>
+        <input
+          type="text"
+          id="name"
+          [(ngModel)]="nom"
+          name="name"
+          class="form-control"
+          placeholder="Entrez le nom complet"
+          required />
+      </div>
+
+      <!-- Âge -->
+      <div class="form-group">
+        <label for="age">Âge :</label>
+        <input
+          type="number"
+          id="age"
+          [(ngModel)]="age"
+          name="age"
+          class="form-control"
+          placeholder="Entrez l'âge"
+          required
+          min="1" />
+      </div>
+
+      <!-- Numéro de dossier -->
+      <div class="form-group">
+        <label for="fileNumber">Numéro de dossier :</label>
+        <input
+          type="text"
+          id="fileNumber"
+          [(ngModel)]="fileNumber"
+          name="fileNumber"
+          class="form-control"
+          placeholder="Entrez le numéro de dossier"
+          required />
+      </div>
+
+      <!-- CIN -->
+      <div class="form-group">
+        <label for="cin">CIN :</label>
+        <input
+          type="text"
+          id="cin"
+          [(ngModel)]="cin"
+          name="cin"
+          class="form-control"
+          placeholder="Entrez le numéro de CIN"
+          required />
+      </div>
+
+      <!-- Date de l'examen -->
+      <div class="form-group">
+        <label for="imageDate">Date de l'examen :</label>
+        <input
+          type="date"
+          id="imageDate"
+          [(ngModel)]="imageDate"
+          name="imageDate"
+          class="form-control"
+          required />
+      </div>
+
+      <!-- Type d'analyse -->
+      <div class="form-group">
+        <label for="typeAnalysis">Type d'analyse :</label>
+        <select
+          id="typeAnalysis"
+          [(ngModel)]="typeAnalysis"
+          name="typeAnalysis"
+          class="form-control"
+          required>
+          <option value="">Sélectionnez un type d'analyse</option>
+          <option value="IRM">IRM</option>
+          <option value="Scanner">Scanner</option>
+          <option value="Radiographie">Radiographie</option>
+        </select>
+      </div>
+
+      <!-- Téléversement de l'image -->
+      <div class="form-group">
+        <label for="fileInput">Téléverser une image médicale :</label>
+        <input
+          type="file"
+          id="fileInput"
+          (change)="onFileSelected($event)"
+          name="fileInput"
+          class="form-control"
+          accept=".jpg, .jpeg, .png, .dcm, .nii"
+          required />
+      </div>
+
+      <!-- Boutons -->
+      <div class="button-container">
+        <button type="submit" class="btn btn-primary">Analyser</button>
+        <button type="reset" class="btn btn-secondary">Annuler</button>
+      </div>
+
+      <!-- Chargement -->
+      <div *ngIf="isLoading" class="loading-indicator">
+        ⏳ Analyse en cours... Veuillez patienter.
+      </div>
+    </div>
+  </div>
+</form>
+
+<!-- Rapport médical généré -->
+<div *ngIf="report" class="report-container">
+  <h3>📝 Rapport médical généré :</h3>
+  <p>{{ report }}</p>
+</div>
+
+<!-- Composant de navigation -->
+<app-navradio></app-navradio>

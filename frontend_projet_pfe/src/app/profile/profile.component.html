@@ -1,0 +1,123 @@
+
+  <app-navradio></app-navradio>
+<div class="image-container">
+  <div class="form-section">
+    <div class="card profile-card">
+      <div class="profile-header">
+        <div class="profile-info">
+          <h2 class="card-title">Bienvenue sur votre profil</h2>
+        </div>
+        <div class="form-group">
+          <img [src]="user.profile_image" alt="Image de profil" class="profile-image">
+        </div>
+      </div>
+
+       <form *ngIf="!isEditing">
+        <div class="inline-group">
+          <div class="form-group">
+            <label for="name">Prénom</label><br>
+            <input type="text" id="name" class="form-control" [(ngModel)]="user.first_name" name="firstName" readonly>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Nom</label><br>
+            <input type="text" id="lastName" class="form-control" [(ngModel)]="user.last_name" name="lastName" readonly>
+          </div>
+        </div>
+
+        <div class="inline-group">
+          <div class="form-group">
+            <label for="email">E-mail</label><br>
+            <input type="email" id="email" class="form-control" [(ngModel)]="user.email" name="email" readonly>
+          </div>
+          <div class="form-group">
+            <label for="role">Rôle</label><br>
+            <input type="text" id="role" class="form-control" [(ngModel)]="user.role" name="role" readonly>
+          </div>
+        </div>
+
+        <div class="inline-group">
+          <div class="form-group">
+            <label for="password">Mot de passe</label><br>
+            <input type="text" id="password" [(ngModel)]="user.password" name="password" class="form-control" readonly>
+          </div>
+          <div class="form-group">
+            <label for="phoneNumber">Numéro de téléphone</label><br>
+            <input type="text" id="phoneNumber" class="form-control" [(ngModel)]="user.phone_number" name="phoneNumber" readonly>
+          </div>
+        </div>
+
+        <div class="inline-group">
+          <div class="form-group">
+            <label for="nationalId">CIN (Carte d'identité)</label><br>
+            <input type="text" id="nationalId" class="form-control" [(ngModel)]="user.national_id" name="nationalId" readonly>
+          </div>
+          <div class="form-group">
+            <label for="gender">Genre</label><br>
+            <input type="text" id="gender" class="form-control" [(ngModel)]="user.gender" name="gender" readonly>
+          </div>
+        </div>
+
+        <div class="button-group" style="display: flex; gap: 10px;">
+          <button type="button" class="btn btn-secondary" (click)="onEditProfile()">Modifier</button>
+          <button type="button" class="btn btn-danger" (click)="onDeleteProfile()">Supprimer le profil</button>
+        </div>
+      </form>
+
+       <form *ngIf="isEditing">
+        <div class="inline-group">
+          <div class="form-group">
+            <label for="name">Prénom</label><br>
+            <input type="text" id="name" class="form-control" [(ngModel)]="user.first_name" name="firstName">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Nom</label><br>
+            <input type="text" id="lastName" class="form-control" [(ngModel)]="user.last_name" name="lastName" [readonly]="!isEditing">
+          </div>
+        </div>
+
+        <div class="inline-group">
+          <div class="form-group">
+            <label for="email">E-mail</label><br>
+            <input type="email" id="email" class="form-control" [(ngModel)]="user.email" name="email">
+          </div>
+          <div class="form-group">
+            <label for="role">Rôle</label><br>
+            <input type="text" id="role" class="form-control" [(ngModel)]="user.role" name="role">
+          </div>
+        </div>
+
+        <div class="inline-group">
+          <div class="form-group">
+            <label for="password">Mot de passe</label><br>
+            <input type="password" id="password" [(ngModel)]="user.password" name="password" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="phoneNumber">Numéro de téléphone</label><br>
+            <input type="text" id="phone_number" class="form-control" [(ngModel)]="user.phone_number" name="phoneNumber">
+          </div>
+        </div>
+
+        <div class="inline-group">
+          <div class="form-group">
+            <label for="gender">Genre</label><br>
+            <input type="text" id="gender" class="form-control" [(ngModel)]="user.gender" name="gender">
+          </div>
+          <div class="form-group">
+            <label for="national_id">CIN (Carte d'identité)</label><br>
+            <input type="text" id="national_id" class="form-control" [(ngModel)]="user.national_id" name="nationalId">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Changer l'image de profil</label><br>
+          <input type="file" id="image" (change)="onFileSelected($event)" class="form-control">
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="btn btn-secondary" (click)="onSaveProfile()">Enregistrer</button>
+          <button type="button" class="btn btn-danger" (click)="onCancelEdit()">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

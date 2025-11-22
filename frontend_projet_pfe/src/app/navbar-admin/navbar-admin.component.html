@@ -1,0 +1,45 @@
+<head>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+</head>
+<div class="navbar-admin">
+  <div class="container">
+    <img src="assets/images/Medisite.jpg" class="logo" alt="Logo" />
+
+    <div class="nav-icons">
+      
+      <a href="/profile-admin" class="icon-circle">
+        <img src="assets/images/profile.png" alt="Profile">
+      </a>
+      
+     <a href="/notifications" class="icon-circle notification-icon">
+  <i class="fas fa-bell"></i>
+  <span *ngIf="unreadCount > 0" class="notification-badge">{{ unreadCount }}</span>
+</a>
+<a (click)="logout()" class="icon-circle">
+        <img src="assets/images/deco.png" alt="Logout">
+      </a>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="sidebar">
+  <div class="sidebar-content">
+<a href="/dashboard" class="sidebar-item">
+    <img src="assets/images/dashboard.png" class="sidebar-icon" alt="Dashboard" />
+    <span>Acceuil</span>
+  </a>
+    <a href="/user-list" class="sidebar-item">
+      <img src="assets/images/profile.jpg" class="sidebar-icon" alt="Users" />
+      <span>List Utilisateurs</span>
+    </a>
+   
+    <a href="/archive-admin" class="sidebar-item">
+      <img src="assets/images/archive.jpg" class="sidebar-icon" alt="Archive" />
+      <span>List rapports</span>
+    </a>
+  </div>
+</div>

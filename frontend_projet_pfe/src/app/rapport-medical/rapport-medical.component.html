@@ -1,0 +1,152 @@
+<app-navmedecin></app-navmedecin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="container">
+  <div *ngIf="data">
+    <h2 style="justify-content: center;">📋 Rapport Médical du Dossier {{ data.file_number }}</h2>
+    <table>
+      <tr>
+    <td><strong>Nom:</strong></td>
+    <td>{{ data.nom }}</td>
+  </tr>
+  <tr>
+    <td><strong>Âge:</strong></td>
+    <td>{{ data.age }}</td>
+  </tr>
+    <tr>
+    <td><strong>CIN:</strong></td>
+    <td>{{ data.cin }}</td>
+  </tr>
+  <tr>
+    <td><strong>Date de l'image:</strong></td>
+    <td>{{ data.image_date }}</td>
+  </tr>
+  <tr>
+    <td><strong>Type d'analyse:</strong></td>
+    <td>{{ data.type_analysis }}</td>
+  </tr>
+  <tr>
+    <td><strong>Commentaire:</strong></td>
+    <td>{{ data.commentaire }}</td>
+  </tr><tr>
+ <td> <p>Anomalies détectées :</p></td>
+  <td>  <ul *ngIf="data.anomalies && data.anomalies.length > 0">
+      <li *ngFor="let anomaly of data.anomalies">
+        Type: {{ anomaly.type }} 
+      </li><li  *ngFor="let anomaly of data.anomalies">Probabilité: {{ anomaly.probability }}</li>
+    </ul></td></tr>
+
+    
+    <p *ngIf="!data.anomalies || data.anomalies.length === 0">
+      Aucune anomalie détectée.
+    </p>
+<br>
+  <tr> <td><strong>Statut:</strong></td>
+  <td>{{ data.status }}</td></tr></table><br>
+<div class="image-container" *ngIf="imageUrl">
+  <img 
+    [src]="'data:image/png;base64,' + imageUrl" 
+    alt="Image médicale"
+    class="medical-image"
+    (click)="toggleZoom()" 
+  />
+</div>
+
+    <p class="rapport-text"><strong>Rapport:</strong> {{ data.deepseek_report }}</p>
+
+   
+
+  </div>
+
+   
+   <div class="ordonnance-section" #ordonnancePdf>
+  <div class="ordonnance-section">
+    <h3>📝 Ajouter une Ordonnance</h3>
+    <form (ngSubmit)="submitOrdonnance()">
+      <table>
+        <tr>
+          <td><label for="medecin">Médecin:</label></td>
+          <td><input id="medecin" [(ngModel)]="ordonnance.medecin" name="medecin" required></td>
+        </tr>
+        <tr>
+          <td><label for="adresse">Adresse:</label></td>
+          <td><input id="adresse" [(ngModel)]="ordonnance.medecin_address" name="medecin_Address" required></td>
+        </tr>
+        <tr>
+          <td><label for="telephone">Téléphone:</label></td>
+          <td><input id="telephone" [(ngModel)]="ordonnance.medecin_phone" name="medecin_Phone" required></td>
+        </tr>
+        <tr>
+          <td><label for="patientName">Nom du patient:</label></td>
+          <td><input id="patientName" [(ngModel)]="ordonnance.patient_name" name="patientName" required></td>
+        </tr>
+        <tr>
+          <td><label for="birthdate">Date de naissance:</label></td>
+          <td><input type="date" id="birthdate" [(ngModel)]="ordonnance.patient_birthdate" name="patientBirthdate" required></td>
+        </tr>
+      </table>
+
+      <h4>Médicaments</h4>
+
+      <div class="centered-button">
+        <button type="button" (click)="addMedication()" class="icon-button" title="Ajouter un médicament">
+          <i class="fas fa-plus-circle"></i> 
+        </button>
+      </div>
+
+      <div *ngFor="let med of ordonnance.medications; let i = index">
+        <label>Nom:
+          <input [(ngModel)]="med.name" name="medName{{i}}" required>
+        </label>
+        <label>Durée:
+          <input [(ngModel)]="med.duration" name="medDuration{{i}}" required>
+        </label>
+        <button type="button" (click)="removeMedication(i)">Supprimer</button>
+      </div>
+
+      <br><div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
+  <button type="submit">Soumettre l'ordonnance</button>
+  <button type="button" (click)="printOrdonnance()">🖨️ Imprimer l'Ordonnance</button>
+</div>
+
+    </form>
+  </div>
+</div>
+
+
+  <div class="lettre-section">
+    <h3>📨 Ajouter une Lettre d'Orientation</h3>
+    <form (ngSubmit)="submitLettre()">
+   <tr>
+    <td><label for="medecinEmetteur">Médecin émetteur:</label></td>
+    <td><input id="medecinEmetteur" [(ngModel)]="lettre.medecin_emetteur" name="medecinEmetteur" required></td>
+  </tr>
+  <tr>
+    <td><label for="coordonneesMedecin">Coordonnées du médecin:</label></td>
+    <td><input id="coordonneesMedecin" [(ngModel)]="lettre.coordonnees_medecin" name="coordonneesMedecin"></td>
+  </tr>
+  <tr>
+    <td><label for="lettreDestinataire">Destinataire:</label></td>
+    <td><input id="lettreDestinataire" [(ngModel)]="lettre.destinataire" name="lettreDestinataire" required></td>
+  </tr>
+  <tr>
+    <td><label for="lettrePatientName">Nom du patient:</label></td>
+    <td><input id="lettrePatientName" [(ngModel)]="lettre.patient_name" name="lettrePatientName" required></td>
+  </tr>
+  <tr>
+    <td><label for="lettreObjet">Objet:</label></td>
+    <td><input id="lettreObjet" [(ngModel)]="lettre.objet" name="lettreObjet" required></td>
+  </tr>
+      
+      <label>Motif de consultation: <textarea [(ngModel)]="lettre.motif_consultation" name="motifConsultation" required></textarea></label><br>
+      <label>Diagnostic: <textarea [(ngModel)]="lettre.diagnostic" name="diagnostic"></textarea></label><br>
+      <label>Recommandations: <textarea [(ngModel)]="lettre.recommandations" name="recommandations"></textarea></label><br>
+   <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
+      <button type="submit">Soumettre la lettre</button>
+      <button type="button" (click)="printLettreOrientation()">🖨️ Imprimer la Lettre</button>
+    </div>
+
+
+    </form>
+  </div> 
+</div>

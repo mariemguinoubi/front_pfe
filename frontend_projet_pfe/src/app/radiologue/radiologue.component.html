@@ -1,0 +1,57 @@
+<app-navradio></app-navradio>
+<!-- Poppins Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<div class="statistics-panel">
+    <div class="stat-card">
+      <h3>🖼️ Images Téléversées</h3>
+      <p>{{ imageCount }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>✅ Rapports Validés</h3>
+      <p>{{ reportCount }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>📄 Analyse à faire</h3>
+      <p>{{ requestCount }}</p>
+    </div>
+  </div>
+  
+<div class="scanner-board">
+  <!-- TO DO -->
+  <div class="scanner-column todo">
+    <h2>📝 À faire</h2>
+    <div class="scroll-content">
+      <div *ngFor="let request of todoRequests" class="scanner-card">
+        <p><strong>Numéro de dossier:</strong> {{ request.file_number }}</p>     
+        <p><strong>CIN du patient:</strong> {{ request.patient_cin }}</p>
+        <p><strong>Nom:</strong> {{ request.nom }}</p>
+        <p><strong>Age:</strong> {{ request.age }}</p>
+        <p><strong>Région anatomique:</strong> {{ request.region_anatomique }}</p>
+        <p><strong>Type d'analyse:</strong> {{ request.type_analysis }}</p>
+
+        <p><strong>Statut:</strong> {{ request.status }}</p>
+        <button (click)="goToImageUpload(request)">📤 Analyser</button>
+        <button (click)="updateStatus(request._id || request.id, 'Done')">✅ Terminer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scanner-column done">
+    <h2>✅ Terminé</h2>
+    <div class="scroll-content">
+      <div *ngFor="let request of doneRequests" class="scanner-card">
+        <p><strong>Numéro de dossier:</strong> {{ request.file_number }}</p>
+        <p><strong>CIN du patient:</strong> {{ request.patient_cin }}</p>
+        <p><strong>Nom:</strong> {{ request.nom }}</p>
+        <p><strong>Age:</strong> {{ request.age }}</p>
+        <p><strong>Région anatomique:</strong> {{ request.region_anatomique }}</p>
+        <p><strong>Type d'analyse:</strong> {{ request.type_analysis }}</p>
+
+        <p><strong>Statut:</strong> {{ request.status }}</p>
+      </div>
+    </div>
+  </div>
+</div>

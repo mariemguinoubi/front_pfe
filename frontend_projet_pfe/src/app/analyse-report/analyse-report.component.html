@@ -1,0 +1,47 @@
+<app-navradio></app-navradio>
+<div class="report-container">
+  <h2>🩻 Rapport d'analyse radiologique</h2>
+
+  
+  <div class="rapport-container">
+    <!-- Seule cette section sera exportée en PDF -->
+    <div id="pdf-content">
+      <h2>🧠 Rapport d'analyse par IA</h2>
+      <div *ngIf="rapportIA; else aucunRapport">
+        <pre class="rapport-text">{{ rapportIA }}</pre>
+      </div>
+      <ng-template #aucunRapport>
+        <p>Aucun rapport généré par l’IA pour ce dossier.</p>
+      </ng-template>
+    <h3 >✍️ Annotation du radiologue</h3>
+
+<ul *ngIf="anomalies && anomalies.length > 0; else noAnomalies">
+        <li *ngFor="let anomaly of anomalies">
+          <strong>{{ anomaly.type }}</strong> - Probabilité : {{ anomaly.probability }}%
+        </li>
+      </ul>
+      <ng-template #noAnomalies>
+  <p>Aucune anomalie</p>
+</ng-template>
+
+      <h3>📝 Commentaire</h3>
+      <p>{{ commentaire || 'Aucun commentaire ajouté.' }}</p>
+    </div>
+
+    <button (click)="telechargerPDF()">📄 Télécharger le rapport IA en PDF</button>
+  </div>
+
+  <div class="actions">
+    <textarea [(ngModel)]="commentaire" placeholder="Ajoutez vos remarques ici..."></textarea>
+    <div class="action-buttons">
+  <button (click)="confirmerDetection()">✅ Valider</button>
+  <button (click)="enregistrerFauxPositif()">❌ Faux positif</button>
+  <button (click)="enregistrerFauxNegatif()">❌ Faux négatif</button>
+  <button (click)="modifierDetection()">🛠️ Modifier</button>
+  <button (click)="sauvegarderCommentaire()">💾 Enregistrer</button>
+</div>
+  </div>
+
+  
+
+  

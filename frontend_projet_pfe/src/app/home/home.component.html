@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'accueil</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- Section Héro -->
+<section class="hero">
+  <img src="assets/images/Rectangle 1.png" alt="Image de fond" class="hero-bg">
+
+  <div class="container d-flex align-items-center justify-content-between">
+      <!-- Contenu texte -->
+      <div class="hero-content text-start">
+          <h1 class="fw-bold">Une richesse d'expérience
+              <br> pour vous soigner et vous aider.</h1>
+          <p>Détectez les anomalies médicales avec précision 
+              <br>et rapidité grâce à notre plateforme alimentée par l'IA.</p>
+              <a href="#about-us" class="btn btn-light me-2">En savoir plus</a>
+              <a href="#roadmap" class="btn btn-outline-light">Voir plus</a>
+      </div>
+
+      <div class="hero-video-container">
+          <video autoplay muted loop class="hero-video">
+              <source src="assets/images/video2.mp4" type="video/mp4">
+              Votre navigateur ne prend pas en charge la balise vidéo.
+          </video>
+      </div>
+  </div>
+</section>
+
+<!-- Barre de navigation -->
+<nav class="navbar">
+    <div class="container">
+        <!-- Logo -->
+        <a href="#">
+            <img src="assets/images/Medisite.png" class="logo" alt="Logo Medisite">
+        </a>
+
+        <!-- Liens de navigation -->
+        <div class="nav-links">
+            <a class="nav-link" href="/home">Accueil</a>
+            <a class="nav-link" href="/sign-in">Se connecter</a>
+            <a class="nav-link" href="/user">Créer un compte</a>
+            <a class="nav-link" href="#about-us">À propos</a>
+        </div>
+    </div>
+</nav>
+
+<section class="difference-section">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div class="text-content text-start">
+      <h1 class="fw-bold">Ce qui nous distingue des autres</h1>
+      <p>Nous sommes audacieux comparés aux autres,<br> parce que nous croyons en la qualité de notre service.</p>
+    </div>
+   
+    <div class="cards-container">
+      <div class="card">
+          <img src="assets/images/24 Hours service 1.png" alt="Service 24h/24">
+          <h3>Service 24h/24</h3>
+          <p>Nous fournissons une assistance médicale en continu.</p>
+      </div>
+      <div class="card">
+          <img src="assets/images/Qualified Doctor 1.png" alt="Médecin qualifié">
+          <h3>Médecins qualifiés</h3>
+          <p>Nos médecins sont des professionnels certifiés avec des années d'expérience.</p>
+      </div>
+      <div class="card">
+          <img src="assets/images/Emergency Care 1.png" alt="25+ ans d'expérience">
+          <h3>25+ ans d'expérience</h3>
+          <p>Nous accompagnons les patients depuis plus de deux décennies.</p>
+      </div>
+      <div class="card">
+          <img src="assets/images/operating-room 1.png" alt="Détection d’anomalies">
+          <h3>Détection d’anomalies sur les images médicales</h3>
+          <p>Technologie IA pour détecter les anomalies médicales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-us" id="about-us">
+  <div class="container">
+      <div class="about-text">
+          <h2>À propos de nous</h2>
+          <p>
+            Medisite est une plateforme innovante spécialisée dans l'analyse 
+            d'images médicales à l'aide de l'intelligence artificielle. Conçue pour 
+            optimiser les diagnostics et la prise en charge des patients, elle analyse 
+            avec précision les radiographies, IRM et scanners afin de détecter 
+            automatiquement des anomalies comme des fractures, des tumeurs ou d'autres pathologies. 
+            En tirant parti de technologies avancées, Medisite aide les professionnels 
+            de santé à interpréter les résultats plus rapidement, améliorant ainsi 
+            l'efficacité diagnostique et la qualité des soins médicaux.
+          </p>
+      </div>
+
+      <div class="about-image">
+        <video autoplay muted loop class="hero-video">
+            <source src="assets/images/video1.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la balise vidéo.
+        </video>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+    <h2>Notre feuille de route</h2>
+    <div class="roadmap-container">
+        <div class="roadmap-card">
+            <div class="roadmap-icon">
+                <img src="assets/images/vision.png" alt="Icône Vision">
+            </div>
+            <h3>Vision</h3>
+            <p>Transformer les soins de santé grâce à une technologie innovante et une expertise reconnue.</p>
+        </div>
+        <div class="roadmap-card">
+            <div class="roadmap-icon">
+                <img src="assets/images/mission.png" alt="Icône Mission">
+            </div>
+            <h3>Mission</h3>
+            <p>Améliorer les soins aux patients et sauver des vies grâce à des solutions basées sur l’IA.</p>
+        </div>
+    </div>
+</section>
+  
+<div class="section">
+    <h2>Rencontrez nos médecins</h2>
+    <div class="doctor-list">
+      <div *ngFor="let doctor of doctors" class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img [src]="doctor.photo" [alt]="doctor.name">
+          </div>
+          <div class="flip-card-back">
+            <h3>{{ doctor.name }}</h3>
+            <p class="role">{{ doctor.role }}</p> 
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+  
+<div class="section">
+    <h2>Rencontrez nos radiologues</h2>
+    <div class="doctor-list">
+      <div *ngFor="let radiologist of radiologists" class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img [src]="radiologist.photo" [alt]="radiologist.name">
+          </div>
+          <div class="flip-card-back">
+            <h3>{{ radiologist.name }}</h3>
+            <p class="role">{{ radiologist.role }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+  
+<footer class="footer">
+  <img src="assets/images/Rectangle 2.png" alt="Image de fond" class="footer-bg">
+  <div class="footer-container">
+    <div class="footer-section about">
+      <h2 class="footer-title">Medisite</h2>
+      <p>
+        Medisite est une plateforme alimentée par l'IA qui améliore l'analyse des images médicales. 
+        Elle détecte rapidement les fractures, tumeurs et autres anomalies dans les radiographies, IRM 
+        et scanners, aidant les professionnels de santé à améliorer le diagnostic et les soins.
+      </p>
+    </div>
+    
+    <div class="footer-section contact">
+      <h2 class="footer-title">Contact</h2>
+      <p><a href="https://www.google.com/maps/search/33+Street+Saadi+Town,+near+Malir+Cantt">Voir sur Google Maps</a></p>
+      <p><a href="tel:+923222155556">+92 322 2155556</a></p>
+      <p><a href="tel:+923222155556">+92 322 2155556</a></p>
+      <p><a href="mailto:myousufk87@mail.com"></a></p>
+    </div>
+
+    <div class="footer-section social">    
+        <h2 class="footer-title">Suivez-nous</h2>
+        <div class="social-icons">
+            <a href="https://www.google.com" target="_blank">
+                <img src="assets/images/google1.png" alt="Google">
+            </a>
+            <a href="https://www.facebook.com" target="_blank">
+                <img src="assets/images/fcb.png" alt="Facebook">
+            </a>
+        </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<div class="container">
+  <app-navbar-admin></app-navbar-admin>
+
+  <h2>📢 Notifications</h2>
+  <div *ngIf="notifications.length === 0">Aucune notification disponible.</div>
+
+   <div class="scroll-container">
+    <ul class="list-group mt-3">
+      <li
+        *ngFor="let notif of notifications"
+        class="list-group-item d-flex justify-content-between align-items-center"
+        [ngClass]="{ 'bg-light text-muted': notif.read, 'fw-bold': !notif.read }"
+      >
+        <div>
+          <div>{{ notif.message }}</div>
+          <small class="text-muted">{{ notif.date | date: 'short' }} ({{ notif.type }})</small>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <button
+            *ngIf="!notif.read"
+            class="btn btn-sm btn-outline-primary"
+            (click)="markAsRead(notif)"
+          >
+            Lire
+          </button>
+          <i *ngIf="notif.read" class="bi bi-check-circle-fill text-success" title="Déjà lue"></i>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

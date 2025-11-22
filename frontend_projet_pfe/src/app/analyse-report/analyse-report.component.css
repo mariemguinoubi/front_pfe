@@ -1,0 +1,137 @@
+h2, h3 {
+  color: #2b3d5b;
+    text-align: center;
+
+}
+
+/* Centrage de la zone image */
+.image-section {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.image-section img {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.image-note {
+  color: #555;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* Conteneur principal du rapport */
+.report-container {
+  max-width: 800px;
+  margin: 140px auto;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Contenu PDF avec limitation de largeur */
+#pdf-content {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Style du texte formaté du rapport */
+.rapport-text {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: #f4f4f4;
+  padding: 10px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Style des listes d'anomalies et historiques */
+.anomalies ul, .historique ul {
+  padding-left: 20px;
+}
+
+/* Entrée de saisie pour anomalies (si utilisée) */
+.anomalies input {
+  margin: 4px;
+  padding: 6px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Espacement des différentes sections */
+.rapport, .actions, .historique {
+  margin-top: 30px;
+}
+
+/* Texte du commentaire */
+textarea {
+  width: 100%;
+  height: 100px;
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Boutons d'action */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button {
+  background: linear-gradient(135deg, #3FCCBA, #1eafd3);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background-color: #6cc39b;
+}
+
+/* Message de confirmation */
+.confirmation-message {
+  margin-top: 20px;
+  color: green;
+  font-weight: bold;
+}
+
+/* Conteneur du bloc de rapport */
+.rapport-container {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Historique */
+.historique {
+  margin-top: 40px;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 768px) {
+  .report-container {
+    margin: 100px 20px;
+    padding: 15px;
+  }
+
+  textarea {
+    height: 80px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

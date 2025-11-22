@@ -1,0 +1,104 @@
+<app-navmedecin></app-navmedecin><div style="margin-top: 150px;">
+<div class="container mt-4" >
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+    <h4>👤 Informations du patient</h4>
+
+    <div class="form-group">
+      <label for="fileNumber">Numéro de dossier </label>
+      <input
+        id="fileNumber"
+        name="fileNumber"
+        type="number"
+        formControlName="fileNumber"
+        class="form-control"
+        placeholder="Entrez le numéro de dossier"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="name">Nom </label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        formControlName="name"
+        class="form-control"
+        placeholder="Entrez le nom du patient"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="age">Âge </label>
+      <input
+        id="age"
+        name="age"
+        type="number"
+        formControlName="age"
+        class="form-control"
+        placeholder="Entrez l'âge du patient"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="cin">CIN </label>
+      <input
+        id="cin"
+        name="cin"
+        type="text"
+        formControlName="cin"
+        class="form-control"
+        placeholder="Entrez le CIN"
+      />
+    </div>
+
+    <h4>🩺 Antécédents médicaux</h4>
+
+    <div class="form-group">
+      <label for="chronicIllnesses">Maladies chroniques </label>
+      <textarea
+        id="chronicIllnesses"
+        name="chronicIllnesses"
+        formControlName="chronicIllnesses"
+        class="form-control"
+        placeholder="Ex : diabète, hypertension..."
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="pastSurgeries">Chirurgies antérieures </label>
+      <textarea
+        id="pastSurgeries"
+        name="pastSurgeries"
+        formControlName="pastSurgeries"
+        class="form-control"
+        placeholder="Liste des chirurgies passées"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="allergies">Allergies </label>
+      <textarea
+        id="allergies"
+        name="allergies"
+        formControlName="allergies"
+        class="form-control"
+        placeholder="Ex : arachides, pollen..."
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="currentTreatments">Traitements en cours </label>
+      <textarea
+        id="currentTreatments"
+        name="currentTreatments"
+        formControlName="currentTreatments"
+        class="form-control"
+        placeholder="Ex : insuline, antibiotiques..."
+      ></textarea>
+    </div>
+
+
+    <button type="submit" class="btn btn-primary mt-3">💾 Enregistrer</button>
+  </form>
+</div>
+</div>

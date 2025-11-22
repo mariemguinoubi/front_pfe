@@ -1,0 +1,63 @@
+<div *ngIf="analyse; else loadingOrError">
+<app-navbar-admin></app-navbar-admin>
+  <h2>Détail de l'analyse</h2>
+  <tr>
+    <td><strong>Nom:</strong></td>
+    <td>{{ analyse.nom }}</td>
+  </tr>
+  <tr>
+    <td><strong>Âge:</strong></td>
+    <td>{{ analyse.age }}</td>
+  </tr>
+  <tr>
+    <td><strong>Numéro dossier:</strong></td>
+    <td>{{ analyse.file_number }}</td>
+  </tr>
+  <tr>
+    <td><strong>CIN:</strong></td>
+    <td>{{ analyse.cin }}</td>
+  </tr>
+  <tr>
+    <td><strong>Type:</strong></td>
+    <td>{{ analyse.type_analysis }}</td>
+  </tr>
+  <tr>
+    <td><strong>Date:</strong></td>
+    <td>{{ analyse.image_date | date }}</td>
+  </tr>
+  <tr *ngIf="analyse.anomalies && analyse.anomalies.length > 0">
+    <td><strong>Anomalies:</strong></td>
+    <td>
+      <ul>
+        <li *ngFor="let anomaly of analyse.anomalies">
+          Type : {{ anomaly.type }}, Probabilité : {{ anomaly.probability }}
+        </li>
+      </ul>
+    </td>
+  </tr>
+  <tr *ngIf="analyse.anomalies && analyse.anomalies.length === 0">
+    <td><strong>Anomalies</strong></td>
+    <td>Aucune anomalie détectée.</td>
+  </tr>
+  <tr>
+    <td><strong>Commentaire:</strong></td>
+    <td>{{ analyse.commentaire }}</td>
+  </tr>
+  <tr>
+    <td><strong>Statut:</strong></td>
+    <td>{{ analyse.status }}</td>
+  </tr>
+  <p class="rapport-text" ><strong>Rapport IA :</strong> {{ analyse.deepseek_report }}</p>
+
+  <img 
+    *ngIf="analyse.image_id"
+    [src]="'http://localhost:8000/api/image/' + analyse.image_id + '/'"
+    alt="Image de l'analyse"
+    width="300"
+  />
+</div>
+
+<ng-template #loadingOrError>
+  <p *ngIf="error">{{ error }}</p>
+  <p *ngIf="!error">Chargement en cours...</p>
+</ng-template>

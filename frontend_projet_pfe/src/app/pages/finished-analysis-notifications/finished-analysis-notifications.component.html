@@ -1,0 +1,24 @@
+<app-navmedecin></app-navmedecin>
+
+<div class="notifications-page">
+  <h2>Analyses Terminées</h2>
+
+  <div *ngFor="let noti of notifications" class="notification-card">
+    <p>{{ noti.message }}</p>
+    <small>{{ noti.date | date:'short' }}</small>
+
+    <div class="d-flex align-items-center gap-2 mt-2">
+  <button *ngIf="!noti.read"
+          class="btn btn-sm btn-outline-primary"
+          (click)="markAsRead(noti.id)">
+    Lire
+  </button>
+  <i *ngIf="noti.read" class="bi bi-check-circle-fill text-success" title="Déjà lue"></i>
+</div>
+
+     <i *ngIf="noti.read"
+       class="bi bi-check-circle-fill text-success ms-2"
+       title="Déjà lue">
+    </i>
+  </div>
+</div>

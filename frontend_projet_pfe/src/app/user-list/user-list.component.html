@@ -1,0 +1,86 @@
+<app-navbar-admin></app-navbar-admin>
+
+<div class="user-list-container">
+  <h2 class="title">Liste des utilisateurs</h2>
+  
+  <div class="filter-container">
+    <label for="roleSelect">Filtrer par rôle :</label>
+    <select id="roleSelect" [(ngModel)]="selectedRole" (change)="filterByRole()">
+      <option value="">Tous</option>
+<option value="radiologist">Radiologue</option>
+<option value="medecin">Médecin</option>
+
+    </select>
+  </div>
+  
+  <table mat-table [dataSource]="filteredDataSource" class="mat-elevation-z8 user-list-table">
+    
+     <ng-container matColumnDef="image">
+      <th mat-header-cell *matHeaderCellDef>Image</th>
+      <td mat-cell *matCellDef="let element">
+        <img [src]="element.profile_image" alt="Profile" class="profile-image" />
+      </td>
+    </ng-container>
+
+     <ng-container matColumnDef="firstName">
+      <th mat-header-cell *matHeaderCellDef>Nom</th>
+      <td mat-cell *matCellDef="let element">{{ element.first_name }}</td>
+    </ng-container>
+
+     <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let element">{{ element.email }}</td>
+    </ng-container>
+
+     <ng-container matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef>Actions</th>
+  <td mat-cell *matCellDef="let element">
+    <mat-menu #actionMenu="matMenu">
+      <button mat-menu-item (click)="viewUserDetails(element)">
+        <mat-icon>visibility</mat-icon>
+        <span>Voir</span>
+      </button>
+      <button mat-menu-item (click)="reportUser(element)" [disabled]="element.isReported">
+        <mat-icon>report</mat-icon>
+        <span>Signaler</span>
+      </button>
+      <button mat-menu-item (click)="deleteUser(element)" [disabled]="element.isReported">
+        <mat-icon>delete</mat-icon>
+        <span>Supprimer</span>
+      </button>
+    </mat-menu>
+
+    <button mat-icon-button [matMenuTriggerFor]="actionMenu" aria-label="Menu actions">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+  </td>
+</ng-container>
+
+
+     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row 
+        *matRowDef="let row; columns: displayedColumns;" 
+        [class.strike-through]="row.isReported">
+    </tr>
+  </table>
+</div>
+
+ <div *ngIf="selectedUser" class="user-details-modal">
+  <mat-card class="user-details-card">
+    <button mat-icon-button class="close-button" aria-label="Fermer" (click)="closeUserDetails()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <mat-card-title>Détails de {{ selectedUser.first_name }}</mat-card-title>
+    <mat-card-content>
+      <p>Prénom : {{ selectedUser.first_name }}</p>
+      <p>Nom : {{ selectedUser.last_name }}</p>
+      <p>Email : {{ selectedUser.email }}</p>
+      <p>Rôle : {{ selectedUser.role }}</p>
+      <p>Genre : {{ selectedUser.gender }}</p>
+      <p>Téléphone : {{ selectedUser.phone_number }}</p>
+      <p>Identifiant national : {{ selectedUser.national_id }}</p>
+      <img [src]="selectedUser.profile_image" alt="Image de l'utilisateur" class="profile-image"/>
+     
+    </mat-card-content>
+  </mat-card>
+</div>

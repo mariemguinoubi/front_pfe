@@ -1,0 +1,87 @@
+<app-navradio></app-navradio>
+
+<div class="search-container">
+  <div class="search-box">
+    <i class="fas fa-search"></i>
+    <input 
+      type="text" 
+      placeholder="Rechercher un rapport..." 
+      (keyup)="applyFilter()" 
+      [(ngModel)]="searchInput">
+
+    <input 
+      type="date"
+      (change)="applyFilter()" 
+      [(ngModel)]="searchDate">
+
+    <select (change)="applyFilter()" [(ngModel)]="filterType">
+      <option value="">Type d'examen</option>
+      <option value="MRI">IRM</option>
+      <option value="CT Scan">Scanner</option>
+      <option value="X-ray">Radiographie</option>
+    </select>
+  </div>
+</div>
+
+<div class="rapport-stockage">
+  <h3>🗂️ Historique des rapports sauvegardés</h3>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 demo-table">
+    <ng-container matColumnDef="file_number">
+      <th mat-header-cell *matHeaderCellDef>Numéro de dossier</th>
+      <td mat-cell *matCellDef="let element">{{ element.file_number }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="cin">
+      <th mat-header-cell *matHeaderCellDef>CIN</th>
+      <td mat-cell *matCellDef="let element">{{ element.cin }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="type_analysis">
+      <th mat-header-cell *matHeaderCellDef>Type d’analyse</th>
+      <td mat-cell *matCellDef="let element">{{ element.type_analysis }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="image_date">
+      <th mat-header-cell *matHeaderCellDef>Date de l’image</th>
+      <td mat-cell *matCellDef="let element">{{ element.image_date | date }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="image">
+      <th mat-header-cell *matHeaderCellDef>Image</th>
+      <td mat-cell *matCellDef="let element">
+        <img 
+          *ngIf="element.image_id"
+          [src]="'http://localhost:8000/api/image/' + element.image_id + '/'"
+          alt="Aperçu de l'image"
+          width="80"
+          height="80"
+          (click)="openImageModal(element.image_id)"
+          style="cursor: zoom-in; object-fit: cover; border-radius: 5px;" />
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-icon-button color="primary" (click)="voirDetail(row)">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <!-- Fenêtre modale à l’extérieur du tableau -->
+  <div 
+    class="modal-overlay" 
+    *ngIf="selectedImageUrl" 
+    (click)="closeImageModal()">
+    <img 
+      [src]="selectedImageUrl" 
+      class="modal-image" 
+      (click)="$event.stopPropagation()" />
+  </div>
+</div>

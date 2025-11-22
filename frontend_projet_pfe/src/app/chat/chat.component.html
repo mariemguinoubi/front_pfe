@@ -1,0 +1,98 @@
+<app-navradio></app-navradio>
+<div class="chat-container">
+  <!-- Liste des utilisateurs -->
+  <div class="user-list">
+    <h3>Contacts</h3>
+    <ul>
+<li *ngFor="let user of filteredUsers" (click)="selectUser(user)">
+  <img
+    [src]="user.profile_image || 'https://via.placeholder.com/50'"
+    width="40"
+    height="40"
+    alt="Photo de profil"
+  />
+  <span>{{ user.first_name }} {{ user.last_name }}</span>
+</li>
+    </ul>
+  </div>
+
+  <!-- Zone de discussion -->
+  <div class="chat-area" *ngIf="selectedUser">
+    <div class="chat-header">
+      Conversation avec {{ selectedUser.first_name }} {{ selectedUser.last_name }}
+    </div>
+
+    <!-- Liste des messages -->
+    <div
+      *ngFor="let msg of conversation"
+      [ngClass]="msg.sender === currentUserId ? 'message-sent' : 'message-received'"
+      class="chat-message"
+    >
+      <!-- Message texte -->
+      <div *ngIf="msg.content" class="message-text">{{ msg.content }}</div>
+
+      <!-- Image -->
+      <img
+        *ngIf="isImage(msg.file_url)"
+        [src]="msg.file_url"
+        alt="Image"
+        class="chat-image"
+        (click)="openImageModal(msg.file_url)"
+      />
+
+      <!-- PDF -->
+      <embed
+        *ngIf="isPDF(msg.file_url)"
+        [src]="msg.file_url"
+        width="100%"
+        height="300px"
+        class="pdf-preview"
+      />
+
+      <!-- Autres fichiers -->
+      <div *ngIf="isOtherFile(msg.file_url)">
+        <a [href]="msg.file_url" target="_blank">Voir le fichier</a>
+      </div>
+
+      <!-- Télécharger sauf si c’est une image -->
+      <button
+        class="download-button"
+        *ngIf="msg.file_url && !isImage(msg.file_url)"
+        (click)="downloadFile(msg.file_url)"
+      >
+        Télécharger
+      </button>
+
+      <!-- Horodatage -->
+      <small class="timestamp">{{ formatTimestamp(msg.timestamp) }}</small>
+    </div>
+
+    <!-- Zone de saisie -->
+    <!-- Zone de saisie -->
+<div class="message-box">
+  <textarea
+    [(ngModel)]="messageText"
+    placeholder="Votre message..."
+    rows="2"
+  ></textarea>
+
+  <!-- Icône pièce jointe -->
+  <label class="icon-button">
+    <i class="fas fa-paperclip"></i>
+    <input type="file" (change)="onFileSelected($event)" hidden />
+  </label>
+  <span *ngIf="selectedFileName">{{ selectedFileName }}</span>
+
+  <!-- Icône envoyer -->
+  <button type="button" (click)="sendMessage()" class="icon-button send-btn">
+    <i class="fas fa-paper-plane"></i>
+  </button>
+</div>
+
+  </div>
+</div>
+
+<!-- Modal image agrandie -->
+<div class="modal" *ngIf="modalImageUrl" (click)="closeImageModal()">
+  <img [src]="modalImageUrl" alt="Image agrandie" class="modal-image" />
+</div>

@@ -1,0 +1,168 @@
+<app-navmedecin></app-navmedecin>
+
+ <div *ngIf="isEditing || isEditingHistory" class="floating-form">
+  <h3>✏️ Modifier les Informations</h3>
+
+   <div *ngIf="isEditing">
+  <label>Numéro de Dossier :
+    <input [(ngModel)]="patient.file_number" class="form-control" name="file_number" />
+  </label>
+  <label>Nom :
+    <input [(ngModel)]="patient.nom" class="form-control" name="nom" />
+  </label>
+  <label>Âge :
+    <input type="number" [(ngModel)]="patient.age" class="form-control" name="age" />
+  </label>
+  <label>CIN :
+    <input [(ngModel)]="patient.cin" class="form-control" name="cin" />
+  </label>
+ 
+  <br />
+  <button (click)="saveChanges()">💾 Enregistrer</button>
+  <button class="cancel" (click)="toggleEdit()">❌ Annuler</button>
+</div>
+
+
+   <div *ngIf="isEditingHistory">
+    <label for="chronic">Maladies Chroniques :</label>
+    <textarea id="chronic" [(ngModel)]="patient.chronic_illnesses_string" placeholder="Maladies Chroniques"></textarea>
+
+    <label for="allergies">Allergies :</label>
+    <textarea id="allergies" [(ngModel)]="patient.allergies_string" placeholder="Allergies"></textarea>
+
+    <label for="treatments">Traitements en cours :</label>
+    <textarea id="treatments" [(ngModel)]="patient.current_treatments_string" placeholder="Traitements en cours"></textarea>
+
+    <label for="surgeries">Antécédents Médicaux :</label>
+    <textarea id="surgeries" [(ngModel)]="patient.past_surgeries_string" placeholder="Antécédents Médicaux"></textarea>
+    <br />
+    <button (click)="saveMedicalHistory()">💾 Enregistrer</button>
+    <button class="cancel" (click)="toggleEditHistory()">❌ Annuler</button>
+  </div>
+</div>
+
+ <div class="container1">
+  <h2>👤 Détails du Patient</h2><br />
+
+   <div class="card">
+    <div class="card-body">
+      <h4>📝 Informations Générales</h4>
+      <table class="table">
+        <tr>
+          <td><strong>Numéro de Dossier :</strong></td>
+          <td>{{ patient.file_number }}</td>
+        </tr>
+        <tr>
+          <td><strong>Nom :</strong></td>
+          <td>{{ patient.nom }}</td>
+        </tr>
+        <tr>
+          <td><strong>Âge :</strong></td>
+          <td>{{ patient.age }}</td>
+        </tr>
+        <tr>
+          <td><strong>CIN :</strong></td>
+          <td>{{ patient.cin }}</td>
+        </tr>     </table>
+
+      <button (click)="toggleEdit()">✏️ Modifier</button>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="card-body">
+      <h4>🩺 Historique Médical</h4>
+      <table class="table-info">
+        <tr>
+          <td><strong>Maladies Chroniques :</strong></td>
+          <td>{{ patient.chronic_illnesses }}</td>
+        </tr>
+        <tr>
+          <td><strong>Allergies :</strong></td>
+          <td>{{ patient.allergies }}</td>
+        </tr>
+        <tr>
+          <td><strong>Traitements en cours :</strong></td>
+          <td>{{ patient.current_treatments }}</td>
+        </tr>
+        <tr>
+          <td><strong>Antécédents Médicaux :</strong></td>
+          <td>{{ patient.past_surgeries }}</td>
+        </tr>
+      </table>
+      <button (click)="toggleEditHistory()">✏️ Modifier</button>
+    </div>
+  </div>
+<div class="card">
+  <div class="card-body">
+    <h4>🖼️ Demande d’Imagerie Médicale</h4>
+
+    <div class="form-group">
+       <label for="type_analysis">Type d’analyse :</label>
+  <select id="type_analysis" [(ngModel)]="patient.type_analysis" class="form-control"placeholder="Ex: Tête, Abdomen, etc.">
+    <option value="" disabled selected hidden>-- Sélectionnez un type d’analyse --</option>
+    <option *ngFor="let type of typesAnalyse" [value]="type">{{ type }}</option>
+  </select>
+    </div>
+
+    <div class="form-group">
+      <label for="region_anatomique">Région Anatomique :</label>
+      <input id="region_anatomique" [(ngModel)]="patient.region_anatomique" class="form-control"  />
+    </div>
+
+    <br />
+    <button (click)="demanderScanner(patient)">📤 Demander Scanner</button>
+  </div>
+</div>
+
+   <div class="card">
+    <div class="card-body">
+      <h4>🧪 Examens & Imagerie Médicale</h4>
+      <div class="rapport-image-wrapper">
+
+         <div *ngIf="selectedImage" style="margin-bottom: 20px;">
+          <h5>🖼️ Image Sélectionnée :</h5>
+          <p>📅 {{ selectedImage.image_date }} - 🔬 {{ selectedImage.type_analysis }}</p>
+          <img
+            [src]="'data:image/jpeg;base64,' + selectedImage.image"
+            width="400"
+            style="border: 2px solid #333; border-radius: 10px;"
+          />
+        </div>
+
+         <div class="image-section" *ngIf="imageMedicaleList.length > 0">
+          <h5>🖼️ Images Médicales :</h5>
+          <ul>
+            <li *ngFor="let image of imageMedicaleList">
+              📅 {{ image.image_date }} - 🔬 {{ image.type_analysis }}<br />
+              <button (click)="afficherImage(image)">🡆 Voir Image</button>
+            </li>
+          </ul>
+        </div>
+
+         <div class="rapport-section" *ngIf="medicalAnalysisList.length > 0">
+          <h5>📋 Rapports disponibles :</h5>
+          <ul>
+            <li *ngFor="let rapport of medicalAnalysisList">
+              📅 {{ rapport.image_date }} - 🧪 {{ rapport.type_analysis }}
+              <button (click)="afficherRapport(rapport)">🡆 Voir Détails</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   <div class="overlay" *ngIf="selectedImage" (click)="fermerImage()">
+    <div class="overlay-content" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="fermerImage()">✖</button>
+      <div class="image-container" #zoomContainer>
+        <img
+          [src]="'data:image/jpeg;base64,' + selectedImage.image"
+          alt="Image sélectionnée"
+          class="zoomable-image"
+        />
+      </div>
+    </div>
+  </div>
+</div>

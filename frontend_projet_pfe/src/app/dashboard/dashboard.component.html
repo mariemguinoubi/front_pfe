@@ -1,0 +1,42 @@
+<app-navbar-admin></app-navbar-admin>
+<div class="dashboard-container">
+  <h2>Tableau de Bord - Détection d'Anomalies Médicales</h2><br><br>
+
+  <div class="charts-container">
+    <!-- Analyses effectuées -->
+    <div class="chart">
+      <h3>Analyses effectuées</h3>
+      <canvas baseChart [data]="analysesData" [options]="chartOptions" [type]="analysesType" [legend]="analysesLegend"></canvas>
+    </div>
+
+    <!-- Images médicales traitées -->
+    <div class="chart">
+      <h3>Images médicales traitées</h3>
+      <canvas baseChart [data]="imagesData" [options]="chartOptions" [type]="imagesType" [legend]="imagesLegend"></canvas>
+    </div>
+
+    <!-- Utilisateurs enregistrés -->
+    <div class="chart">
+      <h3>Utilisateurs enregistrés</h3>
+      <canvas baseChart [data]="usersData" [options]="chartOptions" [type]="usersType" [legend]="usersLegend"></canvas>
+    </div>
+
+    <!-- Activités des médecins -->
+    <div class="chart">
+      <h3>Activités des médecins</h3>
+      <canvas baseChart [data]="doctorActivityData" [options]="chartOptions" [type]="doctorActivityType" [legend]="doctorActivityLegend"></canvas>
+    </div>
+
+    <!-- Activités des radiologues -->
+    <div class="chart">
+      <h3>Activités des radiologues</h3>
+      <canvas baseChart [data]="radiologistActivityData" [options]="chartOptions" [type]="radiologistActivityType" [legend]="radiologistActivityLegend"></canvas>
+    </div>
+
+    <!-- Taux de détection d’anomalies -->
+    <div class="chart">
+      <h3>Taux de détection d’anomalies</h3>
+      <canvas baseChart [data]="detectionData" [options]="chartOptions" [type]="detectionType" [legend]="detectionLegend"></canvas>
+    </div>
+  </div>
+</div>

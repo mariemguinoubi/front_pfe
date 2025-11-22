@@ -1,0 +1,29 @@
+.dashboard-container {
+    padding: 20px;
+    text-align: center;
+    margin-left: 280px; /* Ajusté pour laisser la place à la sidebar */
+    margin-top: 150px;
+  }
+  
+  .charts-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    justify-content: center;
+  }
+  
+  .chart {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 15px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+  }
+  
+  @media (max-width: 768px) {
+    .charts-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  

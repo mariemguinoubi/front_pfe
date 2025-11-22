@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+  
+  body {
+    margin-left: 300px;
+    margin-right: 100px;
+  }
+  
+ .search-container {
+    margin-top: 150px;
+    padding: 10px 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 30px;
+  padding: 8px 15px;
+  border: 2px solid #3FCCBA;
+  width: 600px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  justify-content: space-between;
+}
+
+.search-box i {
+  color: #3FCCBA;
+  font-size: 18px;
+  margin-right: 10px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  font-size: 18px;
+  flex: 1;
+  background: transparent;
+}
+
+.search-box select {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: #333;
+  padding: 5px;
+  margin-left: 20px;
+  min-width: 120px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.search-box input[type="date"] {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: #333;
+  padding: 5px;
+  margin-left: 10px;
+  min-width: 120px;
+  cursor: pointer;
+}
+
+.search-box select:focus,
+.search-box input[type="date"]:focus {
+  border-color: #3FCCBA;
+  box-shadow: 0 0 5px rgba(63, 204, 186, 0.5);
+}
+
+  
+  .image-thumbnail {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+  }
+  
+  .archive-table-container {
+    margin-top: 30px;
+    padding: 20px;
+    overflow-x: auto; 
+    max-width: 100%;
+  }
+  
+  
+  table th, table td {
+    min-width: 120px; 
+  }
+  
+  
+  th {
+    background-color: #3FCCBA;
+    color: rgb(8, 7, 7);
+  }
+  
+  td {
+    background-color: #f9f9f9;
+  }
+  
+  .mat-elevation-z8 {
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  
+  .table-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    margin-right: 50px;
+  }
+  .button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin: 5px 10px 0 0; 
+    background-color: transparent; 
+  }
+  
+  button {
+    padding: 6px 16px;       
+    font-size: 14px;         
+    border-radius: 20px;
+    background-color: white;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  
+
+  
+
+  

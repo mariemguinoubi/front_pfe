@@ -1,0 +1,45 @@
+<!-- Navbar -->
+<head>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+</head>
+  <!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <!-- Logo -->
+    <a href="#" class="logo" style="margin-right: auto;">
+      <img src="assets/images/Medisite.png" alt="Medisite Logo">
+    </a>
+
+    <!-- Icons -->
+    <div class="nav-icons">
+     
+    
+
+
+      <a href="/profile-medecin" class="icon-circle">
+        <img src="assets/images/profile.png" alt="Profile">
+      </a>
+<a (click)="showFinishedAnalysisNotifications()" class="icon-circle notification-icon">
+  <i class="fas fa-bell"></i>
+  <span *ngIf="unreadCount > 0" class="notification-badge">{{ unreadCount }}</span>
+</a>
+
+      <a (click)="logout()" class="icon-circle" style="cursor: pointer;">
+        <img src="assets/images/deco.png" alt="Logout">
+      </a>
+     
+    </div>
+  </div>
+</nav>
+
+  
+<!-- Sidebar -->
+<div class="sidebar">
+  <ul class="sidebar-links">
+    <li><img src="assets/images/cercle.png" alt="Medical image" class="sidebar-icon"><a href="/medecin">Patient List</a></li>
+    <!-- Autres éléments de la sidebar -->
+  </ul>
+</div>
+

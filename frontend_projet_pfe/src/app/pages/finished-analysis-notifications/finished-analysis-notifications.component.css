@@ -1,0 +1,111 @@
+.notifications-page {
+  max-width: 800px;
+  margin: 190px auto 40px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 128, 128, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.notifications-page h2 {
+  font-size: 26px;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #006d77;
+  border-bottom: 2px solid #83c5be;
+  padding-bottom: 10px;
+}
+
+.notification-card {
+  background-color: #f8f9fa;
+  border-left: 6px solid #38b000;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(56, 176, 0, 0.1);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.notification-card::before {
+  content: "🔔";
+  position: absolute;
+  left: -32px;
+  top: 16px;
+  font-size: 18px;
+}
+
+.notification-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(135, 223, 220, 0.15);
+  background-color: #e8fdf5;
+}
+
+.notification-card p {
+  margin: 0;
+  font-size: 17px;
+  color: #222;
+  line-height: 1.5;
+}
+
+.notification-card small {
+  display: block;
+  margin-top: 10px;
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.notification-actions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+ button.btn-sm {
+  font-size: 13px;
+  padding: 4px 10px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-outline-primary {
+  border-color: #0d6efd;
+  color: #0d6efd;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+ .bi {
+  font-size: 1.2rem;
+}
+
+.bi-check-circle-fill {
+  color: #198754;
+}
+
+ @media (max-width: 576px) {
+  .notifications-page {
+    padding: 20px;
+    margin: 30px 10px;
+  }
+
+  .notification-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .notification-actions {
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+}

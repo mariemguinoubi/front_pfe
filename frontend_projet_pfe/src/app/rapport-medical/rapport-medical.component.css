@@ -1,0 +1,183 @@
+.container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);margin-top: 120px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2, h3, h4 {
+  text-align: center;
+  color: #070707;
+  margin-bottom: 20px;
+}
+
+form {
+  margin-top: 20px;
+  background-color: #f4f6f9;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #e0e0e0;
+}
+
+form label {
+  font-weight: 500;
+  display: block;
+  margin-top: 15px;
+  color: #333;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="tel"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.medication-entry {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.medication-entry input {
+  flex: 1;
+}
+
+.medication-entry button {
+  background-color: #dc3545;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.medication-entry button:hover {
+  background-color: #c82333;
+}
+
+.icon-button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 15px;
+}
+
+.icon-button:hover {
+  background-color: #218838;
+}
+
+button[type="submit"],
+button[type="button"]:not(.icon-button) {
+  background: linear-gradient(135deg, #3FCCBA, #1eafd3);
+  color: white;
+  padding: 12px 20px;
+  margin-top: 25px;
+  margin-right: 10px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover,
+button[type="button"]:hover {
+  background: linear-gradient(135deg, #3FCCBA, #1eafd3);
+}
+
+hr {
+  margin: 50px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.ordonnance-section,
+.lettre-section {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+.centered-button {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.icon-button {
+  background: linear-gradient(135deg, #3FCCBA, #1eafd3);
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.icon-button i {
+  margin-right: 5px;
+}
+.rapport-text {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: #f4f4f4;
+  padding: 10px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+}
+table {
+  border-collapse: collapse;  
+}
+
+td:first-child {
+  padding-right: 30px;  
+  font-weight: bold;   
+}
+
+td {
+  padding: 8px 5px;  
+}
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.medical-image {
+  width: 300px;
+  transition: transform 0.3s ease;
+  cursor: zoom-in;
+}
+
+.medical-image.zoomed {
+  transform: scale(2);
+  cursor: zoom-out;
+  z-index: 1000;
+}
